@@ -103,6 +103,13 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'music', 'dj', 'entertainment', 'show', 'theater', 'cinema',
             'rooftop', 'lounge', 'pub', 'disco', 'events',
             
+            # Tourism and travel
+            'tourist', 'tourism', 'travel', 'trip', 'visit', 'vacation',
+            'holiday', 'sightseeing', 'guide', 'tour', 'itinerary',
+            'budget', 'cost', 'price', 'money', 'currency', 'exchange',
+            'weather', 'climate', 'temperature', 'season', 'clothes',
+            'culture', 'custom', 'tradition', 'etiquette', 'tip', 'advice',
+            
             # Common areas suffixes
             'old dubai', 'new dubai'
         ]
@@ -149,7 +156,11 @@ Remember: You are a local expert who genuinely cares about helping people make t
                         'more information', 'tell me more', 'details', 'opening hours',
                         'how to get there', 'directions', 'contact', 'booking',
                         'availability', 'when', 'where exactly', 'address',
-                        'which one', 'recommend', 'best option', 'compare'
+                        'which one', 'recommend', 'best option', 'compare',
+                        'budget', 'cheap', 'expensive', 'affordable', 'luxury',
+                        'family', 'kids', 'children', 'solo', 'group',
+                        'weather', 'clothes', 'what to wear', 'season',
+                        'culture', 'custom', 'etiquette', 'tip', 'advice'
                     ]
                     
                     query_lower = query.lower()
