@@ -146,7 +146,7 @@ Remember: You are a local expert who genuinely cares about helping people make t
                     {"role": "user", "content": full_prompt}
                 ],
                 temperature=0.7,
-                max_tokens=1500
+                max_completion_tokens=1500
             )
             
             content = response.choices[0].message.content
