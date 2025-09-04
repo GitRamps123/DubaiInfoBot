@@ -31,6 +31,28 @@ class DubaiKnowledge:
                     "Halal food is the standard",
                     "Room service available 24/7 in most hotels"
                 ],
+                "restaurant_hours": {
+                    "typical_hours": {
+                        "casual_dining": "10 AM - 11 PM (most mall restaurants)",
+                        "fine_dining": "12 PM - 2 AM (many upscale restaurants)",
+                        "cafes": "7 AM - 11 PM (coffee shops and casual cafes)",
+                        "fast_food": "24/7 or until 2 AM (many chains)",
+                        "hotel_restaurants": "6 AM - 2 AM (varies by hotel)"
+                    },
+                    "late_night_options": [
+                        "McDonald's, KFC, Subway (many 24/7 locations)",
+                        "Al Mallah (Lebanese, open until 3 AM)",
+                        "Ravi Restaurant (Pakistani, open until 2 AM)",
+                        "Hotel room service (most hotels 24/7)",
+                        "Delivery apps (Talabat, Deliveroo, Zomato)"
+                    ],
+                    "finding_hours": {
+                        "apps": "Zomato, Talabat, Google Maps for current hours",
+                        "websites": "Individual restaurant websites",
+                        "phone": "Call restaurant directly for confirmation",
+                        "social_media": "Instagram and Facebook pages often updated"
+                    }
+                },
                 "alcohol": {
                     "info": "Alcohol is available in licensed venues throughout Dubai",
                     "where_to_buy": [

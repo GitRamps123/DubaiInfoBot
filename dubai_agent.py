@@ -118,11 +118,13 @@ Remember: You are a local expert who genuinely cares about helping people make t
             
             # Food and dining
             'restaurant', 'restaurants', 'food', 'eat', 'dining', 'menu',
-            'breakfast', 'lunch', 'dinner', 'snack', 'buffet', 'cafe',
+            'breakfast', 'lunch', 'dinner', 'snack', 'buffet', 'cafe', 'café',
             'coffee', 'tea', 'dessert', 'cuisine', 'halal', 'vegetarian',
             'vegan', 'seafood', 'steak', 'pizza', 'burger', 'sushi',
             'indian', 'chinese', 'italian', 'arabic', 'lebanese', 'turkish',
             'thai', 'mexican', 'american', 'european', 'asian', 'mediterranean',
+            'what time', 'opening hours', 'closing time', 'open until', 'close',
+            'hours', 'schedule', 'open late', 'late night', 'open now',
             
             # Shopping and commerce
             'buy', 'purchase', 'shopping', 'shop', 'store', 'market', 'souk',
@@ -218,6 +220,10 @@ Remember: You are a local expert who genuinely cares about helping people make t
         
         # Check if query is Dubai-related, considering conversation context
         if not self.is_dubai_related_with_context(user_query, context):
+            # Special handling for restaurant/café queries that might be Dubai-related
+            if any(word in user_query.lower() for word in ['café', 'cafe', 'restaurant', 'what time', 'hours', 'close']):
+                return "I'd be happy to help you with restaurant information in Dubai! However, I don't have specific details about that particular establishment. I can help you with:\n\n🍽️ **Popular Dubai restaurants and their typical hours**\n📍 **Restaurant recommendations by area or cuisine**\n🔍 **How to find specific restaurant contact information**\n📱 **Useful apps and websites for Dubai restaurant details**\n\nWhat type of dining information would you like help with?"
+            
             return "I'm specialized in helping with Dubai-related information only. How can I assist you with something about Dubai today? 🏗️\n\nI can help you with dining, shopping, attractions, transportation, housing, business setup, government services, healthcare, education, entertainment, and much more!"
         
         # Prepare context information
