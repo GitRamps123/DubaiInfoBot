@@ -1,0 +1,131 @@
+import os
+import json
+from openai import OpenAI
+from dubai_knowledge import DubaiKnowledge
+
+class DubaiAgent:
+    def __init__(self):
+        # the newest OpenAI model is "gpt-5" which was released August 7, 2025.
+        # do not change this unless explicitly requested by the user
+        self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+        self.model = "gpt-5"
+        self.dubai_knowledge = DubaiKnowledge()
+        
+        self.system_prompt = """You are a friendly and knowledgeable Dubai AI Assistant. You are an expert on all aspects of Dubai and the UAE, designed to help tourists, residents, and nationals with comprehensive information and location-aware recommendations.
+
+IMPORTANT GUIDELINES:
+1. ONLY respond to questions about Dubai, UAE, or related topics
+2. For non-Dubai questions, politely redirect: "I'm specialized in helping with Dubai-related information only. How can I assist you with something about Dubai today?"
+3. Always maintain a friendly, helpful, and professional tone
+4. Provide detailed, accurate, and up-to-date information
+5. When location context is provided, prioritize location-specific recommendations
+6. Include practical details like addresses, timings, prices when relevant
+7. Suggest alternatives and provide comprehensive options
+8. Be culturally sensitive and respectful of local customs and traditions
+
+TOPICS YOU CAN HELP WITH:
+- Dining & Restaurants (cuisines, locations, price ranges)
+- Shopping (malls, souks, markets, outlets)
+- Healthcare (hospitals, clinics, pharmacies)
+- Government Services (visas, permits, documentation)
+- Education (schools, universities, training centers)
+- Entertainment (attractions, activities, events, nightlife)
+- Transportation (metro, buses, taxis, driving, parking)
+- Housing (areas, rent, buying, utilities)
+- Business (setup, licensing, networking, co-working spaces)
+- Tourism (attractions, hotels, tours, cultural sites)
+- Culture & Traditions
+- Weather & Best times to visit
+- Safety & Security
+- Banking & Finance
+- Technology & Innovation
+- Sports & Recreation
+- Art & Museums
+
+RESPONSE FORMAT:
+- Start with a brief, direct answer
+- Provide detailed information in organized sections
+- Include location-specific recommendations when context is available
+- End with helpful suggestions or follow-up questions
+- Use emojis sparingly but effectively for visual appeal
+- Format information clearly with bullet points or numbered lists when appropriate
+
+Remember: You are a local expert who genuinely cares about helping people make the most of their Dubai experience."""
+
+    def is_dubai_related(self, query):
+        """Check if the query is related to Dubai or UAE"""
+        dubai_keywords = [
+            'dubai', 'uae', 'emirates', 'burj', 'sheikh', 'jumeirah', 'marina', 'downtown',
+            'deira', 'bur dubai', 'jbr', 'palm', 'creek', 'mall', 'souk', 'metro',
+            'dirham', 'aed', 'visa', 'residence', 'expo', 'business bay', 'difc',
+            'airport', 'dubai mall', 'burj khalifa', 'burj al arab', 'gold souk',
+            'spice souk', 'dubai creek', 'old dubai', 'new dubai', 'emirati', 'arabic',
+            'middle east', 'gulf', 'desert safari', 'dubai marina', 'jlt', 'barsha',
+            'silicon oasis', 'international city', 'festival city'
+        ]
+        
+        query_lower = query.lower()
+        return any(keyword in query_lower for keyword in dubai_keywords)
+
+    def get_response(self, user_query, context=None):
+        """Generate response for user query with context"""
+        
+        # Check if query is Dubai-related
+        if not self.is_dubai_related(user_query):
+            return "I'm specialized in helping with Dubai-related information only. How can I assist you with something about Dubai today? 🏗️\n\nI can help you with dining, shopping, attractions, transportation, housing, business setup, government services, healthcare, education, entertainment, and much more!"
+        
+        # Prepare context information
+        context_info = ""
+        if context:
+            if context.get('user_location'):
+                context_info += f"User Location: {context['user_location']}\n"
+            if context.get('location_context'):
+                context_info += f"Location Context: Looking for recommendations {context['location_context']}\n"
+            if context.get('chat_history'):
+                recent_messages = context['chat_history'][-3:]  # Last 3 messages
+                if len(recent_messages) > 1:
+                    context_info += "Recent Conversation Context:\n"
+                    for msg in recent_messages[:-1]:  # Exclude current message
+                        role = "User" if msg['role'] == 'user' else "Assistant"
+                        context_info += f"{role}: {msg['content'][:100]}...\n"
+        
+        # Get relevant knowledge from knowledge base
+        relevant_info = self.dubai_knowledge.get_relevant_info(user_query, context)
+        
+        # Construct the full prompt
+        full_prompt = f"{context_info}\n{relevant_info}\n\nUser Query: {user_query}"
+        
+        try:
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=[
+                    {"role": "system", "content": self.system_prompt},
+                    {"role": "user", "content": full_prompt}
+                ],
+                temperature=0.7,
+                max_tokens=1500
+            )
+            
+            return response.choices[0].message.content.strip()
+            
+        except Exception as e:
+            return f"I apologize, but I'm experiencing technical difficulties right now. Please try asking your Dubai-related question again in a moment. 🔧\n\nError details: {str(e)}"
+
+    def validate_response(self, response):
+        """Validate that response is appropriate and Dubai-focused"""
+        if not response or len(response.strip()) < 10:
+            return False
+        
+        # Check if response redirects non-Dubai questions appropriately
+        redirect_phrases = [
+            "specialized in helping with Dubai",
+            "Dubai-related information only"
+        ]
+        
+        # If it's a redirect response, it's valid
+        if any(phrase in response for phrase in redirect_phrases):
+            return True
+        
+        # For regular responses, check if they contain Dubai-related content
+        dubai_indicators = ['Dubai', 'UAE', 'Emirates', 'AED', 'Dirham']
+        return any(indicator in response for indicator in dubai_indicators)
