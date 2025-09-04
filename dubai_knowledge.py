@@ -75,6 +75,26 @@ class DubaiKnowledge:
                     "Learning basic Arabic phrases is appreciated but not necessary"
                 ]
             },
+            "nightlife": {
+                "info": "Dubai offers vibrant nightlife with world-class clubs, bars, and entertainment venues",
+                "popular_clubs": ["WHITE Dubai", "BASE Dubai", "Soho Garden", "Zero Gravity", "Cavalli Lounge"],
+                "rooftop_bars": ["CÉ LA VIE", "40 Kong", "Aer", "Eve", "Mercury Lounge"],
+                "beach_clubs": ["Zero Gravity", "Nikki Beach", "Azure Beach", "Barasti"],
+                "areas": {
+                    "downtown": ["40 Kong", "Armani Prive", "Atmosphere"],
+                    "marina": ["Zero Gravity", "Barasti", "Marina Walk venues"],
+                    "jbr": ["Zero Gravity", "Beach bars", "The Walk venues"],
+                    "difc": ["CÉ LA VIE", "Zuma Bar", "Buddha Bar"]
+                },
+                "tips": [
+                    "Dress code is smart casual to formal",
+                    "Many venues require reservations, especially on weekends",
+                    "Alcohol is served in licensed venues only",
+                    "Most clubs open after 9 PM",
+                    "Friday and Saturday are the busiest nights"
+                ],
+                "age_restrictions": "Must be 21+ for most venues"
+            },
             "hotels": {
                 "info": "Dubai offers luxury hotels from beachfront resorts to city center properties",
                 "family_friendly": ["Atlantis The Palm", "JA Ocean View Hotel", "Jumeirah Beach Hotel", "Le Meridien Mina Seyahi", "Ritz-Carlton Dubai"],
@@ -106,7 +126,8 @@ class DubaiKnowledge:
             "area|neighborhood|location|where": "areas",
             "hotel|stay|accommodation|resort": "hotels",
             "safe|safety|security|women|crime|dangerous|solo|travel|tips|advice": "safety",
-            "english|language|speak|understand|communicate|translation|barrier": "language"
+            "english|language|speak|understand|communicate|translation|barrier": "language",
+            "club|clubs|bar|bars|nightlife|party|dance|music|entertainment|rooftop|lounge": "nightlife"
         }
         
         # Find matching sections

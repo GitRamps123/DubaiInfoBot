@@ -98,6 +98,11 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'english', 'language', 'speak', 'understand', 'communicate',
             'translation', 'interpreter', 'barrier', 'hindi', 'urdu', 'tagalog',
             
+            # Entertainment and nightlife
+            'club', 'clubs', 'bar', 'bars', 'nightlife', 'party', 'dance',
+            'music', 'dj', 'entertainment', 'show', 'theater', 'cinema',
+            'rooftop', 'lounge', 'pub', 'disco', 'events',
+            
             # Common areas suffixes
             'old dubai', 'new dubai'
         ]
