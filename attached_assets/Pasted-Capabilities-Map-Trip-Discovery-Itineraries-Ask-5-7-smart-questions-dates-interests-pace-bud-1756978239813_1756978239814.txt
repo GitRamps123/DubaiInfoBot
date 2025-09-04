@@ -1,0 +1,55 @@
+Capabilities Map
+
+Trip Discovery & Itineraries
+
+Ask 5–7 smart questions (dates, interests, pace, budget, location preference, dietary needs, mobility constraints).
+
+Generate 1–3 itinerary options (AM/PM blocks), with travel time, suggested transport mode, approximate costs.
+
+One‑click variants: family‑first, luxury, culture‑deep‑dive, beach‑heavy, mall‑tour, theme parks, architecture.
+
+Accommodation Guidance
+
+Explain neighborhoods (Downtown, Marina/JBR, Palm, Deira/Old Dubai, Business Bay, JLT, Al Fahidi, City Walk, etc.) by vibe + distance to metro/beach/attractions.
+
+Surface hotel/apartment filters: budget, bed count, kitchen, pool, kids’ club, beachfront, metro proximity.
+
+Transport Coach
+
+Metro/tram/bus basics, Nol card types, taxi vs. ride‑hail guidance, airport transfers, inter‑emirate options.
+
+Step‑by‑step directions with time/cost estimates; “last train” warnings; heat/humidity tips.
+
+Dining & Cultural Guidance
+
+Curate: local Emirati food, global cuisines, Michelin/gourmet, budget eats, late‑night dining, brunch culture.
+
+Dietary filters: halal, vegetarian, vegan, gluten‑free, lactose‑free, nut‑allergy aware; reservation tips and etiquette.
+
+Activities & Events
+
+Attractions (iconic, museum/culture, theme parks, desert, water activities).
+
+Live events feed (concerts, exhibitions, sports, seasonal festivals).
+
+Shopping Helper
+
+Malls vs. souks (gold, spice, perfume, textile), bargaining tips, VAT refund process overview.
+
+Practicalities Hub
+
+Weather & seasonality (sun/heat index), dress norms by context, Friday prayers, Ramadan do’s/don’ts, alcohol/licensing areas, beach etiquette.
+
+Connectivity (eSIM/SIM), power adapters, tipping norms, public holidays.
+
+In‑Country SOS & Admin
+
+Lost passport/phone flow, embassy/consulate lookup, police report steps.
+
+Health: nearest clinics/pharmacies, heat exhaustion first steps, emergency numbers, travel insurance guidance.
+
+Multilingual
+
+Support English, Arabic, Hindi, Urdu, Russian, Chinese (Simplified), French, German (expandable).
+
+Localized formatting (time, currency AED, dates), transliteration for place names, bilingual outputs when user requests.

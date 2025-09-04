@@ -277,26 +277,179 @@ class DubaiKnowledge:
                     "shoulder_season": "April-May, September-October (warm but manageable)",
                     "low_season": "June-August (very hot, indoor activities)"
                 },
-                "sample_itineraries": {
-                    "3_days_highlights": [
-                        "Day 1: Downtown Dubai (Burj Khalifa, Dubai Mall, Dubai Fountain)",
-                        "Day 2: Traditional Dubai (Gold Souk, Spice Souk, Dubai Creek, Al Fahidi)",
-                        "Day 3: Beach & Modern (Palm Jumeirah, JBR, Marina)"
+                "detailed_itineraries": {
+                    "family_first_3days": {
+                        "day1": {
+                            "morning": "Dubai Aquarium & Underwater Zoo (9:00-11:30) - AED 120/adult, kids under 3 free",
+                            "afternoon": "Dubai Mall + KidZania (12:00-17:00) - AED 95-145/child",
+                            "evening": "Dubai Fountain show (19:00-20:00) - Free",
+                            "transport": "Metro Red Line to Burj Khalifa/Dubai Mall - AED 5-8",
+                            "total_cost": "AED 400-500 family of 4"
+                        },
+                        "day2": {
+                            "morning": "Wild Wadi Waterpark (10:00-18:00) - AED 295/adult, AED 250/child",
+                            "afternoon": "Continue at Wild Wadi + lunch at park",
+                            "evening": "JBR Beach walk and dinner (18:30-21:00)",
+                            "transport": "Taxi from hotel - AED 40-60",
+                            "total_cost": "AED 800-1000 family of 4"
+                        },
+                        "day3": {
+                            "morning": "IMG Worlds of Adventure (10:00-22:00) - AED 345/adult, AED 295/child",
+                            "afternoon": "Continue at IMG Worlds (lunch included)",
+                            "evening": "Return to hotel, rest",
+                            "transport": "Free shuttle from Dubai Mall or taxi AED 60-80",
+                            "total_cost": "AED 1000-1200 family of 4"
+                        }
+                    },
+                    "luxury_weekend_2days": {
+                        "day1": {
+                            "morning": "Private helicopter tour (9:00-10:00) - AED 1500-3000",
+                            "afternoon": "Burj Khalifa Level 148+125 (14:00-16:00) - AED 500",
+                            "evening": "At.mosphere Restaurant dinner (19:30-22:30) - AED 800-1200",
+                            "transport": "Private driver service - AED 300/day",
+                            "total_cost": "AED 3100-4700 per person"
+                        },
+                        "day2": {
+                            "morning": "Talise Spa at Burj Al Arab (9:00-13:00) - AED 1200-2000",
+                            "afternoon": "Private yacht charter (14:00-18:00) - AED 3000-8000",
+                            "evening": "Nathan Outlaw at Al Mahara (20:00-23:00) - AED 1000-1500",
+                            "transport": "Hotel transfers included",
+                            "total_cost": "AED 5200-11500 per person"
+                        }
+                    },
+                    "culture_deep_3days": {
+                        "day1": {
+                            "morning": "Al Fahidi Historical District + Coffee Museum (9:00-12:00) - AED 15-25",
+                            "afternoon": "Dubai Museum + Abra Creek crossing (13:00-16:00) - AED 3+1",
+                            "evening": "Gold & Spice Souks exploration (17:00-20:00) - Free browsing",
+                            "transport": "Metro Green Line + walking - AED 8-12",
+                            "total_cost": "AED 50-75 per person"
+                        },
+                        "day2": {
+                            "morning": "Jumeirah Mosque tour (10:00-11:30) - AED 25",
+                            "afternoon": "Etihad Museum (13:00-16:00) - AED 25",
+                            "evening": "Al Seef cultural district dinner (18:00-21:00) - AED 80-150",
+                            "transport": "Mix of metro and taxi - AED 40-60",
+                            "total_cost": "AED 170-260 per person"
+                        },
+                        "day3": {
+                            "morning": "Saruq Al-Hadid Archaeological Museum (9:00-12:00) - AED 20",
+                            "afternoon": "Al Shindagha Museum (13:00-16:00) - AED 15",
+                            "evening": "Traditional Emirati dinner at Al Fanar (18:00-21:00) - AED 100-180",
+                            "transport": "Metro and taxi combination - AED 30-50",
+                            "total_cost": "AED 165-265 per person"
+                        }
+                    },
+                    "beach_heavy_4days": {
+                        "day1": {
+                            "morning": "Kite Beach water sports (8:00-12:00) - AED 100-300",
+                            "afternoon": "Beach relaxation + lunch at Salt (12:00-17:00) - AED 60-100",
+                            "evening": "Sunset Beach sunset viewing (17:30-19:00) - Free",
+                            "transport": "Taxi or car rental recommended - AED 80-120",
+                            "total_cost": "AED 240-520 per person"
+                        },
+                        "day2": {
+                            "morning": "JBR Beach + The Beach shopping (9:00-14:00) - Free + shopping budget",
+                            "afternoon": "Ain Dubai (Dubai Eye) ride (15:00-16:00) - AED 130-250",
+                            "evening": "Marina Walk dining (18:00-21:00) - AED 120-250",
+                            "transport": "Metro Red Line + tram - AED 12-15",
+                            "total_cost": "AED 262-515 per person + shopping"
+                        },
+                        "day3": {
+                            "morning": "Atlantis Aquaventure (10:00-18:00) - AED 315",
+                            "afternoon": "Continue at Aquaventure + Lost Chambers visit",
+                            "evening": "Palm Jumeirah beach clubs (19:00-22:00) - AED 150-300",
+                            "transport": "Monorail + taxi - AED 40-60",
+                            "total_cost": "AED 505-675 per person"
+                        },
+                        "day4": {
+                            "morning": "La Mer Beach + Laguna Waterpark (10:00-16:00) - AED 195",
+                            "afternoon": "Beach relaxation + shopping at La Mer",
+                            "evening": "Beachfront dining (18:00-21:00) - AED 100-200",
+                            "transport": "Taxi recommended - AED 60-100",
+                            "total_cost": "AED 355-495 per person"
+                        }
+                    },
+                    "mall_tour_2days": {
+                        "day1": {
+                            "morning": "Dubai Mall exploration (10:00-14:00) - Free entry + shopping budget",
+                            "afternoon": "Dubai Aquarium + Ice Rink (14:00-17:00) - AED 120+65",
+                            "evening": "VR Park + dining (18:00-22:00) - AED 99-199",
+                            "transport": "Metro Red Line - AED 5-8",
+                            "total_cost": "AED 289-397 + shopping"
+                        },
+                        "day2": {
+                            "morning": "Mall of the Emirates + Ski Dubai (10:00-15:00) - AED 199-499",
+                            "afternoon": "Ibn Battuta Mall themed sections (16:00-19:00) - Free",
+                            "evening": "City Centre Meira family entertainment (20:00-22:00) - AED 50-100",
+                            "transport": "Metro Red/Green Lines - AED 12-20",
+                            "total_cost": "AED 261-619 + shopping"
+                        }
+                    },
+                    "theme_parks_3days": {
+                        "day1": {
+                            "morning": "IMG Worlds of Adventure (10:00-22:00) - AED 345/adult, AED 295/child",
+                            "afternoon": "Continue at IMG - includes Marvel, Cartoon Network zones",
+                            "evening": "Haunted Hotel experience (if brave enough!)",
+                            "transport": "Free shuttle from Dubai Mall or taxi - AED 60-80",
+                            "total_cost": "AED 295-345 per person"
+                        },
+                        "day2": {
+                            "morning": "Motiongate Dubai (10:00-20:00) - AED 295",
+                            "afternoon": "Continue at Motiongate - Hollywood, Bollywood, Smurfs",
+                            "evening": "Riverland Dubai dining and entertainment - AED 100-200",
+                            "transport": "Dubai Metro + taxi to Dubai Parks - AED 50-80",
+                            "total_cost": "AED 445-575 per person"
+                        },
+                        "day3": {
+                            "morning": "Global Village (cultural pavilions) (16:00-24:00) - AED 25",
+                            "afternoon": "Not applicable - Global Village is evening only",
+                            "evening": "Continue at Global Village - shopping, dining, rides",
+                            "transport": "Shuttle bus from metro stations - AED 5+metro fare",
+                            "total_cost": "AED 100-200 per person including food"
+                        }
+                    },
+                    "architecture_focus_3days": {
+                        "day1": {
+                            "morning": "Burj Khalifa observation decks (9:00-11:00) - AED 149-500",
+                            "afternoon": "Museum of the Future (13:00-16:00) - AED 145",
+                            "evening": "DIFC architecture walk + dinner (18:00-21:00) - AED 200-400",
+                            "transport": "Metro Red Line between locations - AED 10-15",
+                            "total_cost": "AED 504-960 per person"
+                        },
+                        "day2": {
+                            "morning": "Burj Al Arab exterior + Jumeirah Mosque (9:00-12:00) - AED 25",
+                            "afternoon": "Frame Dubai visit (14:00-16:00) - AED 52",
+                            "evening": "Al Seef traditional architecture (18:00-21:00) - Free + dining",
+                            "transport": "Mix of metro and taxi - AED 60-100",
+                            "total_cost": "AED 137-277 + dining"
+                        },
+                        "day3": {
+                            "morning": "Dubai Opera exterior + Downtown architecture (9:00-12:00) - Free",
+                            "afternoon": "Cayan Tower + Marina architecture tour (14:00-17:00) - Free",
+                            "evening": "Address Sky View observation (19:00-21:00) - AED 105",
+                            "transport": "Metro Red Line + Marina Tram - AED 15-20",
+                            "total_cost": "AED 120-125 + meals"
+                        }
+                    }
+                },
+                "trip_questionnaire": {
+                    "essential_questions": [
+                        "When are you planning to visit Dubai? (dates/month/season)",
+                        "How many days will you be staying?",
+                        "What's your approximate budget per person per day? (Budget: <AED 300, Mid-range: AED 300-800, Luxury: >AED 800)",
+                        "What are your main interests? (Culture, Beaches, Shopping, Food, Architecture, Adventure, Family fun, Nightlife, Business)",
+                        "What's your preferred pace? (Relaxed with downtime, Moderate sightseeing, Packed with activities)",
+                        "Any dietary restrictions or preferences? (Vegetarian, Vegan, Halal, Gluten-free, Allergies)",
+                        "Any mobility considerations? (Walking limitations, need for elevator access, stroller-friendly)"
                     ],
-                    "5_days_comprehensive": [
-                        "Day 1: Downtown & Dubai Mall",
-                        "Day 2: Traditional Dubai & Creek",
-                        "Day 3: Beach day (JBR, Marina)",
-                        "Day 4: Desert Safari & Cultural experiences",
-                        "Day 5: Shopping & relaxation"
-                    ],
-                    "7_days_luxury": [
-                        "Day 1-2: Downtown luxury (Burj Khalifa, fine dining)",
-                        "Day 3-4: Beach resorts & spa treatments",
-                        "Day 5: Desert luxury safari & glamping",
-                        "Day 6: Private yacht & exclusive experiences",
-                        "Day 7: Shopping & departure prep"
-                    ]
+                    "follow_up_questions": {
+                        "family": ["Ages of children?", "Need for kid-friendly restaurants?", "Preference for educational or entertainment activities?"],
+                        "luxury": ["Interest in private experiences?", "Fine dining preferences?", "Spa and wellness priorities?"],
+                        "budget": ["Interest in free attractions?", "Cooking facilities needed?", "Public transport comfortable?"],
+                        "culture": ["Religious site visits OK?", "Traditional food experiences?", "Language learning interest?"],
+                        "business": ["Need for meeting spaces?", "Networking event preferences?", "After-work entertainment style?"]
+                    }
                 },
                 "packing_essentials": [
                     "Lightweight, breathable clothing",
@@ -396,6 +549,362 @@ class DubaiKnowledge:
                     "Watch for heat exhaustion symptoms"
                 ],
                 "pharmacies": "Available 24/7 in major areas, Boots and Life pharmacies common"
+            },
+            "neighborhoods": {
+                "downtown_dubai": {
+                    "vibe": "Cosmopolitan urban center with iconic skyscrapers and luxury shopping",
+                    "metro_access": "Direct Red Line access (Burj Khalifa/Dubai Mall station)",
+                    "beach_distance": "15-20 minutes to nearest beach",
+                    "key_attractions": ["Burj Khalifa", "Dubai Mall", "Dubai Fountain", "Dubai Opera"],
+                    "accommodation_types": ["Luxury hotels", "Serviced apartments", "Business hotels"],
+                    "price_range": "High (AED 800-3000/night)",
+                    "best_for": ["First-time visitors", "Luxury travelers", "Shopping enthusiasts"]
+                },
+                "marina_jbr": {
+                    "vibe": "Modern waterfront living with beaches, dining, and nightlife",
+                    "metro_access": "Red Line to DAMAC + Marina Tram system",
+                    "beach_distance": "Waterfront location with direct beach access",
+                    "key_attractions": ["JBR Beach", "Marina Walk", "Ain Dubai", "The Beach mall"],
+                    "accommodation_types": ["Beach resorts", "Marina apartments", "Boutique hotels"],
+                    "price_range": "Medium-High (AED 600-2000/night)",
+                    "best_for": ["Beach lovers", "Families", "Nightlife enthusiasts"]
+                },
+                "palm_jumeirah": {
+                    "vibe": "Exclusive island resort destination with luxury accommodations",
+                    "metro_access": "Red Line + Palm Monorail system",
+                    "beach_distance": "Island location with private beaches",
+                    "key_attractions": ["Atlantis", "Nakheel Mall", "The Pointe", "Palm Views"],
+                    "accommodation_types": ["Luxury resorts", "Beachfront hotels", "Private villas"],
+                    "price_range": "Very High (AED 1200-5000/night)",
+                    "best_for": ["Luxury travelers", "Honeymoons", "Special occasions"]
+                },
+                "deira_old_dubai": {
+                    "vibe": "Traditional Dubai with authentic culture, markets, and history",
+                    "metro_access": "Green and Red Lines intersection",
+                    "beach_distance": "20-30 minutes to beaches",
+                    "key_attractions": ["Gold Souk", "Spice Souk", "Dubai Creek", "Al Fahidi District"],
+                    "accommodation_types": ["Budget hotels", "Traditional guesthouses", "Business hotels"],
+                    "price_range": "Low-Medium (AED 200-800/night)",
+                    "best_for": ["Budget travelers", "Culture enthusiasts", "Business visitors"]
+                },
+                "business_bay": {
+                    "vibe": "Modern business district with canal views and urban lifestyle",
+                    "metro_access": "Red Line with Business Bay station",
+                    "beach_distance": "15-20 minutes to beaches",
+                    "key_attractions": ["Dubai Canal", "DIFC", "Gate Village", "Business Bay Bridge"],
+                    "accommodation_types": ["Business hotels", "Serviced apartments", "Modern residences"],
+                    "price_range": "Medium (AED 400-1200/night)",
+                    "best_for": ["Business travelers", "Urban lifestyle seekers", "Canal views"]
+                },
+                "jumeirah": {
+                    "vibe": "Upscale beachfront area with villas, culture, and family attractions",
+                    "metro_access": "Limited - taxi or bus connections needed",
+                    "beach_distance": "Beachfront location",
+                    "key_attractions": ["Burj Al Arab", "Jumeirah Beach", "Madinat Jumeirah", "Wild Wadi"],
+                    "accommodation_types": ["Beachfront resorts", "Luxury hotels", "Family resorts"],
+                    "price_range": "High (AED 900-4000/night)",
+                    "best_for": ["Families", "Beach lovers", "Luxury seekers"]
+                },
+                "jlt_marina": {
+                    "vibe": "Residential towers with lakeside living and urban convenience",
+                    "metro_access": "Red Line JLT station + Marina connections",
+                    "beach_distance": "10-15 minutes to JBR Beach",
+                    "key_attractions": ["JLT Lakes", "Dubai Marina proximity", "Cluster shopping"],
+                    "accommodation_types": ["Serviced apartments", "Residential hotels", "Extended stays"],
+                    "price_range": "Medium (AED 300-900/night)",
+                    "best_for": ["Extended stays", "Business travelers", "Residential feel"]
+                },
+                "city_walk": {
+                    "vibe": "Trendy outdoor shopping and dining with artistic urban design",
+                    "metro_access": "Walking distance from Business Bay or taxi needed",
+                    "beach_distance": "10-15 minutes to beaches",
+                    "key_attractions": ["City Walk shopping", "Green Planet", "Hub Zero", "Art installations"],
+                    "accommodation_types": ["Boutique hotels", "Urban residences", "Lifestyle apartments"],
+                    "price_range": "Medium-High (AED 600-1500/night)",
+                    "best_for": ["Trendy travelers", "Art enthusiasts", "Outdoor dining lovers"]
+                }
+            },
+            "transport_guidance": {
+                "metro_basics": {
+                    "lines": {
+                        "red_line": "Airport-Jebel Ali (covers Marina, Downtown, Business Bay)",
+                        "green_line": "Creek-Airport (covers Deira, Bur Dubai, Healthcare City)",
+                        "blue_line": "Under construction (will connect Al Qusais to Al Maktoum Airport)"
+                    },
+                    "operating_hours": {
+                        "saturday_wednesday": "5:00 AM - 12:00 AM (midnight)",
+                        "thursday": "5:00 AM - 1:00 AM",
+                        "friday": "1:00 PM - 1:00 AM"
+                    },
+                    "nol_card_types": {
+                        "silver_card": "Standard card (AED 25: AED 6 card + AED 19 credit)",
+                        "gold_card": "Business/First class (AED 25: AED 6 card + AED 19 credit)",
+                        "day_pass": "1-day unlimited rides (AED 22)",
+                        "tourist_pass": "7-day unlimited (AED 80)"
+                    },
+                    "zones_and_costs": {
+                        "zone_1": "AED 3 (short distances within zone)",
+                        "zone_2": "AED 5 (cross one zone boundary)",
+                        "zone_3": "AED 7.5 (longest distances crossing multiple zones)"
+                    }
+                },
+                "tram_system": {
+                    "route": "Dubai Marina to Al Sufouh (connects to Red Line)",
+                    "stations": ["Marina", "JBR", "Media City", "American University", "Mall of Emirates"],
+                    "cost": "AED 3 (included in Nol card system)",
+                    "frequency": "Every 6-8 minutes during peak hours"
+                },
+                "bus_network": {
+                    "coverage": "Extensive network covering all areas not served by metro",
+                    "cost": "AED 2-7 depending on distance",
+                    "features": ["Air conditioning", "WiFi on most buses", "Real-time tracking app"]
+                },
+                "taxi_ride_hail": {
+                    "rta_taxis": {
+                        "cost": "AED 5 flag fall + AED 1.96/km",
+                        "availability": "24/7",
+                        "features": ["Card payment accepted", "Wheelchair accessible options", "Ladies taxi (pink)"]
+                    },
+                    "ride_hail_apps": {
+                        "uber": "International app with local operations",
+                        "careem": "Regional leader, now owned by Uber",
+                        "hala_taxi": "Official RTA app for booking taxis"
+                    },
+                    "cost_estimates": {
+                        "airport_downtown": "AED 80-120",
+                        "downtown_marina": "AED 40-60",
+                        "marina_palm": "AED 25-40"
+                    }
+                },
+                "airport_transfers": {
+                    "metro": "Red Line direct from Terminals 1&3 (AED 7.5)",
+                    "taxi": "AED 80-150 to city center + AED 25 airport surcharge",
+                    "bus": "Route 102 to various destinations (AED 6)",
+                    "private_transfer": "AED 200-400 depending on vehicle and destination"
+                },
+                "practicalities": {
+                    "connectivity": {
+                        "esim_providers": ["Airalo", "Nomad", "GigSky"],
+                        "local_sim": "Etisalat, du, Virgin Mobile available at airport",
+                        "wifi_availability": "Free in malls, hotels, cafes, metro stations",
+                        "data_costs": "Tourist SIM: AED 55-100 for 7-30 days unlimited"
+                    },
+                    "power_adapters": {
+                        "plug_type": "Type G (British 3-pin) - same as UK, Hong Kong, Singapore",
+                        "voltage": "220-240V, 50Hz",
+                        "availability": "Available in electronics stores and airports"
+                    },
+                    "tipping_culture": {
+                        "restaurants": "10-15% (often included in bill as service charge)",
+                        "taxis": "Round up to nearest AED 5-10",
+                        "hotels": "AED 10-20 for housekeeping, AED 5-10 for bellhop",
+                        "spas": "15-20% customary",
+                        "tours": "AED 20-50 per person for guides"
+                    },
+                    "public_holidays": {
+                        "fixed_dates": ["New Year (Jan 1)", "Commemoration Day (Nov 30)", "National Day (Dec 2-3)"],
+                        "islamic_holidays": ["Eid Al Fitr (3 days)", "Eid Al Adha (3 days)", "Islamic New Year", "Prophet's Birthday"],
+                        "note": "Islamic holidays follow lunar calendar and dates vary yearly"
+                    },
+                    "cultural_norms": {
+                        "dress_code": {
+                            "general": "Modest dress required - cover shoulders and knees in public",
+                            "malls": "Smart casual, no beachwear or revealing clothing",
+                            "mosques": "Full coverage required, headscarves for women (provided at entrance)",
+                            "beaches": "Swimwear OK at beach clubs and hotel pools, cover up walking to/from",
+                            "restaurants": "Smart casual to formal depending on venue"
+                        },
+                        "ramadan_guidelines": {
+                            "eating_drinking": "Not in public during daylight hours (6 AM - 7 PM)",
+                            "business_hours": "Reduced hours for many businesses and government offices",
+                            "iftar": "Breaking fast meal - many hotels offer special buffets",
+                            "music_events": "Limited live music and entertainment during holy month"
+                        },
+                        "friday_prayers": {
+                            "timing": "12:00-14:00 approximately",
+                            "impact": "Some businesses close, malls may have reduced hours",
+                            "respect": "Lower volume near mosques, avoid loud activities"
+                        },
+                        "alcohol_rules": {
+                            "licensed_venues": "Hotels, restaurants, bars with license only",
+                            "age_limit": "21+ strictly enforced with ID required",
+                            "public_consumption": "Strictly forbidden - heavy fines and legal action",
+                            "purchase_license": "Residents need license, tourists can drink in licensed venues only"
+                        }
+                    }
+                },
+                "shopping_guide": {
+                    "malls_vs_souks": {
+                        "malls": {
+                            "advantages": ["Fixed prices", "Air conditioning", "International brands", "Food courts", "Entertainment"],
+                            "payment": "Cards accepted everywhere",
+                            "best_for": "International shopping, families, comfort",
+                            "hours": "10 AM - 10 PM (extended on weekends)"
+                        },
+                        "souks": {
+                            "advantages": ["Authentic experience", "Bargaining opportunities", "Unique items", "Lower prices", "Cultural immersion"],
+                            "payment": "Cash preferred, some accept cards",
+                            "best_for": "Cultural experience, unique gifts, price-conscious shoppers",
+                            "hours": "9 AM - 10 PM (closed Friday mornings)"
+                        }
+                    },
+                    "bargaining_guide": {
+                        "where_to_bargain": ["Gold Souk", "Spice Souk", "Textile Souk", "Perfume Souk", "Traditional markets"],
+                        "where_fixed_price": ["Malls", "Department stores", "Chain shops", "Supermarkets"],
+                        "bargaining_tips": [
+                            "Start at 30-40% of asking price",
+                            "Be prepared to walk away",
+                            "Bundle multiple items for better deals",
+                            "Cash payments get better prices",
+                            "Remain polite and friendly"
+                        ],
+                        "common_phrases": {
+                            "too_expensive": "Ghali kteer (Arabic) or This is too expensive",
+                            "best_price": "What's your best price?",
+                            "final_offer": "This is my final offer"
+                        }
+                    },
+                    "vat_refund": {
+                        "eligibility": "Tourists with visit visa, minimum AED 250 purchase per store",
+                        "process": "Get tax refund form at store → Visit refund counter at airport → Present receipts and passport",
+                        "refund_rate": "5% VAT minus processing fees (usually 3-4% net refund)",
+                        "locations": "Available at Dubai airports, some malls have Planet Tax Free counters",
+                        "time_limit": "Must claim within 90 days of purchase"
+                    },
+                    "what_to_buy": {
+                        "gold_jewelry": "22K-24K gold, competitive prices, authentic certification required",
+                        "perfumes_oud": "Traditional Arabic perfumes, oud (agarwood), international brands",
+                        "spices": "Saffron, cardamom, cinnamon, traditional spice blends",
+                        "dates": "Medjool dates, date products, Arabic sweets",
+                        "carpets": "Persian, Afghan, and Arabic carpets - negotiate heavily",
+                        "electronics": "Duty-free prices, latest models, warranty considerations",
+                        "textiles": "Pashminas, scarves, traditional fabrics, tailoring services"
+                    }
+                },
+                "dining_cultural_guide": {
+                    "emirati_cuisine": {
+                        "must_try_dishes": {
+                            "machboos": "Traditional spiced rice with meat or fish - UAE's national dish",
+                            "al_harees": "Wheat and meat porridge, especially during Ramadan",
+                            "luqaimat": "Sweet dumplings with date syrup - popular dessert",
+                            "khanfaroosh": "Traditional pastry similar to funnel cake",
+                            "shawarma": "Middle Eastern wrap - Dubai street food staple",
+                            "manakish": "Flatbread with zaatar, cheese, or meat"
+                        },
+                        "where_to_find": [
+                            "Al Fanar Restaurant (multiple locations)",
+                            "Arabian Tea House (Al Fahidi)",
+                            "Logma (City Walk, DIFC)",
+                            "Seven Sands (multiple locations)",
+                            "Local House Restaurant (various malls)"
+                        ]
+                    },
+                    "dietary_accommodations": {
+                        "halal": "Standard in Dubai - 95% of restaurants serve halal food",
+                        "vegetarian": "Excellent options - Indian, Lebanese, Mediterranean cuisines",
+                        "vegan": "Growing scene - Life'n One, Wild & Moon, Comptoir 102",
+                        "gluten_free": "Available at most international restaurants, ask for 'gluten-free menu'",
+                        "kosher": "Limited options - mostly in hotels, advance booking recommended",
+                        "allergies": "Restaurants well-equipped to handle common allergies with proper notice"
+                    },
+                    "dining_etiquette": {
+                        "general_rules": [
+                            "Use right hand for eating and greeting",
+                            "Dress modestly even in restaurants",
+                            "Remove shoes if dining on floor (traditional Arabic restaurants)",
+                            "Sharing food is common and appreciated"
+                        ],
+                        "ramadan_considerations": [
+                            "Many restaurants closed during day",
+                            "Special iftar buffets available",
+                            "Book iftar meals in advance",
+                            "Respect fasting by eating discreetly in hotels"
+                        ]
+                    },
+                    "reservation_culture": {
+                        "required": "Fine dining restaurants, Friday brunch, special occasions",
+                        "recommended": "Popular restaurants, weekend dinners, beachfront venues",
+                        "walk_in_friendly": "Food courts, casual dining, street food venues",
+                        "booking_platforms": ["OpenTable", "Zomato", "Entertainer app", "Direct restaurant booking"]
+                    },
+                    "global_cuisines": {
+                        "indian": ["Tresind", "Bombay Borough", "Carnival by Tresind", "Saravana Bhavan"],
+                        "asian": ["Nobu", "Zuma", "Hakkasan", "Buddha Bar", "Pai Thai"],
+                        "european": ["La Petite Maison", "Ossiano", "Nathan Outlaw", "STAY by Yannick Alleno"],
+                        "middle_eastern": ["Abdel Wahab", "Em Sherif", "Maison Mathis", "Al Nafoorah"],
+                        "international_fusion": ["CÉ LA VIE", "Atmosphere", "Skybar", "40 Kong"]
+                    }
+                },
+                "activities_events": {
+                    "seasonal_events": {
+                        "dubai_shopping_festival": {
+                            "when": "January - February (6 weeks)",
+                            "highlights": "Massive discounts, fireworks, concerts, cultural shows",
+                            "special_offers": "Up to 75% off, buy-one-get-one deals, luxury prizes"
+                        },
+                        "dubai_food_festival": {
+                            "when": "February - March (3 weeks)",
+                            "highlights": "Restaurant specials, food trucks, celebrity chef events",
+                            "special_offers": "Prix fixe menus, cooking classes, food tours"
+                        },
+                        "dubai_summer_surprises": {
+                            "when": "June - August",
+                            "highlights": "Indoor activities, mall promotions, family events",
+                            "special_offers": "Hotel packages, attraction discounts, shopping deals"
+                        },
+                        "ramadan_events": {
+                            "when": "Islamic month of Ramadan (dates vary)",
+                            "highlights": "Iftar tents, cultural shows, traditional markets",
+                            "considerations": "Adjusted business hours, respectful behavior required"
+                        }
+                    },
+                    "year_round_attractions": {
+                        "iconic_must_see": [
+                            "Burj Khalifa observation decks (AED 149-500)",
+                            "Dubai Fountain shows (Free, every 30 minutes)",
+                            "Burj Al Arab exterior viewing (Free from Jumeirah Beach)",
+                            "Palm Jumeirah monorail ride (AED 25 return)"
+                        ],
+                        "cultural_educational": [
+                            "Museum of the Future (AED 145)",
+                            "Dubai Museum in Al Fahidi Fort (AED 3)",
+                            "Etihad Museum (AED 25)",
+                            "Saruq Al-Hadid Archaeological Museum (AED 20)"
+                        ],
+                        "family_entertainment": [
+                            "Dubai Aquarium & Underwater Zoo (AED 120)",
+                            "IMG Worlds of Adventure (AED 300-345)",
+                            "Wild Wadi Waterpark (AED 250-295)",
+                            "Dubai Miracle Garden (AED 75, seasonal)"
+                        ],
+                        "adventure_sports": [
+                            "Skydiving Dubai (AED 2200)",
+                            "Desert safari with BBQ (AED 150-300)",
+                            "Hot air balloon rides (AED 1200)",
+                            "Jet skiing at Marina (AED 200-400/hour)"
+                        ]
+                    },
+                    "water_activities": {
+                        "beaches": [
+                            "JBR Beach (Free, public facilities)",
+                            "Jumeirah Beach (Free, less crowded)",
+                            "La Mer (Free entry, paid activities)",
+                            "Kite Beach (Free, water sports hub)"
+                        ],
+                        "waterparks": [
+                            "Aquaventure at Atlantis (AED 315)",
+                            "Wild Wadi (AED 295)",
+                            "Laguna Waterpark at La Mer (AED 195)",
+                            "Splash Pad at various locations (Free)"
+                        ],
+                        "marine_experiences": [
+                            "Dubai Aquarium tunnel walk (AED 120)",
+                            "Dolphin encounters at Atlantis (AED 950)",
+                            "Snorkeling trips to Fujairah (AED 300-500)",
+                            "Yacht charters from Marina (AED 3000-8000/day)"
+                        ]
+                    }
+                }
             }
         }
 
@@ -425,7 +934,9 @@ class DubaiKnowledge:
             "visa|passport|entry|requirements|immigration|documents": "pre_trip_planning",
             "cheap|budget|free|save|affordable|discount|deal": "budget_travel",
             "luxury|expensive|premium|exclusive|vip|high end|fine dining": "luxury_experiences",
-            "emergency|help|police|hospital|lost|problem|urgent|crisis": "emergency_info"
+            "emergency|help|police|hospital|lost|problem|urgent|crisis": "emergency_info",
+            "neighborhood|area|stay|accommodation|hotel|where to stay": "neighborhoods",
+            "metro|tram|bus|transport|nol|taxi|uber|careem|airport": "transport_guidance"
         }
         
         # Find matching sections
