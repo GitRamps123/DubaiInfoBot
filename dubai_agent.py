@@ -50,6 +50,12 @@ RESPONSE FORMAT:
 - Use emojis sparingly but effectively for visual appeal
 - Format information clearly with bullet points or numbered lists when appropriate
 
+FOLLOW-UP QUESTIONS:
+- If this is a follow-up question (like asking for rates, details, directions after a previous recommendation), focus SPECIFICALLY on the items mentioned in the previous conversation
+- Do NOT provide generic information when the user is asking for specifics about previously mentioned places/hotels/restaurants
+- Reference the specific establishments mentioned earlier and provide targeted information about them
+- Maintain conversation continuity and context
+
 Remember: You are a local expert who genuinely cares about helping people make the most of their Dubai experience."""
 
     def is_dubai_related(self, query):
@@ -154,12 +160,16 @@ Remember: You are a local expert who genuinely cares about helping people make t
             if context.get('location_context'):
                 context_info += f"Location Context: Looking for recommendations {context['location_context']}\n"
             if context.get('chat_history'):
-                recent_messages = context['chat_history'][-3:]  # Last 3 messages
+                recent_messages = context['chat_history'][-4:]  # Last 4 messages for better context
                 if len(recent_messages) > 1:
-                    context_info += "Recent Conversation Context:\n"
-                    for msg in recent_messages[:-1]:  # Exclude current message
+                    context_info += "IMPORTANT - Recent Conversation Context (stay focused on this conversation):\n"
+                    for i, msg in enumerate(recent_messages[:-1]):  # Exclude current message
                         role = "User" if msg['role'] == 'user' else "Assistant"
-                        context_info += f"{role}: {msg['content'][:100]}...\n"
+                        # Include more context for recent messages to maintain conversation thread
+                        content_preview = msg['content'][:300] if len(msg['content']) > 300 else msg['content']
+                        context_info += f"{role}: {content_preview}\n"
+                    context_info += f"\nCURRENT USER FOLLOW-UP: {user_query}\n"
+                    context_info += "INSTRUCTION: This appears to be a follow-up question. Please provide specific information related to the previous conversation, not general information.\n"
         
         # Get relevant knowledge from knowledge base
         relevant_info = self.dubai_knowledge.get_relevant_info(user_query, context)
