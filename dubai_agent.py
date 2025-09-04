@@ -110,11 +110,40 @@ Remember: You are a local expert who genuinely cares about helping people make t
         
         return False
 
+    def is_dubai_related_with_context(self, query, context=None):
+        """Check if query is Dubai-related, considering conversation context"""
+        # First check if the query itself is Dubai-related
+        if self.is_dubai_related(query):
+            return True
+        
+        # If not, check if this might be a follow-up question
+        if context and context.get('chat_history'):
+            recent_messages = context['chat_history'][-3:]  # Last 3 messages
+            
+            # Check if any recent message was Dubai-related
+            for msg in recent_messages:
+                if msg.get('content') and self.is_dubai_related(msg['content']):
+                    # This appears to be a follow-up to a Dubai conversation
+                    # Check if the current query is a typical follow-up pattern
+                    follow_up_patterns = [
+                        'what are the rates', 'how much', 'price', 'cost', 'rates',
+                        'more information', 'tell me more', 'details', 'opening hours',
+                        'how to get there', 'directions', 'contact', 'booking',
+                        'availability', 'when', 'where exactly', 'address',
+                        'which one', 'recommend', 'best option', 'compare'
+                    ]
+                    
+                    query_lower = query.lower()
+                    if any(pattern in query_lower for pattern in follow_up_patterns):
+                        return True
+        
+        return False
+
     def get_response(self, user_query, context=None):
         """Generate response for user query with context"""
         
-        # Check if query is Dubai-related
-        if not self.is_dubai_related(user_query):
+        # Check if query is Dubai-related, considering conversation context
+        if not self.is_dubai_related_with_context(user_query, context):
             return "I'm specialized in helping with Dubai-related information only. How can I assist you with something about Dubai today? 🏗️\n\nI can help you with dining, shopping, attractions, transportation, housing, business setup, government services, healthcare, education, entertainment, and much more!"
         
         # Prepare context information
