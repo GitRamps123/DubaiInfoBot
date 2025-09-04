@@ -145,7 +145,6 @@ Remember: You are a local expert who genuinely cares about helping people make t
                     {"role": "system", "content": self.system_prompt},
                     {"role": "user", "content": full_prompt}
                 ],
-                temperature=0.7,
                 max_completion_tokens=1500
             )
             
