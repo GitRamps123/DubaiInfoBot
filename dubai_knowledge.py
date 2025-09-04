@@ -42,6 +42,19 @@ class DubaiKnowledge:
                 "jbr": "Beach destination with The Beach and The Walk",
                 "deira": "Traditional Dubai with souks and heritage sites",
                 "jumeirah": "Upscale residential area with beaches and hotels"
+            },
+            "hotels": {
+                "info": "Dubai offers luxury hotels from beachfront resorts to city center properties",
+                "family_friendly": ["Atlantis The Palm", "JA Ocean View Hotel", "Jumeirah Beach Hotel", "Le Meridien Mina Seyahi", "Ritz-Carlton Dubai"],
+                "luxury": ["Burj Al Arab", "Four Seasons Resort Dubai at Jumeirah Beach", "One&Only Royal Mirage", "Palazzo Versace Dubai"],
+                "business": ["JW Marriott Marquis Dubai", "Conrad Dubai", "Fairmont Dubai", "Shangri-La Hotel Dubai"],
+                "beach_hotels": ["Jumeirah Beach Hotel", "Le Meridien Mina Seyahi", "Sheraton Jumeirah Beach Resort", "Hilton Dubai Jumeirah Beach"],
+                "areas": {
+                    "jumeirah_beach": ["Jumeirah Beach Hotel", "Four Seasons Resort Dubai", "Le Meridien Mina Seyahi", "Sheraton Jumeirah Beach Resort", "Hilton Dubai Jumeirah Beach"],
+                    "palm_jumeirah": ["Atlantis The Palm", "Waldorf Astoria Dubai Palm Jumeirah", "Fairmont The Palm"],
+                    "downtown": ["Address Downtown", "Armani Hotel Dubai", "Rove Downtown"],
+                    "marina": ["Address Dubai Marina", "Le Royal Meridien Beach Resort & Spa", "Ritz-Carlton Dubai International Financial Centre"]
+                }
             }
         }
 
@@ -58,7 +71,8 @@ class DubaiKnowledge:
             "hospital|doctor|health|medical": "healthcare",
             "attraction|visit|tourist|sightseeing": "attractions",
             "visa|emirates id|license|government": "government_services",
-            "area|neighborhood|location|where": "areas"
+            "area|neighborhood|location|where": "areas",
+            "hotel|stay|accommodation|resort": "hotels"
         }
         
         # Find matching sections
@@ -115,6 +129,13 @@ class DubaiKnowledge:
                 "dining": ["The Beach restaurants", "Ripe Market", "Beach bars"],
                 "shopping": ["The Beach", "Marina Walk"],
                 "attractions": ["JBR Beach", "Ain Dubai", "Water sports"]
+            },
+            "jumeirah": {
+                "hotels": ["Jumeirah Beach Hotel", "Four Seasons Resort Dubai", "Le Meridien Mina Seyahi", "Sheraton Jumeirah Beach Resort", "Hilton Dubai Jumeirah Beach"],
+                "family_hotels": ["Jumeirah Beach Hotel (excellent kids club)", "Le Meridien Mina Seyahi (family rooms)", "Sheraton Jumeirah Beach Resort (kids activities)"],
+                "dining": ["Nathan Outlaw at Al Mahara", "La Parrilla", "Shimmers", "Azure Beach"],
+                "attractions": ["Jumeirah Beach", "Wild Wadi Waterpark", "Souk Madinat Jumeirah", "Burj Al Arab viewpoint"],
+                "beaches": ["Jumeirah Beach (public)", "Sunset Beach", "Kite Beach"]
             }
         }
         

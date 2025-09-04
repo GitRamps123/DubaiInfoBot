@@ -55,17 +55,60 @@ Remember: You are a local expert who genuinely cares about helping people make t
     def is_dubai_related(self, query):
         """Check if the query is related to Dubai or UAE"""
         dubai_keywords = [
-            'dubai', 'uae', 'emirates', 'burj', 'sheikh', 'jumeirah', 'marina', 'downtown',
-            'deira', 'bur dubai', 'jbr', 'palm', 'creek', 'mall', 'souk', 'metro',
-            'dirham', 'aed', 'visa', 'residence', 'expo', 'business bay', 'difc',
-            'airport', 'dubai mall', 'burj khalifa', 'burj al arab', 'gold souk',
-            'spice souk', 'dubai creek', 'old dubai', 'new dubai', 'emirati', 'arabic',
-            'middle east', 'gulf', 'desert safari', 'dubai marina', 'jlt', 'barsha',
-            'silicon oasis', 'international city', 'festival city'
+            # Core Dubai terms
+            'dubai', 'uae', 'emirates', 'emirati', 'arabic', 'middle east', 'gulf',
+            
+            # Areas and districts
+            'jumeirah', 'marina', 'downtown', 'deira', 'bur dubai', 'jbr', 'palm',
+            'business bay', 'difc', 'jlt', 'barsha', 'silicon oasis', 'international city',
+            'festival city', 'creek', 'karama', 'satwa', 'oud metha', 'trade centre',
+            'zabeel', 'umm suqeim', 'al qusais', 'rashidiya', 'mirdif', 'warsan',
+            'nad al sheba', 'dubai south', 'al barari', 'springs', 'meadows',
+            'emirates living', 'motor city', 'sports city', 'academic city',
+            'healthcare city', 'internet city', 'media city', 'knowledge village',
+            
+            # Landmarks and attractions  
+            'burj', 'sheikh', 'mall', 'souk', 'metro', 'airport', 'expo',
+            'burj khalifa', 'burj al arab', 'dubai mall', 'gold souk', 'spice souk',
+            'dubai creek', 'dubai marina', 'desert safari', 'fountain', 'aquarium',
+            'miracle garden', 'global village', 'img worlds', 'wild wadi',
+            'atlantis', 'ain dubai', 'dubai frame', 'museum of the future',
+            
+            # Beaches and coastal areas
+            'beach', 'jumeirah beach', 'jbr beach', 'marina beach', 'kite beach',
+            'sunset beach', 'la mer', 'the walk', 'the beach',
+            
+            # Currency and services
+            'dirham', 'aed', 'visa', 'residence', 'emirates id', 'salik',
+            
+            # Transportation
+            'rta', 'nol card', 'abra', 'water taxi', 'dubai taxi',
+            
+            # Common areas suffixes
+            'old dubai', 'new dubai'
         ]
         
         query_lower = query.lower()
-        return any(keyword in query_lower for keyword in dubai_keywords)
+        
+        # Direct keyword matching
+        if any(keyword in query_lower for keyword in dubai_keywords):
+            return True
+        
+        # Check for hotel/place patterns that might be Dubai-related
+        hotel_patterns = [
+            'hotel in', 'hotels in', 'stay in', 'visit in', 'near ', 'around '
+        ]
+        
+        # If it mentions hotels/places with location indicators, likely Dubai-related
+        for pattern in hotel_patterns:
+            if pattern in query_lower:
+                # Look for any Dubai keywords after the pattern
+                pattern_index = query_lower.find(pattern)
+                remaining_text = query_lower[pattern_index:]
+                if any(keyword in remaining_text for keyword in dubai_keywords):
+                    return True
+        
+        return False
 
     def get_response(self, user_query, context=None):
         """Generate response for user query with context"""
@@ -106,7 +149,8 @@ Remember: You are a local expert who genuinely cares about helping people make t
                 max_tokens=1500
             )
             
-            return response.choices[0].message.content.strip()
+            content = response.choices[0].message.content
+            return content.strip() if content else "I apologize, but I couldn't generate a response. Please try again."
             
         except Exception as e:
             return f"I apologize, but I'm experiencing technical difficulties right now. Please try asking your Dubai-related question again in a moment. 🔧\n\nError details: {str(e)}"
