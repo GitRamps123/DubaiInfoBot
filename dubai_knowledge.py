@@ -59,6 +59,22 @@ class DubaiKnowledge:
                     "Use official taxis or ride-sharing apps"
                 ]
             },
+            "language": {
+                "info": "English is widely spoken in Dubai and is the primary business language",
+                "official_language": "Arabic is the official language, but English is extensively used",
+                "tourist_friendly": "Dubai is very English-friendly for tourists and residents",
+                "common_languages": ["English", "Arabic", "Hindi", "Urdu", "Tagalog", "French"],
+                "business_language": "English is the main business and service language",
+                "signage": "Most signs are in both Arabic and English",
+                "services": "All tourist services, hotels, restaurants, and attractions operate in English",
+                "tips": [
+                    "English is sufficient for all tourist activities",
+                    "Hotel staff and tour guides speak excellent English", 
+                    "Restaurant menus are available in English",
+                    "Transportation apps and services are in English",
+                    "Learning basic Arabic phrases is appreciated but not necessary"
+                ]
+            },
             "hotels": {
                 "info": "Dubai offers luxury hotels from beachfront resorts to city center properties",
                 "family_friendly": ["Atlantis The Palm", "JA Ocean View Hotel", "Jumeirah Beach Hotel", "Le Meridien Mina Seyahi", "Ritz-Carlton Dubai"],
@@ -89,7 +105,8 @@ class DubaiKnowledge:
             "visa|emirates id|license|government": "government_services",
             "area|neighborhood|location|where": "areas",
             "hotel|stay|accommodation|resort": "hotels",
-            "safe|safety|security|women|crime|dangerous|solo|travel|tips|advice": "safety"
+            "safe|safety|security|women|crime|dangerous|solo|travel|tips|advice": "safety",
+            "english|language|speak|understand|communicate|translation|barrier": "language"
         }
         
         # Find matching sections

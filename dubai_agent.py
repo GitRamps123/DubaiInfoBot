@@ -94,6 +94,10 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'safe', 'safety', 'security', 'women', 'solo travel', 'crime',
             'dangerous', 'risk', 'precautions', 'tips', 'advice',
             
+            # Language and communication
+            'english', 'language', 'speak', 'understand', 'communicate',
+            'translation', 'interpreter', 'barrier', 'hindi', 'urdu', 'tagalog',
+            
             # Common areas suffixes
             'old dubai', 'new dubai'
         ]
