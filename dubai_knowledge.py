@@ -179,6 +179,49 @@ class DubaiKnowledge:
                 "adventure": ["Desert Safari", "Dubai Aquarium", "IMG Worlds of Adventure"],
                 "beaches": ["JBR Beach", "Jumeirah Beach", "La Mer", "Kite Beach"]
             },
+            "emergency_services": {
+                "lost_passport": {
+                    "immediate_steps": [
+                        "1. Report to Dubai Police immediately - call 999 or visit nearest station",
+                        "2. Get a police report number for the lost passport",
+                        "3. Contact your embassy/consulate immediately",
+                        "4. Apply for emergency travel document or new passport",
+                        "5. Notify your airline if you have upcoming flights"
+                    ],
+                    "embassies_locations": {
+                        "us_consulate": "Dubai World Trade Centre, Sheikh Zayed Road",
+                        "uk_consulate": "Al Seef Road, Bur Dubai",
+                        "australian_consulate": "Level 25, Al Fattan Currency House",
+                        "canadian_consulate": "Jumeirah Emirates Towers"
+                    },
+                    "required_documents": [
+                        "Police report of lost passport",
+                        "Copy of passport if available",
+                        "Passport photos",
+                        "Proof of travel plans",
+                        "ID from home country if available"
+                    ],
+                    "costs": "Emergency passport: varies by nationality (USD 110-200 typical)",
+                    "processing_time": "Emergency travel documents: 1-3 business days"
+                },
+                "general_emergency": {
+                    "police": "999",
+                    "ambulance": "999",
+                    "fire": "997",
+                    "tourist_police": "800 4888",
+                    "dubai_municipality": "800 900"
+                },
+                "medical_emergency": {
+                    "hospitals": [
+                        "Dubai Hospital - Government hospital in Deira",
+                        "Emirates Hospital - Jumeirah",
+                        "Mediclinic City Hospital - Dubai Healthcare City",
+                        "American Hospital - Oud Metha"
+                    ],
+                    "pharmacies": "Available 24/7 at major malls and hospitals",
+                    "insurance": "Travel insurance recommended for tourists"
+                }
+            },
             "government_services": {
                 "visa": "Tourist visas available on arrival for many nationalities",
                 "emirates_id": "Required for all residents",

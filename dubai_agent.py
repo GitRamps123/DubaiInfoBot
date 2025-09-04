@@ -127,6 +127,12 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'electronics', 'fashion', 'clothing', 'shoes', 'bags', 'accessories',
             'discount', 'sale', 'bargain', 'price', 'cost', 'cheap', 'expensive',
             
+            # Emergency and documents
+            'lost', 'stolen', 'emergency', 'help', 'urgent', 'problem',
+            'passport', 'visa', 'id', 'embassy', 'consulate', 'police',
+            'report', 'crime', 'theft', 'accident', 'hospital', 'medical',
+            'contact', 'phone', 'number', 'assistance', 'support',
+            
             # Tourism and travel
             'tourist', 'tourism', 'travel', 'trip', 'visit', 'vacation',
             'holiday', 'sightseeing', 'guide', 'tour', 'itinerary',
