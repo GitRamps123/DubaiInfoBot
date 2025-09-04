@@ -228,6 +228,56 @@ class DubaiKnowledge:
                 "driving_license": "Can be obtained with valid residence visa",
                 "business_setup": "Free zones available for 100% foreign ownership"
             },
+            "vacation_rentals": {
+                "info": "Dubai offers diverse vacation rental options from luxury villas to budget apartments",
+                "major_companies": {
+                    "signature_villas": {
+                        "phone": "+971 4 420 0737",
+                        "website": "www.signaturevillas.ae",
+                        "email": "info@signaturevillas.ae",
+                        "specialties": "Luxury villas on Palm Jumeirah, private pools, beach access"
+                    },
+                    "vacation_bay": {
+                        "phone": "+971 4 240 8288",
+                        "website": "www.vacationbay.com",
+                        "email": "info@vacationbay.com",
+                        "specialties": "Serviced apartments, Dubai Marina, Downtown Dubai"
+                    },
+                    "keyone_homes": {
+                        "phone": "+971 4 447 1777",
+                        "website": "www.keyonehomes.com",
+                        "email": "reservations@keyonehomes.com",
+                        "specialties": "Premium serviced apartments, concierge services"
+                    },
+                    "dubai_holiday_homes": {
+                        "phone": "+971 4 423 8000",
+                        "website": "www.dubaihomes.com",
+                        "email": "bookings@dubaihomes.com",
+                        "specialties": "Wide range from budget to luxury across Dubai"
+                    }
+                },
+                "booking_platforms": {
+                    "airbnb": "www.airbnb.com - wide selection, read reviews carefully",
+                    "vrbo": "www.vrbo.com - family-friendly vacation rentals",
+                    "booking_com": "www.booking.com - apartments and holiday homes",
+                    "agoda": "www.agoda.com - competitive rates in Asia region"
+                },
+                "popular_areas": {
+                    "palm_jumeirah": "Luxury villas and apartments, beach access, AED 800-5000/night",
+                    "dubai_marina": "High-rise apartments, waterfront views, AED 400-2000/night",
+                    "downtown_dubai": "Modern apartments, Burj Khalifa proximity, AED 500-3000/night",
+                    "jbr": "Beach apartments, family-friendly, AED 600-2500/night",
+                    "business_bay": "Business district, canal views, AED 300-1500/night"
+                },
+                "booking_tips": [
+                    "Book 2-3 months ahead for peak season (Nov-Mar)",
+                    "Verify security deposit requirements",
+                    "Check cancellation policies carefully",
+                    "Confirm what's included (utilities, Wi-Fi, cleaning)",
+                    "Ask about parking availability",
+                    "Get contact details for property manager"
+                ]
+            },
             "areas": {
                 "downtown": "Home to Burj Khalifa, Dubai Mall, and Dubai Fountain",
                 "marina": "Modern waterfront living with beaches and dining",
