@@ -190,7 +190,12 @@ Remember: You are a local expert who genuinely cares about helping people make t
                         'budget', 'cheap', 'expensive', 'affordable', 'luxury',
                         'family', 'kids', 'children', 'solo', 'group',
                         'weather', 'clothes', 'what to wear', 'season',
-                        'culture', 'custom', 'etiquette', 'tip', 'advice'
+                        'culture', 'custom', 'etiquette', 'tip', 'advice',
+                        'give more info', 'more info', 'more details', 'tell me about',
+                        'info on', 'about the', 'what about', 'describe',
+                        'the first', 'the second', 'the third', 'number 1', 'number 2', 'number 3',
+                        '1', '2', '3', 'first one', 'second one', 'third one',
+                        'option 1', 'option 2', 'option 3'
                     ]
                     
                     query_lower = query.lower()

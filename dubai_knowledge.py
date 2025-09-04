@@ -446,6 +446,62 @@ class DubaiKnowledge:
                         "grooming": "The Healthy Pet: +971 4 388 5570"
                     }
                 },
+                "nightlife": {
+                    "info": "Dubai has a vibrant nightlife scene with world-class clubs and bars",
+                    "clubs": {
+                        "cavalli_club": {
+                            "name": "Cavalli Club Dubai",
+                            "location": "Fairmont Hotel, Sheikh Zayed Road",
+                            "phone": "+971 4 332 5577",
+                            "website": "www.cavalliclubdubai.com",
+                            "music": "International DJs, house and electronic music",
+                            "dress_code": "Smart elegant attire required",
+                            "best_nights": "Thursday and Friday",
+                            "cover_charge": "AED 200-400 depending on night",
+                            "distance_from_emirates_mall": "10 minutes by car"
+                        },
+                        "soho_garden": {
+                            "name": "Soho Garden",
+                            "location": "Meydan Racecourse Grandstand",
+                            "phone": "+971 4 381 7717",
+                            "website": "www.sohogardendxb.com",
+                            "music": "International DJs, varied genres",
+                            "features": "Indoor club + outdoor garden area",
+                            "dress_code": "Smart casual to elegant",
+                            "best_nights": "Friday and Saturday",
+                            "cover_charge": "AED 150-300",
+                            "distance_from_emirates_mall": "20 minutes by car"
+                        },
+                        "white_dubai": {
+                            "name": "White Dubai",
+                            "location": "Meydan Racecourse",
+                            "phone": "+971 4 381 7750",
+                            "website": "www.whitedubai.com",
+                            "music": "Electronic, house, international DJs",
+                            "features": "Rooftop club with city views",
+                            "dress_code": "Upscale dress code enforced",
+                            "best_nights": "Thursday, Friday, Saturday",
+                            "cover_charge": "AED 250-500"
+                        },
+                        "club_boudoir": {
+                            "name": "Club Boudoir",
+                            "location": "Dubai Marine Beach Resort & Spa",
+                            "phone": "+971 4 346 1111",
+                            "music": "Mixed international music",
+                            "theme": "Parisian-inspired interior",
+                            "dress_code": "Smart elegant",
+                            "distance_from_emirates_mall": "15 minutes by car"
+                        }
+                    },
+                    "booking_tips": [
+                        "Reservations highly recommended, especially weekends",
+                        "Arrive before 11 PM to avoid long queues",
+                        "Dress code strictly enforced at all venues",
+                        "Bring ID - minimum age 21 years",
+                        "Table bookings available with minimum spend",
+                        "Guest list sign-up often available online"
+                    ]
+                },
                 "family_malls": ["Dubai Mall", "Mall of the Emirates", "City Centre Meira"],
                 "tips": [
                     "Many hotels offer kids clubs and family rooms",
