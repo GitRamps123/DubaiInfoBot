@@ -136,6 +136,59 @@ class DubaiKnowledge:
                     "Most malls open 10 AM - 10 PM (later on weekends)"
                 ]
             },
+            "airport_services": {
+                "luggage_storage": {
+                    "info": "Dubai International Airport (DXB) offers multiple luggage storage options for travelers",
+                    "locations": {
+                        "terminal_1": {
+                            "provider": "Smarte Carte",
+                            "location": "Departures level, near check-in counters",
+                            "hours": "24/7",
+                            "contact": "+971 4 224 5555",
+                            "sizes": {
+                                "small": "AED 25 for 24 hours (up to 15kg)",
+                                "medium": "AED 35 for 24 hours (up to 25kg)", 
+                                "large": "AED 50 for 24 hours (up to 32kg)"
+                            }
+                        },
+                        "terminal_3": {
+                            "provider": "Left Baggage Services",
+                            "location": "Departures level, Concourse A and B",
+                            "hours": "24/7",
+                            "contact": "+971 4 224 5555",
+                            "sizes": {
+                                "small": "AED 30 for 24 hours",
+                                "medium": "AED 40 for 24 hours",
+                                "large": "AED 60 for 24 hours"
+                            }
+                        }
+                    },
+                    "booking": {
+                        "advance": "Can book online at www.dubaiairports.ae",
+                        "walk_in": "Available at airport counters",
+                        "payment": "Cash, card, or digital payment accepted"
+                    },
+                    "restrictions": [
+                        "No liquids over 100ml",
+                        "No prohibited items (weapons, electronics with lithium batteries)",
+                        "Maximum storage period: 30 days",
+                        "ID required for drop-off and collection",
+                        "Insurance available for valuable items"
+                    ],
+                    "alternatives": {
+                        "hotel_storage": "Many Dubai hotels offer luggage storage for guests",
+                        "city_lockers": "Some malls have temporary storage lockers",
+                        "baggage_delivery": "Airport baggage delivery services to hotels available"
+                    },
+                    "tips": [
+                        "Book in advance during peak travel seasons",
+                        "Keep storage receipt safe - required for collection",
+                        "Check prohibited items list before storing",
+                        "Consider hotel storage if staying in Dubai",
+                        "Terminal 3 generally has more storage options"
+                    ]
+                }
+            },
             "transportation": {
                 "metro": {
                     "info": "Clean, efficient, and affordable public transport system",

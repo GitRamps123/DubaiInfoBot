@@ -95,8 +95,11 @@ Remember: You are a local expert who genuinely cares about helping people make t
             # Currency and services
             'dirham', 'aed', 'visa', 'residence', 'emirates id', 'salik',
             
-            # Transportation
+            # Transportation and airport
             'rta', 'nol card', 'abra', 'water taxi', 'dubai taxi',
+            'dxb', 'atdxb', 'at dxb', 'luggage', 'baggage', 'storage',
+            'lockers', 'left luggage', 'terminal', 'departure', 'arrival',
+            'flight', 'airline', 'check-in', 'boarding', 'layover',
             
             # Safety and general questions (when asked in Dubai context)
             'safe', 'safety', 'security', 'women', 'solo travel', 'crime',
