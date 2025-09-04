@@ -264,6 +264,138 @@ class DubaiKnowledge:
                     "downtown": ["Address Downtown", "Armani Hotel Dubai", "Rove Downtown"],
                     "marina": ["Address Dubai Marina", "Le Royal Meridien Beach Resort & Spa", "Ritz-Carlton Dubai International Financial Centre"]
                 }
+            },
+            "pre_trip_planning": {
+                "visa_requirements": {
+                    "visa_on_arrival": "Available for 90+ nationalities including US, UK, EU, Australia",
+                    "duration": "30 days (extendable to 60 days)",
+                    "requirements": "Valid passport (6+ months), return ticket, proof of accommodation",
+                    "cost": "Free for eligible nationalities"
+                },
+                "best_time_to_visit": {
+                    "peak_season": "November-March (cooler weather, festivals)",
+                    "shoulder_season": "April-May, September-October (warm but manageable)",
+                    "low_season": "June-August (very hot, indoor activities)"
+                },
+                "sample_itineraries": {
+                    "3_days_highlights": [
+                        "Day 1: Downtown Dubai (Burj Khalifa, Dubai Mall, Dubai Fountain)",
+                        "Day 2: Traditional Dubai (Gold Souk, Spice Souk, Dubai Creek, Al Fahidi)",
+                        "Day 3: Beach & Modern (Palm Jumeirah, JBR, Marina)"
+                    ],
+                    "5_days_comprehensive": [
+                        "Day 1: Downtown & Dubai Mall",
+                        "Day 2: Traditional Dubai & Creek",
+                        "Day 3: Beach day (JBR, Marina)",
+                        "Day 4: Desert Safari & Cultural experiences",
+                        "Day 5: Shopping & relaxation"
+                    ],
+                    "7_days_luxury": [
+                        "Day 1-2: Downtown luxury (Burj Khalifa, fine dining)",
+                        "Day 3-4: Beach resorts & spa treatments",
+                        "Day 5: Desert luxury safari & glamping",
+                        "Day 6: Private yacht & exclusive experiences",
+                        "Day 7: Shopping & departure prep"
+                    ]
+                },
+                "packing_essentials": [
+                    "Lightweight, breathable clothing",
+                    "Modest attire for cultural sites",
+                    "Strong sunscreen (SPF 50+)",
+                    "Comfortable walking shoes",
+                    "Light jacket for air-conditioned spaces",
+                    "Sunglasses and hat",
+                    "Universal power adapter",
+                    "Reusable water bottle"
+                ]
+            },
+            "budget_travel": {
+                "free_attractions": [
+                    "Dubai Fountain show (every 30 minutes)",
+                    "JBR Beach and Marina Walk",
+                    "Al Fahidi Historical District",
+                    "Dubai Creek (without abra ride)",
+                    "Jumeirah Public Beach",
+                    "Gold and Spice Souks (browsing)"
+                ],
+                "cheap_eats": {
+                    "street_food": ["Shawarma (AED 8-15)", "Falafel (AED 10-20)", "Manakish (AED 8-12)"],
+                    "food_courts": ["Dubai Mall food court", "Mall of Emirates food court", "Ibn Battuta food court"],
+                    "local_restaurants": ["Ravi Restaurant (Pakistani)", "Saravana Bhavan (Indian)", "Turkish Village"]
+                },
+                "money_saving_tips": [
+                    "Use Nol Card for all public transport (discounted fares)",
+                    "Happy hours at restaurants (usually 4-7 PM)",
+                    "Free WiFi in malls and hotels",
+                    "Shop during Dubai Shopping Festival for deals",
+                    "Book attractions online for discounts",
+                    "Stay in Deira or Bur Dubai for cheaper accommodation"
+                ],
+                "transport_savings": {
+                    "nol_card": "AED 25 (AED 19 credit + AED 6 card fee)",
+                    "day_pass": "AED 20 for unlimited metro/bus rides",
+                    "walking_areas": "Marina, JBR, Downtown are very walkable"
+                }
+            },
+            "luxury_experiences": {
+                "fine_dining": [
+                    "Nobu at Atlantis (Japanese, AED 400-600)",
+                    "La Petite Maison (French Mediterranean, AED 300-500)",
+                    "Atmosphere (World's highest restaurant, AED 500-800)",
+                    "Ossiano (Underwater dining, AED 600-1000)"
+                ],
+                "exclusive_activities": [
+                    "Private desert safari with falconry (AED 2000+)",
+                    "Helicopter tours over Dubai (AED 1500-3000)",
+                    "Private yacht charter (AED 3000-8000/day)",
+                    "Hot air balloon over desert (AED 1200)",
+                    "Private shopping tours with stylist"
+                ],
+                "luxury_spas": [
+                    "Talise Spa at Burj Al Arab",
+                    "The Spa at Four Seasons Resort",
+                    "One&Only Spa",
+                    "ShuiQi Spa at Atlantis"
+                ],
+                "vip_services": [
+                    "Fast-track airport services",
+                    "Private transfer services",
+                    "Concierge and personal shopping",
+                    "VIP access to attractions"
+                ]
+            },
+            "emergency_info": {
+                "emergency_numbers": {
+                    "police": "999",
+                    "ambulance": "999",
+                    "fire": "997",
+                    "tourist_police": "+971 4 609 6999"
+                },
+                "medical_facilities": [
+                    "Dubai Hospital (Government)",
+                    "American Hospital Dubai (Private)",
+                    "Emirates Hospital (Private)",
+                    "Mediclinic City Hospital"
+                ],
+                "embassies": {
+                    "us_consulate": "+971 4 311 6000",
+                    "uk_consulate": "+971 4 309 4444",
+                    "embassy_location": "Most embassies located in Diplomatic Area"
+                },
+                "lost_documents": [
+                    "Report to nearest police station",
+                    "Contact your embassy/consulate",
+                    "Visit immigration office for exit permit if needed",
+                    "Keep copies of important documents separately"
+                ],
+                "heat_safety": [
+                    "Drink water frequently (3-4 liters/day)",
+                    "Avoid midday sun (11 AM - 4 PM)",
+                    "Wear light-colored, loose clothing",
+                    "Seek air conditioning regularly",
+                    "Watch for heat exhaustion symptoms"
+                ],
+                "pharmacies": "Available 24/7 in major areas, Boots and Life pharmacies common"
             }
         }
 
@@ -288,7 +420,12 @@ class DubaiKnowledge:
             "weather|climate|temperature|hot|cold|rain|summer|winter|clothes|clothing": "weather",
             "culture|custom|etiquette|tradition|religion|dress|modest|ramadan|friday": "culture",
             "budget|cost|money|price|cheap|expensive|dirham|aed|currency|exchange": "budget",
-            "family|families|kids|children|child|playground|activities|stroller": "families"
+            "family|families|kids|children|child|playground|activities|stroller": "families",
+            "plan|planning|itinerary|trip|visit|days|schedule|when|best time": "pre_trip_planning",
+            "visa|passport|entry|requirements|immigration|documents": "pre_trip_planning",
+            "cheap|budget|free|save|affordable|discount|deal": "budget_travel",
+            "luxury|expensive|premium|exclusive|vip|high end|fine dining": "luxury_experiences",
+            "emergency|help|police|hospital|lost|problem|urgent|crisis": "emergency_info"
         }
         
         # Find matching sections
@@ -313,6 +450,16 @@ class DubaiKnowledge:
         # Add practical information for tourists
         if any(pattern in query_lower for pattern in ['tip', 'advice', 'help', 'guide', 'information']):
             location_context += "Practical Tourist Information: Include helpful tips, costs, timings, and local advice. "
+            
+        # Add persona-specific context
+        if any(pattern in query_lower for pattern in ['budget', 'cheap', 'affordable', 'save']):
+            location_context += "Budget Travel Focus: Prioritize free attractions, cheap eats, money-saving tips. "
+        elif any(pattern in query_lower for pattern in ['luxury', 'premium', 'exclusive', 'fine dining']):
+            location_context += "Luxury Travel Focus: Include high-end options, premium experiences, VIP services. "
+        elif any(pattern in query_lower for pattern in ['family', 'kids', 'children']):
+            location_context += "Family Travel Focus: Include kid-friendly activities, family facilities, safety tips. "
+        elif any(pattern in query_lower for pattern in ['emergency', 'help', 'lost', 'problem']):
+            location_context += "Emergency Assistance: Provide immediate help, contact numbers, step-by-step guidance. "
         
         # Format the knowledge for the AI
         knowledge_text = location_context
@@ -328,6 +475,10 @@ class DubaiKnowledge:
                             knowledge_text += f"- {key}: {value}\n"
                     knowledge_text += "\n"
         
+        # Ensure we always have some basic information
+        if not relevant_sections and not any(keyword in query_lower for keyword in ['hello', 'hi', 'thanks']):
+            knowledge_text += "\nGeneral Dubai Information: Dubai is a modern city in the UAE, known for luxury shopping, ultramodern architecture, and vibrant nightlife. It's a major business hub and tourist destination.\n"
+            
         return knowledge_text
 
     def get_area_recommendations(self, area_name):
