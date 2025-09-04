@@ -143,6 +143,12 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'weather', 'climate', 'temperature', 'season', 'clothes',
             'culture', 'custom', 'tradition', 'etiquette', 'tip', 'advice',
             
+            # Travel preparation and essentials
+            'power', 'adapter', 'adapters', 'voltage', 'plug', 'electrical',
+            'outlets', 'charger', 'charging', 'electronics', 'uk plug',
+            'type g', 'converter', 'transformer', 'watts', 'volts',
+            'packing', 'pack', 'bring', 'need', 'requirements', 'essentials',
+            
             # Common areas suffixes
             'old dubai', 'new dubai'
         ]

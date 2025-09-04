@@ -187,6 +187,51 @@ class DubaiKnowledge:
                         "Consider hotel storage if staying in Dubai",
                         "Terminal 3 generally has more storage options"
                     ]
+                },
+                "electrical_info": {
+                    "info": "Dubai uses different electrical standards than many countries - check requirements before travel",
+                    "voltage": "230V AC, 50Hz",
+                    "plug_types": {
+                        "type_g": "British-style 3-pin plug (most common)",
+                        "type_c": "European 2-pin plug (less common)",
+                        "type_d": "Indian-style 3-pin plug (some older buildings)"
+                    },
+                    "uk_travelers": {
+                        "adapter_needed": "No - Dubai uses same Type G plugs as UK",
+                        "voltage_compatible": "Yes - both use 230V",
+                        "recommendation": "UK devices work directly in Dubai without adapters"
+                    },
+                    "other_countries": {
+                        "us_canada": {
+                            "adapter_needed": "Yes - need Type G adapter",
+                            "voltage": "Need voltage converter (US uses 110V, Dubai uses 230V)",
+                            "devices": "Check if your device supports 100-240V input"
+                        },
+                        "europe": {
+                            "adapter_needed": "Yes - need Type G adapter (or Type C to Type G)",
+                            "voltage": "Compatible - both use 230V",
+                            "devices": "Most European devices work with just plug adapter"
+                        }
+                    },
+                    "where_to_buy": {
+                        "airport": "Dubai Duty Free has adapters (AED 25-50)",
+                        "malls": "Carrefour, Lulu, electronics stores (AED 15-40)",
+                        "hotels": "Many hotels provide adapters on request",
+                        "online_advance": "Amazon, electronics stores before travel"
+                    },
+                    "device_compatibility": {
+                        "universal_adapters": "Work for multiple plug types, recommended for frequent travelers",
+                        "phone_chargers": "Most modern chargers are dual voltage (100-240V)",
+                        "laptops": "Check power brick - most support dual voltage",
+                        "hair_dryers": "Often need voltage converter, check hotel amenities first"
+                    },
+                    "tips": [
+                        "Check device labels for voltage compatibility (100-240V is universal)",
+                        "Hotels often provide adapters and sometimes hair dryers",
+                        "Buy adapters before travel for better prices",
+                        "Universal adapters good for multiple countries",
+                        "USB charging is standard worldwide"
+                    ]
                 }
             },
             "transportation": {
