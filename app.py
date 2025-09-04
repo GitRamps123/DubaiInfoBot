@@ -134,17 +134,15 @@ with tab1:
             st.session_state.messages = [st.session_state.messages[0]]  # Keep welcome message
             st.rerun()
 
-    # Chat container for proper layout
-    chat_container = st.container()
-    
-    # Display chat history in the container
-    with chat_container:
-        for message in st.session_state.messages:
-            with st.chat_message(message["role"]):
-                st.markdown(message["content"])
+    # Display chat history
+    for message in st.session_state.messages:
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
 
-    # Chat input - this will automatically position at bottom
-    if prompt := st.chat_input("Ask me anything about Dubai..."):
+    # Chat input at bottom
+    prompt = st.chat_input("Ask me anything about Dubai...")
+    
+    if prompt:
         # Add location context if available
         full_prompt = prompt
         if st.session_state.location_context and "near" not in prompt.lower():
