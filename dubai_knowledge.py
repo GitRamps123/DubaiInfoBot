@@ -389,6 +389,63 @@ class DubaiKnowledge:
                     "Dubai Parks and Resorts"
                 ],
                 "family_beaches": ["JBR Beach", "Jumeirah Beach", "La Mer", "Marina Beach"],
+                "pet_friendly": {
+                    "info": "Most public beaches in Dubai don't allow pets, but there are specific pet-friendly options",
+                    "allowed_locations": {
+                        "the_pointe_palm_jumeirah": {
+                            "name": "The Pointe at Palm Jumeirah",
+                            "phone": "+971 4 455 8888",
+                            "website": "www.thepointe.ae",
+                            "pet_policy": "Dogs allowed on leash in outdoor areas and promenade",
+                            "facilities": "Pet-friendly restaurants, water bowls available",
+                            "restrictions": "Must be on leash, clean up required"
+                        },
+                        "city_walk": {
+                            "name": "City Walk",
+                            "phone": "+971 4 317 3999",
+                            "website": "www.citywalk.ae",
+                            "pet_policy": "Dogs welcome in outdoor areas",
+                            "facilities": "Pet-friendly cafes and shops",
+                            "restrictions": "Leash required, designated pet areas"
+                        },
+                        "private_beach_clubs": {
+                            "zero_gravity": {
+                                "name": "Zero Gravity Beach Club",
+                                "phone": "+971 4 399 0009",
+                                "pet_policy": "Call ahead - sometimes allow pets in specific areas",
+                                "note": "Pet policy varies, advance permission required"
+                            }
+                        }
+                    },
+                    "alternative_options": {
+                        "al_warqa_pond_park": {
+                            "name": "Al Warqa Pond Park",
+                            "location": "Al Warqa area",
+                            "features": "Dedicated off-leash dog park area",
+                            "hours": "6 AM - 11 PM",
+                            "cost": "Free"
+                        },
+                        "al_khawaneej_walk": {
+                            "name": "Al Khawaneej Walk",
+                            "location": "Al Khawaneej area",
+                            "features": "Walking trails, pet-friendly",
+                            "note": "Popular with dog owners for exercise"
+                        }
+                    },
+                    "general_rules": [
+                        "All pets must be vaccinated and have health certificates",
+                        "Dogs must be on leash in public areas",
+                        "Clean up after your pet is mandatory",
+                        "Bring water for your pet (Dubai heat)",
+                        "Check specific venue policies before visiting",
+                        "Some beaches prohibit pets entirely - always confirm"
+                    ],
+                    "pet_services": {
+                        "veterinary": "Dubai Veterinary Clinic: +971 4 337 6116",
+                        "pet_supplies": "Petland: Multiple locations, +971 4 348 7733",
+                        "grooming": "The Healthy Pet: +971 4 388 5570"
+                    }
+                },
                 "family_malls": ["Dubai Mall", "Mall of the Emirates", "City Centre Meira"],
                 "tips": [
                     "Many hotels offer kids clubs and family rooms",
