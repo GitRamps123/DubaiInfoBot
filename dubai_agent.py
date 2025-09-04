@@ -8,7 +8,7 @@ class DubaiAgent:
         # the newest OpenAI model is "gpt-5" which was released August 7, 2025.
         # do not change this unless explicitly requested by the user
         self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-        self.model = "gpt-5"
+        self.model = "gpt-4o"  # Using gpt-4o temporarily for stability
         self.dubai_knowledge = DubaiKnowledge()
         
         self.system_prompt = """You are a friendly and knowledgeable Dubai AI Assistant. You are an expert on all aspects of Dubai and the UAE, designed to help tourists, residents, and nationals with comprehensive information and location-aware recommendations.
@@ -145,14 +145,25 @@ Remember: You are a local expert who genuinely cares about helping people make t
                     {"role": "system", "content": self.system_prompt},
                     {"role": "user", "content": full_prompt}
                 ],
-                max_completion_tokens=1500
+                max_tokens=1500,
+                temperature=0.7
             )
             
+            # Debug: Check if we got a response
+            if not response or not response.choices:
+                return "I apologize, but I received an empty response from the AI service. Please try again."
+            
             content = response.choices[0].message.content
-            return content.strip() if content else "I apologize, but I couldn't generate a response. Please try again."
+            if not content:
+                return "I apologize, but the response was empty. Please try asking your Dubai question again."
+            
+            return content.strip()
             
         except Exception as e:
-            return f"I apologize, but I'm experiencing technical difficulties right now. Please try asking your Dubai-related question again in a moment. 🔧\n\nError details: {str(e)}"
+            error_msg = str(e)
+            if "authentication" in error_msg.lower() or "api key" in error_msg.lower():
+                return "I'm having trouble connecting to the AI service. Please check that the API key is properly configured."
+            return f"I apologize, but I'm experiencing technical difficulties right now. Please try asking your Dubai-related question again in a moment. 🔧\n\nError details: {error_msg}"
 
     def validate_response(self, response):
         """Validate that response is appropriate and Dubai-focused"""
