@@ -121,6 +121,12 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'indian', 'chinese', 'italian', 'arabic', 'lebanese', 'turkish',
             'thai', 'mexican', 'american', 'european', 'asian', 'mediterranean',
             
+            # Shopping and commerce
+            'buy', 'purchase', 'shopping', 'shop', 'store', 'market', 'souk',
+            'gold', 'jewelry', 'jewellery', 'diamond', 'watch', 'perfume',
+            'electronics', 'fashion', 'clothing', 'shoes', 'bags', 'accessories',
+            'discount', 'sale', 'bargain', 'price', 'cost', 'cheap', 'expensive',
+            
             # Tourism and travel
             'tourist', 'tourism', 'travel', 'trip', 'visit', 'vacation',
             'holiday', 'sightseeing', 'guide', 'tour', 'itinerary',

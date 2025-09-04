@@ -94,6 +94,32 @@ class DubaiKnowledge:
                     "perfume_souk": "Traditional and modern fragrances, oud specialty"
                 },
                 "outlets": ["Dubai Outlet Mall", "The Outlet Village - discounted luxury brands"],
+                "gold_shopping": {
+                    "info": "Dubai is a global hub for gold trading with competitive prices and tax-free shopping",
+                    "locations": [
+                        "Gold Souk (Deira) - traditional market with 300+ shops",
+                        "Dubai Mall - luxury jewelry boutiques",
+                        "Mall of the Emirates - international jewelry brands",
+                        "Karama Market - budget-friendly options"
+                    ],
+                    "types": [
+                        "22K and 24K gold jewelry",
+                        "Diamond jewelry and engagement rings",
+                        "Traditional Arabic designs",
+                        "Modern international styles",
+                        "Gold coins and bars"
+                    ],
+                    "prices": "Based on daily gold rates + making charges (AED 20-200 per gram)",
+                    "tips": [
+                        "Bargaining is expected in traditional souks",
+                        "Fixed prices in mall stores",
+                        "Check daily gold rates before shopping",
+                        "Always ask for purity certificate",
+                        "Compare prices across multiple shops",
+                        "Best deals often in Gold Souk",
+                        "Tax-free for tourists"
+                    ]
+                },
                 "what_to_buy": [
                     "Gold and jewelry (tax-free, competitive prices)",
                     "Electronics and gadgets",
