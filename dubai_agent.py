@@ -109,7 +109,17 @@ Remember: You are a local expert who genuinely cares about helping people make t
             # Entertainment and nightlife
             'club', 'clubs', 'bar', 'bars', 'nightlife', 'party', 'dance',
             'music', 'dj', 'entertainment', 'show', 'theater', 'cinema',
-            'rooftop', 'lounge', 'pub', 'disco', 'events',
+            'rooftop', 'lounge', 'pub', 'disco', 'events', 'alcohol', 'drink',
+            'drinks', 'cocktail', 'cocktails', 'wine', 'beer', 'spirits',
+            'brunch', 'brunches', 'friday brunch', 'weekend brunch',
+            
+            # Food and dining
+            'restaurant', 'restaurants', 'food', 'eat', 'dining', 'menu',
+            'breakfast', 'lunch', 'dinner', 'snack', 'buffet', 'cafe',
+            'coffee', 'tea', 'dessert', 'cuisine', 'halal', 'vegetarian',
+            'vegan', 'seafood', 'steak', 'pizza', 'burger', 'sushi',
+            'indian', 'chinese', 'italian', 'arabic', 'lebanese', 'turkish',
+            'thai', 'mexican', 'american', 'european', 'asian', 'mediterranean',
             
             # Tourism and travel
             'tourist', 'tourism', 'travel', 'trip', 'visit', 'vacation',

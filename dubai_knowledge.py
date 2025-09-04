@@ -30,7 +30,54 @@ class DubaiKnowledge:
                     "Alcohol available in licensed restaurants",
                     "Halal food is the standard",
                     "Room service available 24/7 in most hotels"
-                ]
+                ],
+                "alcohol": {
+                    "info": "Alcohol is available in licensed venues throughout Dubai",
+                    "where_to_buy": [
+                        "Licensed restaurants and bars",
+                        "Hotels and resorts",
+                        "Dubai Duty Free (airport)",
+                        "Licensed liquor stores (MMI, African + Eastern)"
+                    ],
+                    "rules": [
+                        "Must be 21+ to purchase and consume",
+                        "Residents need alcohol license for home consumption",
+                        "Tourists can drink in licensed venues without license",
+                        "No drinking in public spaces or streets",
+                        "No alcohol during Ramadan daylight hours in public"
+                    ],
+                    "popular_venues": [
+                        "Skybar (Four Points Sheraton) - rooftop views",
+                        "Zero Gravity - beach club with pool",
+                        "Atmosphere (Burj Khalifa) - world's highest bar",
+                        "Buddha Bar - sophisticated cocktails",
+                        "White Dubai - rooftop nightclub"
+                    ]
+                },
+                "brunch": {
+                    "info": "Friday brunch is a Dubai institution and social event",
+                    "when": "Fridays, typically 12 PM - 4 PM",
+                    "style": "All-you-can-eat buffets with free-flowing drinks",
+                    "popular_venues": [
+                        "Saffron (Atlantis) - AED 399 with alcohol",
+                        "Al Qasr (Madinat Jumeirah) - AED 450 with alcohol", 
+                        "Brunch & Cake - trendy casual brunch",
+                        "The Eloquent Elephant - British-style brunch",
+                        "Reform Social & Grill - gastropub brunch"
+                    ],
+                    "price_ranges": {
+                        "soft_drinks": "AED 150-250",
+                        "with_alcohol": "AED 300-600",
+                        "premium": "AED 600+"
+                    },
+                    "tips": [
+                        "Book in advance, especially for popular venues",
+                        "Dress code usually smart casual",
+                        "Often includes live entertainment",
+                        "Family-friendly options available",
+                        "Pool and beach access often included"
+                    ]
+                }
             },
             "shopping": {
                 "info": "Dubai is a shopping paradise with luxury malls, traditional souks, and outlets",
