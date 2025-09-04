@@ -43,6 +43,22 @@ class DubaiKnowledge:
                 "deira": "Traditional Dubai with souks and heritage sites",
                 "jumeirah": "Upscale residential area with beaches and hotels"
             },
+            "safety": {
+                "info": "Dubai is one of the safest cities in the world with very low crime rates",
+                "women_safety": "Dubai is extremely safe for women, including solo female travelers",
+                "general_safety": "Very safe for tourists and residents, with efficient police and security",
+                "emergency_numbers": "Police: 999, Tourist Police: 800 4888",
+                "cultural_respect": "Dress modestly in public areas, especially outside beach/pool areas",
+                "areas_to_avoid": "Dubai has no dangerous areas, but avoid excessive drinking in public",
+                "transportation_safety": "All public transport and taxis are safe, including for women traveling alone",
+                "tips": [
+                    "Dubai has 24/7 security and surveillance in most areas",
+                    "Women can travel alone safely at any time of day",
+                    "Respect local customs and dress codes",
+                    "Keep emergency numbers handy",
+                    "Use official taxis or ride-sharing apps"
+                ]
+            },
             "hotels": {
                 "info": "Dubai offers luxury hotels from beachfront resorts to city center properties",
                 "family_friendly": ["Atlantis The Palm", "JA Ocean View Hotel", "Jumeirah Beach Hotel", "Le Meridien Mina Seyahi", "Ritz-Carlton Dubai"],
@@ -72,7 +88,8 @@ class DubaiKnowledge:
             "attraction|visit|tourist|sightseeing": "attractions",
             "visa|emirates id|license|government": "government_services",
             "area|neighborhood|location|where": "areas",
-            "hotel|stay|accommodation|resort": "hotels"
+            "hotel|stay|accommodation|resort": "hotels",
+            "safe|safety|security|women|crime|dangerous|solo|travel|tips|advice": "safety"
         }
         
         # Find matching sections

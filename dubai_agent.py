@@ -90,6 +90,10 @@ Remember: You are a local expert who genuinely cares about helping people make t
             # Transportation
             'rta', 'nol card', 'abra', 'water taxi', 'dubai taxi',
             
+            # Safety and general questions (when asked in Dubai context)
+            'safe', 'safety', 'security', 'women', 'solo travel', 'crime',
+            'dangerous', 'risk', 'precautions', 'tips', 'advice',
+            
             # Common areas suffixes
             'old dubai', 'new dubai'
         ]
