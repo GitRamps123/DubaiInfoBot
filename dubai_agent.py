@@ -90,6 +90,9 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'dubai creek', 'dubai marina', 'desert safari', 'fountain', 'aquarium',
             'miracle garden', 'global village', 'img worlds', 'wild wadi',
             'atlantis', 'ain dubai', 'dubai frame', 'museum of the future',
+            'zoo', 'aquarium', 'safari', 'animals', 'wildlife', 'theme park',
+            'attraction', 'attractions', 'tourist', 'tourism', 'visit', 'see',
+            'places to go', 'things to do', 'activities', 'entertainment',
             
             # Beaches and coastal areas
             'beach', 'jumeirah beach', 'jbr beach', 'marina beach', 'kite beach',
