@@ -117,6 +117,11 @@ Remember: You are a local expert who genuinely cares about helping people make t
             # Safety and general questions (when asked in Dubai context)
             'safe', 'safety', 'security', 'women', 'solo travel', 'crime',
             'dangerous', 'risk', 'precautions', 'tips', 'advice',
+            'laws', 'legal', 'illegal', 'penalties', 'punishment', 'fines',
+            'drugs', 'narcotics', 'marijuana', 'cannabis', 'substances',
+            'drones', 'drone', 'vaping', 'vape', 'e-cigarette', 'smoking',
+            'e-scooters', 'scooter', 'alcohol', 'drinking', 'public drinking',
+            'banned', 'prohibited', 'restrictions', 'heavy penalties',
             
             # Technology and telecommunications
             'sim card', 'sim', 'esim', 'e-sim', 'prepaid', 'postpaid',
