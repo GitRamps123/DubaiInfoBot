@@ -139,6 +139,8 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'desert activities', 'outdoor activities', 'extreme sports',
             'hot air balloon', 'balloon ride', 'helicopter tour', 'seaplane',
             'skydiving', 'aerial tour', 'flight experience', 'scenic flight',
+            'camping', 'desert camping', 'overnight', 'glamping', 'camp',
+            'falcons', 'falconry', 'falcon show', 'bird of prey', 'traditional sport',
             
             # Car rentals and luxury vehicles
             'lamborghini', 'ferrari', 'porsche', 'maserati', 'bentley',
@@ -190,6 +192,7 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'culture', 'custom', 'tradition', 'etiquette', 'tip', 'advice',
             'museums', 'museum', 'gallery', 'art', 'history', 'heritage',
             'exhibition', 'cultural sites', 'historical', 'artifacts',
+            'emirati culture', 'bedouin', 'traditional activities',
             
             # Hatta and day trips
             'hatta', 'hatta dam', 'heritage village', 'day trip', 'kayak',

@@ -716,6 +716,139 @@ class DubaiKnowledge:
                     "safety": "Large crowds, keep valuables secure, stay hydrated"
                 }
             },
+            "desert_camping": {
+                "info": "Desert camping offers an authentic Bedouin experience under the stars in Dubai's desert",
+                "camping_types": {
+                    "luxury_camping": {
+                        "providers": [
+                            {
+                                "name": "Al Maha Desert Resort",
+                                "contact": "+971 4 832 9900",
+                                "price": "AED 3000-6000 per night",
+                                "features": "Luxury tents, private pools, spa, wildlife viewing",
+                                "location": "Dubai Desert Conservation Reserve"
+                            },
+                            {
+                                "name": "Bab Al Shams Desert Resort",
+                                "contact": "+971 4 832 6699",
+                                "price": "AED 1500-3000 per night",
+                                "features": "Traditional architecture, pool, desert activities",
+                                "location": "Al Qudra Desert"
+                            }
+                        ]
+                    },
+                    "traditional_camping": {
+                        "providers": [
+                            {
+                                "name": "Platinum Heritage",
+                                "contact": "+971 4 388 4044",
+                                "price": "AED 800-1200 per person",
+                                "features": "Authentic Bedouin camp, camel rides, falcon shows",
+                                "duration": "Overnight with dinner and breakfast"
+                            },
+                            {
+                                "name": "Arabian Adventures",
+                                "contact": "+971 4 303 4888",
+                                "price": "AED 600-900 per person",
+                                "features": "Traditional tents, BBQ dinner, cultural shows",
+                                "activities": "Sandboarding, camel riding, henna"
+                            }
+                        ]
+                    },
+                    "budget_camping": {
+                        "options": [
+                            {
+                                "name": "Desert Safari Companies",
+                                "price": "AED 300-500 per person",
+                                "features": "Basic camping, shared facilities, group experience",
+                                "note": "Book through various tour operators"
+                            }
+                        ]
+                    }
+                },
+                "activities_included": [
+                    "Camel riding and camel farm visits",
+                    "Sandboarding on desert dunes",
+                    "Falcon shows and falconry demonstrations",
+                    "Traditional Arabic coffee and dates",
+                    "Henna painting and cultural activities",
+                    "Stargazing and astronomy sessions",
+                    "Traditional Emirati breakfast"
+                ],
+                "best_season": "October to April (cooler nights, comfortable for sleeping outdoors)",
+                "what_to_bring": [
+                    "Warm clothing for desert nights (can get cold)",
+                    "Sunscreen and sunglasses",
+                    "Camera for sunset and sunrise",
+                    "Personal toiletries",
+                    "Comfortable walking shoes"
+                ],
+                "booking_tips": {
+                    "advance_booking": "2-4 weeks recommended, especially winter months",
+                    "group_discounts": "Available for families and larger groups",
+                    "cancellation": "Weather-dependent, most operators offer rescheduling"
+                }
+            },
+            "falconry_experiences": {
+                "info": "Falconry is the UAE's national sport and cultural heritage, deeply rooted in Bedouin tradition",
+                "where_to_experience": {
+                    "heritage_village": {
+                        "location": "Al Fahidi Historical District",
+                        "shows": "Daily falcon demonstrations",
+                        "cost": "Free with heritage village entry",
+                        "timings": "Multiple shows throughout the day"
+                    },
+                    "desert_camps": {
+                        "providers": [
+                            {
+                                "name": "Platinum Heritage",
+                                "contact": "+971 4 388 4044",
+                                "experience": "Authentic falconry with Emirati falconers",
+                                "price": "Included in desert safari packages",
+                                "features": "Interactive experience, hold falcons, learn techniques"
+                            },
+                            {
+                                "name": "Al Maha Desert Resort",
+                                "contact": "+971 4 832 9900",
+                                "experience": "Private falconry sessions for guests",
+                                "price": "Included for resort guests",
+                                "features": "Professional falconers, photography opportunities"
+                            }
+                        ]
+                    },
+                    "dubai_aquarium": {
+                        "location": "Dubai Mall",
+                        "shows": "Regular bird of prey demonstrations",
+                        "contact": "+971 4 448 5200",
+                        "features": "Educational shows about UAE birds"
+                    }
+                },
+                "cultural_significance": {
+                    "history": "Falconry dates back over 4000 years in the Arabian Peninsula",
+                    "tradition": "Essential skill for Bedouin survival in desert hunting",
+                    "modern_role": "National sport and cultural preservation",
+                    "unesco_status": "UNESCO Intangible Cultural Heritage"
+                },
+                "falcon_types": [
+                    "Peregrine Falcon (fastest bird, up to 300 km/h)",
+                    "Saker Falcon (most prized in UAE falconry)",
+                    "Gyr Falcon (largest and most powerful)",
+                    "Barbary Falcon (traditional hunting bird)"
+                ],
+                "falcon_hospital": {
+                    "name": "Dubai Falcon Hospital",
+                    "location": "Nad Al Sheba",
+                    "contact": "+971 4 337 6888",
+                    "tours": "Educational tours available by appointment",
+                    "services": "Medical care, breeding, training facilities"
+                },
+                "learning_opportunities": {
+                    "beginner_sessions": "Most desert camps offer introductory experiences",
+                    "advanced_training": "Private lessons available through specialized centers",
+                    "equipment": "Gloves and gear provided during demonstrations",
+                    "photography": "Most venues allow photos with falcons"
+                }
+            },
             "museums": {
                 "dubai_museum": {
                     "name": "Dubai Museum",
