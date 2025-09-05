@@ -92,8 +92,12 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'beach', 'jumeirah beach', 'jbr beach', 'marina beach', 'kite beach',
             'sunset beach', 'la mer', 'the walk', 'the beach',
             
-            # Currency and services
+            # Currency and banking services
             'dirham', 'aed', 'visa', 'residence', 'emirates id', 'salik',
+            'atm', 'atms', 'cash', 'money', 'exchange', 'currency exchange',
+            'usd', 'dollars', 'euro', 'pounds', 'bank', 'banking',
+            'withdraw', 'withdrawal', 'credit card', 'debit card',
+            'mastercard', 'visa card', 'american express', 'forex',
             
             # Transportation and airport
             'rta', 'nol card', 'abra', 'water taxi', 'dubai taxi',

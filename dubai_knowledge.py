@@ -2858,6 +2858,7 @@ class DubaiKnowledge:
             "weather|climate|temperature|hot|cold|rain|summer|winter|clothes|clothing": "weather",
             "culture|custom|etiquette|tradition|religion|dress|modest|ramadan|friday": "culture",
             "budget|cost|money|price|cheap|expensive|dirham|aed|currency|exchange": "budget",
+            "atm|atms|bank|banking|cash|withdraw|currency|usd|dollars|visa card|mastercard": "banking_services",
             "family|families|kids|children|child|playground|activities|stroller": "families",
             "plan|planning|itinerary|trip|visit|days|schedule|when|best time": "pre_trip_planning",
             "visa|passport|entry|requirements|immigration|documents": "pre_trip_planning",
