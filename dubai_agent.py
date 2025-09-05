@@ -165,6 +165,11 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'report', 'crime', 'theft', 'accident', 'hospital', 'medical',
             'contact', 'phone', 'number', 'assistance', 'support',
             
+            # Marriage and legal services
+            'marriage', 'married', 'wedding', 'get married', 'civil marriage',
+            'religious marriage', 'marriage certificate', 'marriage license',
+            'wedding venues', 'marriage registration', 'legal marriage',
+            
             # Tourism and travel
             'tourist', 'tourism', 'travel', 'trip', 'visit', 'vacation',
             'holiday', 'sightseeing', 'guide', 'tour', 'itinerary',

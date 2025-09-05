@@ -771,6 +771,140 @@ class DubaiKnowledge:
                     "briefings": "Mandatory safety briefings before all flights"
                 }
             },
+            "marriage_services": {
+                "legal_requirements": {
+                    "info": "Marriage in Dubai requires specific documentation and procedures depending on nationality and religion",
+                    "general_requirements": [
+                        "Valid passport and UAE residence visa (if applicable)",
+                        "No objection certificate from home country embassy",
+                        "Medical fitness certificate from approved clinic",
+                        "Passport-size photographs (white background)",
+                        "Birth certificates (translated and attested)",
+                        "Divorce decree (if previously married, translated and attested)"
+                    ],
+                    "age_requirements": "Male: 18+ years, Female: 18+ years (parental consent if under 21)"
+                },
+                "marriage_types": {
+                    "civil_marriage": {
+                        "venue": "Dubai Courts or Dubai Municipality",
+                        "contact": "+971 4 608 8888 (Dubai Courts)",
+                        "requirements": "Non-Muslim expatriates only",
+                        "process": "Submit documents → Medical test → Court appointment → Ceremony",
+                        "cost": "AED 1,000-2,000 for fees and documentation",
+                        "duration": "2-4 weeks processing time"
+                    },
+                    "religious_marriage": {
+                        "muslim_marriage": {
+                            "venue": "Dubai Courts Islamic Section",
+                            "contact": "+971 4 608 8888",
+                            "requirements": "At least one party must be Muslim",
+                            "process": "Islamic marriage contract (Nikah)",
+                            "witnesses": "Two male witnesses required"
+                        },
+                        "christian_marriage": {
+                            "venues": ["St. Mary's Catholic Church", "Union Church of Dubai"],
+                            "contact": "+971 4 337 0247 (St. Mary's)",
+                            "requirements": "Church membership or approval required",
+                            "pre_marriage": "Pre-marriage counseling sessions"
+                        }
+                    }
+                },
+                "documentation_process": {
+                    "embassy_procedures": {
+                        "info": "Most embassies require appointments for no objection certificates",
+                        "common_embassies": {
+                            "us_consulate": "+971 4 309 4000",
+                            "uk_consulate": "+971 4 309 4444",
+                            "indian_consulate": "+971 4 397 1222",
+                            "canadian_consulate": "+971 4 404 8444"
+                        },
+                        "processing_time": "7-15 days for embassy documentation"
+                    },
+                    "medical_certificates": {
+                        "approved_clinics": [
+                            "Emirates Hospital (+971 4 349 6666)",
+                            "Dubai Hospital (+971 4 219 5000)",
+                            "Mediclinic City Hospital (+971 4 435 9999)"
+                        ],
+                        "tests_required": "Blood tests, general health check",
+                        "cost": "AED 200-500 per person",
+                        "validity": "3 months from issue date"
+                    }
+                },
+                "wedding_venues": {
+                    "luxury_hotels": [
+                        {
+                            "name": "Burj Al Arab",
+                            "contact": "+971 4 301 7777",
+                            "packages": "AED 50,000-200,000+",
+                            "features": "Iconic location, helicopter arrival, luxury suites"
+                        },
+                        {
+                            "name": "Atlantis The Palm",
+                            "contact": "+971 4 426 2000",
+                            "packages": "AED 30,000-150,000",
+                            "features": "Underwater chapel, beach ceremonies, aquarium venue"
+                        },
+                        {
+                            "name": "Jumeirah Beach Hotel",
+                            "contact": "+971 4 348 0000",
+                            "packages": "AED 25,000-100,000",
+                            "features": "Beach weddings, garden ceremonies, Burj Al Arab views"
+                        }
+                    ],
+                    "budget_options": [
+                        {
+                            "name": "JA Beach Hotel",
+                            "contact": "+971 4 814 5555",
+                            "packages": "AED 15,000-50,000",
+                            "features": "Beach ceremonies, garden venues"
+                        },
+                        {
+                            "name": "Desert Palm Dubai",
+                            "contact": "+971 4 323 8888",
+                            "packages": "AED 20,000-60,000",
+                            "features": "Polo club setting, outdoor ceremonies"
+                        }
+                    ],
+                    "unique_venues": [
+                        {
+                            "name": "Dubai Aquarium",
+                            "contact": "+971 4 448 5200",
+                            "packages": "AED 40,000-80,000",
+                            "features": "Underwater tunnel ceremony"
+                        },
+                        {
+                            "name": "Desert Safari Wedding",
+                            "contact": "+971 50 123 4567",
+                            "packages": "AED 10,000-30,000",
+                            "features": "Bedouin-style ceremony, camel arrivals"
+                        }
+                    ]
+                },
+                "planning_services": {
+                    "wedding_planners": [
+                        {
+                            "name": "Blush Wedding & Event Planning",
+                            "contact": "+971 50 658 8065",
+                            "specialties": "Luxury weddings, destination planning"
+                        },
+                        {
+                            "name": "White Dove Wedding Planning",
+                            "contact": "+971 55 639 1949",
+                            "specialties": "Cultural weddings, budget planning"
+                        }
+                    ],
+                    "photography": "AED 3,000-15,000 for professional wedding photography",
+                    "catering": "AED 150-500 per person depending on venue and menu"
+                },
+                "important_notes": {
+                    "ramadan_restrictions": "Limited ceremony options during Ramadan",
+                    "cultural_sensitivity": "Respect local customs and dress codes",
+                    "alcohol_service": "Only available at licensed venues",
+                    "music_restrictions": "Check venue policies for live music and dancing",
+                    "guest_capacity": "Venue capacity varies from 50-500+ guests"
+                }
+            },
             "sports_venues": {
                 "cricket_stadium": {
                     "name": "Dubai International Cricket Stadium",
