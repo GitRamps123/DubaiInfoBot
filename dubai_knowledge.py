@@ -471,6 +471,128 @@ class DubaiKnowledge:
                 "adventure": ["Desert Safari", "Dubai Aquarium", "IMG Worlds of Adventure"],
                 "beaches": ["JBR Beach", "Jumeirah Beach", "La Mer", "Kite Beach"]
             },
+            "hatta_day_trips": {
+                "info": "Hatta is a mountainous exclave of Dubai, perfect for day trips featuring outdoor activities and cultural heritage",
+                "distance_from_dubai": "134 km (83 miles), approximately 1.5-2 hours drive",
+                "main_attractions": {
+                    "hatta_dam": {
+                        "activities": {
+                            "kayaking": {
+                                "info": "Paddle on the serene turquoise waters surrounded by Hajar Mountains",
+                                "cost": "AED 60-80 per kayak for 1 hour",
+                                "timings": "7:00 AM - 6:00 PM (seasonal variations)",
+                                "contact": "+971 4 206 8888 (Hatta Wadi Hub)",
+                                "tips": "Book in advance, especially weekends. Wear sunscreen and swimwear"
+                            },
+                            "pedal_boats": {
+                                "cost": "AED 50-70 per hour",
+                                "capacity": "2-4 people per boat",
+                                "features": "Family-friendly, no experience required"
+                            }
+                        },
+                        "facilities": "Changing rooms, lockers, café, parking",
+                        "best_time": "Early morning or late afternoon for cooler weather"
+                    },
+                    "hatta_heritage_village": {
+                        "info": "Restored 16th-century village showcasing traditional Emirati life",
+                        "timings": "8:00 AM - 8:00 PM daily",
+                        "entry_fee": "Free",
+                        "highlights": [
+                            "Traditional stone houses and fort",
+                            "Ancient mosque and watchtowers",
+                            "Falaj irrigation system",
+                            "Archaeological artifacts",
+                            "Traditional handicrafts displays"
+                        ],
+                        "guided_tours": "Available on request, no additional cost"
+                    },
+                    "hatta_wadi_hub": {
+                        "info": "Adventure activities center and main visitor facility",
+                        "contact": "+971 4 206 8888",
+                        "activities": [
+                            "Mountain biking (AED 50-100 for bike rental)",
+                            "Hiking trails (free, various difficulty levels)",
+                            "Zipline and rope courses (AED 150-250)",
+                            "Axe throwing and archery (AED 50-80)"
+                        ],
+                        "facilities": "Restaurant, gift shop, equipment rental, parking"
+                    }
+                },
+                "dining_options": {
+                    "hatta_fort_hotel": {
+                        "contact": "+971 4 852 3211",
+                        "cuisine": "International and Emirati",
+                        "price_range": "AED 100-200 per person",
+                        "features": "Mountain views, swimming pool access"
+                    },
+                    "wadi_hub_restaurant": {
+                        "cuisine": "Casual dining, sandwiches, local dishes",
+                        "price_range": "AED 30-80 per person",
+                        "features": "Outdoor seating, family-friendly"
+                    },
+                    "local_cafes": {
+                        "options": "Traditional Arabic coffee, light snacks",
+                        "price_range": "AED 15-40",
+                        "note": "Several small cafés near heritage village"
+                    }
+                },
+                "transportation": {
+                    "by_car": {
+                        "route": "Sheikh Mohammed Bin Zayed Road (E311) to Hatta Road (E44)",
+                        "driving_time": "1.5-2 hours from Dubai center",
+                        "fuel_cost": "Approximately AED 60-80 round trip",
+                        "parking": "Free parking available at all attractions"
+                    },
+                    "by_bus": {
+                        "route": "RTA Bus Route H1 from Al Ghubaiba Bus Station",
+                        "cost": "AED 15-20 one way",
+                        "duration": "2.5-3 hours",
+                        "note": "Less convenient for day trips, limited schedule"
+                    },
+                    "tour_packages": {
+                        "providers": "Various Dubai tour operators",
+                        "cost": "AED 200-400 per person including transport",
+                        "features": "Guided tours, lunch included, hotel pickup"
+                    }
+                },
+                "sample_itinerary": {
+                    "morning": [
+                        "7:00 AM - Depart Dubai",
+                        "8:30 AM - Arrive Hatta, breakfast at Wadi Hub",
+                        "9:00 AM - Kayaking at Hatta Dam (1-2 hours)"
+                    ],
+                    "afternoon": [
+                        "12:00 PM - Lunch at Hatta Fort Hotel",
+                        "1:30 PM - Visit Hatta Heritage Village",
+                        "3:00 PM - Mountain biking or hiking"
+                    ],
+                    "evening": [
+                        "5:00 PM - Refresh and snacks",
+                        "6:00 PM - Depart for Dubai",
+                        "7:30-8:00 PM - Arrive Dubai"
+                    ]
+                },
+                "what_to_bring": [
+                    "Sunscreen and hat (strong mountain sun)",
+                    "Comfortable hiking shoes",
+                    "Swimwear for water activities",
+                    "Water bottle (stay hydrated)",
+                    "Camera for scenic photos",
+                    "Light jacket (evenings can be cool)"
+                ],
+                "best_time_to_visit": {
+                    "peak_season": "October to April (cooler weather, perfect for outdoor activities)",
+                    "summer": "May to September - very hot, early morning visits recommended",
+                    "weekday_benefits": "Less crowded, better for photography and peaceful experience"
+                },
+                "safety_tips": [
+                    "Mountain roads can be winding - drive carefully",
+                    "Check weather conditions before departure",
+                    "Inform someone of your travel plans",
+                    "Keep emergency contacts handy",
+                    "Stay hydrated during outdoor activities"
+                ]
+            },
             "museums": {
                 "dubai_museum": {
                     "name": "Dubai Museum",

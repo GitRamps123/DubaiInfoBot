@@ -186,6 +186,11 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'museums', 'museum', 'gallery', 'art', 'history', 'heritage',
             'exhibition', 'cultural sites', 'historical', 'artifacts',
             
+            # Hatta and day trips
+            'hatta', 'hatta dam', 'heritage village', 'day trip', 'kayak',
+            'kayaking', 'hiking', 'mountain biking', 'hajar mountains',
+            'hatta heritage village', 'wadi', 'mountain trip',
+            
             # Travel preparation and essentials
             'power', 'adapter', 'adapters', 'voltage', 'plug', 'electrical',
             'outlets', 'charger', 'charging', 'electronics', 'uk plug',
