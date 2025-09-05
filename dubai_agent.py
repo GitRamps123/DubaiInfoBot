@@ -122,6 +122,11 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'racecourse', 'horse racing', 'formula 1', 'f1', 'motorsport',
             'dubai sports city', 'sports complex', 'venue', 'arena',
             
+            # Theme parks and water parks
+            'img', 'img worlds', 'theme park', 'water park', 'waterpark',
+            'aquaventure', 'atlantis', 'wild wadi', 'laguna', 'splash pad',
+            'slides', 'rides', 'roller coaster', 'amusement', 'adventure park',
+            
             # Food and dining
             'restaurant', 'restaurants', 'food', 'eat', 'dining', 'menu',
             'breakfast', 'lunch', 'dinner', 'snack', 'buffet', 'cafe', 'café',

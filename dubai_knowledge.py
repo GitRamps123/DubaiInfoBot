@@ -365,6 +365,146 @@ class DubaiKnowledge:
                     "hamdan_sports_complex": "Swimming and athletics in Al Nadda"
                 }
             },
+            "theme_parks": {
+                "img_worlds": {
+                    "name": "IMG Worlds of Adventure",
+                    "location": "City of Arabia, Dubailand",
+                    "info": "World's largest indoor theme park with Marvel, Cartoon Network zones",
+                    "address": "Sheikh Mohammed Bin Zayed Road, City of Arabia",
+                    "contact": "+971 4 403 8888",
+                    "website": "www.imgworlds.com",
+                    "zones": ["Marvel", "Cartoon Network", "Lost Valley", "IMG Boulevard"],
+                    "nearby_hotels": {
+                        "luxury": [
+                            {
+                                "name": "Rove City Centre",
+                                "distance": "8km from IMG",
+                                "contact": "+971 4 703 8777",
+                                "features": "Modern hotel, direct mall access"
+                            },
+                            {
+                                "name": "Pullman Dubai Creek City Centre",
+                                "distance": "12km from IMG",
+                                "contact": "+971 4 702 1234",
+                                "features": "5-star hotel, shopping mall attached"
+                            }
+                        ],
+                        "mid_range": [
+                            {
+                                "name": "Premier Inn Dubai International City",
+                                "distance": "5km from IMG",
+                                "contact": "+971 4 511 4444",
+                                "features": "Budget-friendly, good location for theme parks"
+                            },
+                            {
+                                "name": "Citymax Hotel Bur Dubai",
+                                "distance": "15km from IMG",
+                                "contact": "+971 4 704 8888",
+                                "features": "Central location, metro access"
+                            }
+                        ],
+                        "budget": [
+                            {
+                                "name": "OYO Hotels near Dragon Mart",
+                                "distance": "3km from IMG",
+                                "contact": "Book via OYO app",
+                                "features": "Very budget-friendly, close to International City"
+                            }
+                        ]
+                    },
+                    "transportation": {
+                        "car": "25-35 minutes from Downtown, free parking available",
+                        "taxi": "60-90 AED from Downtown Dubai",
+                        "metro_bus": "Take metro to Rashidiya, then taxi (20 AED)",
+                        "shuttle": "Some hotels provide shuttle service - ask when booking"
+                    }
+                }
+            },
+            "water_parks": {
+                "aquaventure": {
+                    "name": "Aquaventure Waterpark",
+                    "location": "Atlantis The Palm, Palm Jumeirah",
+                    "info": "World-class waterpark with record-breaking slides",
+                    "contact": "+971 4 426 2000",
+                    "website": "www.atlantis.com/dubai",
+                    "features": ["Leap of Faith slide", "Shark Lagoon", "Private beaches"],
+                    "nearby_hotels": [
+                        {
+                            "name": "Atlantis The Palm",
+                            "distance": "On-site (waterpark included for guests)",
+                            "contact": "+971 4 426 2000",
+                            "features": "Luxury resort, direct waterpark access"
+                        },
+                        {
+                            "name": "FIVE Palm Jumeirah",
+                            "distance": "2km from Aquaventure",
+                            "contact": "+971 4 455 9999",
+                            "features": "Luxury hotel, beach access, shuttle to Atlantis"
+                        },
+                        {
+                            "name": "Rixos The Palm Dubai",
+                            "distance": "3km from Aquaventure",
+                            "contact": "+971 4 457 0000",
+                            "features": "All-inclusive option, private beach"
+                        }
+                    ]
+                },
+                "wild_wadi": {
+                    "name": "Wild Wadi Waterpark",
+                    "location": "Jumeirah Beach, next to Burj Al Arab",
+                    "info": "Family-friendly waterpark with Arabian adventure theme",
+                    "contact": "+971 4 348 4444",
+                    "website": "www.wildwadi.com",
+                    "features": ["Flowrider surfing", "Lazy river", "Family slides"],
+                    "nearby_hotels": [
+                        {
+                            "name": "Jumeirah Beach Hotel",
+                            "distance": "Adjacent (free access for guests)",
+                            "contact": "+971 4 348 0000",
+                            "features": "Beach resort, complimentary waterpark access"
+                        },
+                        {
+                            "name": "Burj Al Arab",
+                            "distance": "200m from Wild Wadi",
+                            "contact": "+971 4 301 7777",
+                            "features": "Ultra-luxury, iconic sail-shaped hotel"
+                        },
+                        {
+                            "name": "Jumeirah Al Naseem",
+                            "distance": "500m from Wild Wadi",
+                            "contact": "+971 4 275 2525",
+                            "features": "Modern beachfront resort"
+                        }
+                    ]
+                },
+                "laguna_waterpark": {
+                    "name": "Laguna Waterpark",
+                    "location": "La Mer Beach",
+                    "info": "Boutique waterpark with premium beach club vibes",
+                    "contact": "+971 4 584 7777",
+                    "website": "www.lagunadubai.com",
+                    "features": ["Infinity pool", "Private cabanas", "Beach access"],
+                    "nearby_hotels": [
+                        {
+                            "name": "Nikki Beach Resort & Spa",
+                            "distance": "At La Mer (walking distance)",
+                            "contact": "+971 4 376 6162",
+                            "features": "Beachfront luxury, adult-oriented"
+                        },
+                        {
+                            "name": "Rove La Mer Beach",
+                            "distance": "At La Mer (direct access)",
+                            "contact": "+971 4 703 8777",
+                            "features": "Hip hotel, rooftop pool, beach access"
+                        }
+                    ]
+                },
+                "transportation_tips": {
+                    "aquaventure": "Monorail from Gateway Station, taxi from Marina 30-40 AED",
+                    "wild_wadi": "Metro to Mall of the Emirates + taxi 15 AED, or direct taxi 40-60 AED",
+                    "laguna": "Taxi most convenient, 25-35 AED from Downtown, free parking at La Mer"
+                }
+            },
             "emergency_services": {
                 "lost_passport": {
                     "immediate_steps": [
