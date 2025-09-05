@@ -667,6 +667,110 @@ class DubaiKnowledge:
                     "photography": "Professional photoshoot packages with exotic cars"
                 }
             },
+            "aerial_experiences": {
+                "hot_air_balloon": {
+                    "info": "Hot air balloon rides offer spectacular aerial views of Dubai's desert and landmarks",
+                    "top_providers": [
+                        {
+                            "name": "Balloon Adventures Emirates",
+                            "contact": "+971 4 285 4949",
+                            "website": "www.ballooning.ae",
+                            "location": "Dubai Desert Conservation Reserve",
+                            "price": "AED 1,200-1,500 per person",
+                            "duration": "4-5 hours (1 hour flight + pickup/breakfast)",
+                            "features": "Wildlife viewing, luxury breakfast, falcon demonstration",
+                            "best_time": "October to April (cooler weather)"
+                        },
+                        {
+                            "name": "Sindbad Gulf Balloons",
+                            "contact": "+971 4 377 0740",
+                            "website": "www.sindbadballoons.com",
+                            "location": "Margham Desert",
+                            "price": "AED 1,000-1,300 per person",
+                            "duration": "4 hours total (45-60 minutes flight)",
+                            "features": "Sunrise flights, certificate, refreshments",
+                            "group_discounts": "Available for 4+ people"
+                        }
+                    ],
+                    "flight_details": {
+                        "timing": "Early morning (5:30-6:00 AM pickup) for sunrise flights",
+                        "altitude": "1,000-4,000 feet above ground",
+                        "weather_dependent": "Flights cancelled in high winds or rain",
+                        "capacity": "8-20 passengers per basket",
+                        "age_restrictions": "Children 5+ years, height restrictions apply"
+                    }
+                },
+                "helicopter_tours": {
+                    "info": "Helicopter tours provide stunning aerial views of Dubai's iconic skyline and landmarks",
+                    "providers": [
+                        {
+                            "name": "HeliDubai",
+                            "contact": "+971 4 370 9009",
+                            "website": "www.helidubai.com",
+                            "location": "Dubai Police Academy Helipad",
+                            "tours": {
+                                "heritage_tour": "12 minutes - AED 645 per person",
+                                "city_tour": "17 minutes - AED 895 per person",
+                                "grand_tour": "25 minutes - AED 1,195 per person"
+                            },
+                            "highlights": "Burj Khalifa, Palm Jumeirah, Burj Al Arab, Dubai Marina"
+                        },
+                        {
+                            "name": "Falcon Helicopter Tours",
+                            "contact": "+971 55 626 9999",
+                            "location": "Al Maktoum Airport",
+                            "tours": {
+                                "city_skyline": "15 minutes - AED 750 per person",
+                                "palm_and_marina": "20 minutes - AED 950 per person",
+                                "ultimate_dubai": "30 minutes - AED 1,350 per person"
+                            },
+                            "features": "Professional photography, luxury helicopters"
+                        }
+                    ]
+                },
+                "seaplane_tours": {
+                    "info": "Seaplane flights offer unique water takeoffs and coastal views",
+                    "provider": {
+                        "name": "Seawings",
+                        "contact": "+971 4 807 0708",
+                        "website": "www.seawings.ae",
+                        "location": "Dubai Creek and Jebel Ali",
+                        "tours": {
+                            "creek_tour": "25 minutes - AED 1,650 per person",
+                            "coastal_tour": "40 minutes - AED 2,195 per person"
+                        },
+                        "features": "Water takeoff/landing, aerial photography, refreshments"
+                    }
+                },
+                "skydiving": {
+                    "info": "Tandem skydiving with views of Palm Jumeirah and Dubai Marina",
+                    "provider": {
+                        "name": "Skydive Dubai",
+                        "contact": "+971 4 377 8888",
+                        "website": "www.skydivedubai.ae",
+                        "locations": ["Palm Jumeirah", "Dubai Desert"],
+                        "prices": {
+                            "palm_jump": "AED 2,199 per person",
+                            "desert_jump": "AED 1,999 per person"
+                        },
+                        "requirements": "18+ years, weight limits apply, medical clearance needed"
+                    }
+                },
+                "booking_tips": {
+                    "advance_booking": "Book 2-7 days in advance, especially during peak season",
+                    "weather_cancellations": "Full refund or reschedule if cancelled due to weather",
+                    "weight_restrictions": "Most activities have weight limits (check with provider)",
+                    "photography": "Professional photo/video packages available for extra cost",
+                    "group_bookings": "Discounts available for larger groups",
+                    "best_months": "October to April for optimal weather conditions"
+                },
+                "safety_standards": {
+                    "certifications": "All operators follow UAE aviation safety standards",
+                    "insurance": "Comprehensive insurance included in most packages",
+                    "equipment": "Regular maintenance and safety checks",
+                    "briefings": "Mandatory safety briefings before all flights"
+                }
+            },
             "sports_venues": {
                 "cricket_stadium": {
                     "name": "Dubai International Cricket Stadium",

@@ -126,6 +126,8 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'atv', 'quad bike', 'dune buggy', 'desert safari', 'camel ride',
             'sandboarding', 'rent', 'rental', 'hire', 'adventure activities',
             'desert activities', 'outdoor activities', 'extreme sports',
+            'hot air balloon', 'balloon ride', 'helicopter tour', 'seaplane',
+            'skydiving', 'aerial tour', 'flight experience', 'scenic flight',
             
             # Car rentals and luxury vehicles
             'lamborghini', 'ferrari', 'porsche', 'maserati', 'bentley',
