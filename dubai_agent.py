@@ -111,6 +111,14 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'safe', 'safety', 'security', 'women', 'solo travel', 'crime',
             'dangerous', 'risk', 'precautions', 'tips', 'advice',
             
+            # Technology and telecommunications
+            'sim card', 'sim', 'esim', 'e-sim', 'prepaid', 'postpaid',
+            'etisalat', 'du', 'virgin mobile', 'mobile operator', 'carrier',
+            'whatsapp calling', 'voip', 'video call', 'skype', 'facetime',
+            'calling restrictions', 'blocked calls', 'internet calling',
+            'wifi', 'internet', 'data', 'mobile', 'phone', 'telecom',
+            'communication', 'network', 'connection', 'tech support',
+            
             # Language and communication
             'english', 'language', 'speak', 'understand', 'communicate',
             'translation', 'interpreter', 'barrier', 'hindi', 'urdu', 'tagalog',
@@ -161,6 +169,9 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'breakfast', 'lunch', 'dinner', 'snack', 'buffet', 'cafe', 'café',
             'coffee', 'tea', 'dessert', 'cuisine', 'halal', 'vegetarian',
             'vegan', 'seafood', 'steak', 'pizza', 'burger', 'sushi',
+            'starbucks', 'mcdonald', 'kfc', 'subway', 'costa coffee',
+            'tim hortons', 'dunkin', 'pizza hut', 'dominos', 'burger king',
+            'near hotel', 'near conrad', 'near burj', 'near mall', 'close to',
             'indian', 'chinese', 'italian', 'arabic', 'lebanese', 'turkish',
             'thai', 'mexican', 'american', 'european', 'asian', 'mediterranean',
             'what time', 'opening hours', 'closing time', 'open until', 'close',
