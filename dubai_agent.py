@@ -122,6 +122,11 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'racecourse', 'horse racing', 'formula 1', 'f1', 'motorsport',
             'dubai sports city', 'sports complex', 'venue', 'arena',
             
+            # Adventure activities and rentals
+            'atv', 'quad bike', 'dune buggy', 'desert safari', 'camel ride',
+            'sandboarding', 'rent', 'rental', 'hire', 'adventure activities',
+            'desert activities', 'outdoor activities', 'extreme sports',
+            
             # Theme parks and water parks
             'img', 'img worlds', 'theme park', 'water park', 'waterpark',
             'aquaventure', 'atlantis', 'wild wadi', 'laguna', 'splash pad',

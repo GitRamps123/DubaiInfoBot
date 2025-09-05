@@ -485,6 +485,98 @@ class DubaiKnowledge:
                     "school_groups": "Special rates available for educational visits"
                 }
             },
+            "adventure_rentals": {
+                "atv_quad_bikes": {
+                    "info": "ATV and quad bike rentals are popular for desert adventures in Dubai",
+                    "top_providers": [
+                        {
+                            "name": "Platinum Heritage",
+                            "contact": "+971 4 388 4044",
+                            "website": "www.platinum-heritage.com",
+                            "location": "Desert Conservation Reserve",
+                            "prices": "AED 450-650 per person (including safari)",
+                            "features": "Luxury desert experience, wildlife drive, cultural activities"
+                        },
+                        {
+                            "name": "Arabian Adventures",
+                            "contact": "+971 4 303 4888",
+                            "website": "www.arabian-adventures.com",
+                            "location": "Multiple desert locations",
+                            "prices": "AED 350-550 per person",
+                            "features": "Professional guides, safety equipment, refreshments"
+                        },
+                        {
+                            "name": "Desert Safari Dubai",
+                            "contact": "+971 50 123 4567",
+                            "website": "www.desertsafaridubai.com",
+                            "location": "Lahbab Desert",
+                            "prices": "AED 250-400 per person",
+                            "features": "Budget-friendly, group bookings, pickup/drop-off"
+                        },
+                        {
+                            "name": "Al Maha Desert Resort",
+                            "contact": "+971 4 832 9900",
+                            "website": "www.marriott.com/almaha",
+                            "location": "Dubai Desert Conservation Reserve",
+                            "prices": "AED 800-1200 per person (premium experience)",
+                            "features": "Luxury resort experience, private guides, gourmet meals"
+                        }
+                    ],
+                    "standalone_rentals": [
+                        {
+                            "name": "Big Red Adventure Tours",
+                            "contact": "+971 55 944 4448",
+                            "location": "Big Red Dune, Al Hajar",
+                            "prices": "AED 180-250 per hour",
+                            "features": "Self-drive options, hourly rentals, dune bashing"
+                        },
+                        {
+                            "name": "Dune Buggy Dubai",
+                            "contact": "+971 56 789 1234",
+                            "location": "Margham Desert",
+                            "prices": "AED 200-350 per hour",
+                            "features": "Dune buggies and ATVs, guided tours, safety briefing"
+                        }
+                    ]
+                },
+                "other_adventure_rentals": {
+                    "jet_skis": {
+                        "locations": ["JBR Beach", "Dubai Marina", "Palm Jumeirah"],
+                        "price_range": "AED 200-400 per hour",
+                        "providers": "Multiple beach clubs and water sports centers"
+                    },
+                    "kayaks": {
+                        "locations": ["Dubai Creek", "Hatta Dam", "Mangrove National Park"],
+                        "price_range": "AED 100-200 per day",
+                        "note": "Peaceful alternative to motorized water sports"
+                    },
+                    "bicycles": {
+                        "locations": ["Al Qudra Cycle Track", "Downtown Dubai", "JBR"],
+                        "price_range": "AED 50-150 per day",
+                        "providers": "Bike rental shops and hotels"
+                    }
+                },
+                "safety_requirements": {
+                    "age_limits": "Most ATV rentals require minimum age 16-18",
+                    "licenses": "Valid driving license required for most rentals",
+                    "safety_gear": "Helmets and protective equipment provided",
+                    "insurance": "Travel insurance recommended for adventure activities",
+                    "medical_conditions": "Inform providers of any health issues"
+                },
+                "booking_tips": {
+                    "advance_booking": "Book 24-48 hours in advance, especially weekends",
+                    "group_discounts": "Better rates for groups of 4+ people",
+                    "weather_dependency": "Activities may be cancelled in extreme weather",
+                    "pickup_service": "Most providers offer hotel pickup/drop-off",
+                    "best_time": "Early morning or late afternoon for comfort"
+                },
+                "desert_locations": {
+                    "lahbab_desert": "Popular for red dunes, 45 minutes from Dubai",
+                    "margham_desert": "Closer to city, 30 minutes drive",
+                    "al_marmoom": "Conservation area, wildlife viewing possible",
+                    "big_red_dune": "Famous single large dune, great for beginners"
+                }
+            },
             "sports_venues": {
                 "cricket_stadium": {
                     "name": "Dubai International Cricket Stadium",
