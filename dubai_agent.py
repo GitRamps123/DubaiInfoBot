@@ -126,6 +126,7 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'img', 'img worlds', 'theme park', 'water park', 'waterpark',
             'aquaventure', 'atlantis', 'wild wadi', 'laguna', 'splash pad',
             'slides', 'rides', 'roller coaster', 'amusement', 'adventure park',
+            'popular water parks', 'water parks', 'best water park',
             
             # Food and dining
             'restaurant', 'restaurants', 'food', 'eat', 'dining', 'menu',
@@ -136,6 +137,8 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'thai', 'mexican', 'american', 'european', 'asian', 'mediterranean',
             'what time', 'opening hours', 'closing time', 'open until', 'close',
             'hours', 'schedule', 'open late', 'late night', 'open now',
+            'shawarma', 'sharwarma', 'best shawarma', 'kebab', 'falafel',
+            'hummus', 'best food', 'popular restaurants', 'must try food',
             
             # Shopping and commerce
             'buy', 'purchase', 'shopping', 'shop', 'store', 'market', 'souk',

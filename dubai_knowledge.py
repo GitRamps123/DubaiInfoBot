@@ -31,6 +31,83 @@ class DubaiKnowledge:
                     "Halal food is the standard",
                     "Room service available 24/7 in most hotels"
                 ],
+                "best_shawarma": {
+                    "top_spots": [
+                        {
+                            "name": "Al Mallah",
+                            "location": "Multiple locations (Dhiyafah Street, JLT, etc.)",
+                            "specialty": "Lebanese shawarma, mixed grill",
+                            "contact": "+971 4 394 4848",
+                            "price": "15-25 AED per shawarma",
+                            "why_famous": "Dubai's most famous shawarma spot, open until 3 AM"
+                        },
+                        {
+                            "name": "Shawarma Palace",
+                            "location": "Al Karama, multiple branches",
+                            "specialty": "Chicken and lamb shawarma",
+                            "contact": "+971 4 396 3888",
+                            "price": "12-20 AED per shawarma",
+                            "why_famous": "Authentic taste, generous portions"
+                        },
+                        {
+                            "name": "Automatic Restaurant",
+                            "location": "Al Dhiyafah Street, Satwa",
+                            "specialty": "Mixed grill, shawarma platters",
+                            "contact": "+971 4 398 8008",
+                            "price": "18-30 AED per meal",
+                            "why_famous": "Local institution since 1978"
+                        },
+                        {
+                            "name": "Aroos Damascus",
+                            "location": "Multiple locations (JLT, Jumeirah, etc.)",
+                            "specialty": "Syrian-style shawarma",
+                            "contact": "+971 4 4544777",
+                            "price": "20-35 AED per shawarma",
+                            "why_famous": "High-quality ingredients, authentic Syrian preparation"
+                        },
+                        {
+                            "name": "Al Reef Lebanese Bakery",
+                            "location": "Multiple locations across Dubai",
+                            "specialty": "Fresh bread, chicken shawarma",
+                            "contact": "+971 4 398 4343",
+                            "price": "10-18 AED per shawarma",
+                            "why_famous": "Fresh baked bread, budget-friendly"
+                        }
+                    ],
+                    "hidden_gems": [
+                        {
+                            "name": "Shawarma Station",
+                            "location": "Bur Dubai, near Gold Souk",
+                            "specialty": "Beef and chicken shawarma",
+                            "price": "8-15 AED",
+                            "note": "Local favorite, very authentic"
+                        },
+                        {
+                            "name": "Al Tazaj",
+                            "location": "Multiple locations",
+                            "specialty": "Grilled chicken, shawarma wraps",
+                            "price": "15-25 AED",
+                            "note": "Saudi chain, excellent marinated chicken"
+                        }
+                    ],
+                    "what_to_order": {
+                        "classic": "Chicken shawarma with garlic sauce and pickles",
+                        "mixed": "Half chicken, half lamb for variety",
+                        "sides": "Hummus, tabbouleh, fattoush salad",
+                        "drinks": "Fresh lemon mint juice, jallab"
+                    },
+                    "price_guide": {
+                        "budget": "8-15 AED (local joints)",
+                        "mid_range": "15-25 AED (popular spots)",
+                        "premium": "25-40 AED (restaurant quality)"
+                    },
+                    "timing_tips": [
+                        "Best after 8 PM when meat is freshly cooked",
+                        "Avoid lunch rush (12-2 PM) for quicker service",
+                        "Late night (after 10 PM) often has freshest bread",
+                        "Weekend evenings are busiest but worth the wait"
+                    ]
+                },
                 "restaurant_hours": {
                     "typical_hours": {
                         "casual_dining": "10 AM - 11 PM (most mall restaurants)",
