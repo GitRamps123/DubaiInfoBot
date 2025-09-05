@@ -122,6 +122,11 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'drinks', 'cocktail', 'cocktails', 'wine', 'beer', 'spirits',
             'brunch', 'brunches', 'friday brunch', 'weekend brunch',
             
+            # Celebrations and festivals
+            'new year', 'celebration', 'fireworks', 'festival', 'holidays',
+            'christmas', 'eid', 'national day', 'uae national day',
+            'celebration events', 'festive', 'countdown', 'year end',
+            
             # Sports and venues
             'cricket', 'stadium', 'sports', 'football', 'tennis', 'golf',
             'swimming', 'gym', 'fitness', 'beach', 'pool', 'marina',

@@ -593,6 +593,129 @@ class DubaiKnowledge:
                     "Stay hydrated during outdoor activities"
                 ]
             },
+            "celebrations_and_events": {
+                "new_year_celebration": {
+                    "info": "Dubai hosts spectacular New Year celebrations with world-famous fireworks and events",
+                    "major_events": {
+                        "burj_khalifa_fireworks": {
+                            "location": "Downtown Dubai, Burj Khalifa",
+                            "info": "World's largest fireworks display on the world's tallest building",
+                            "viewing_areas": {
+                                "paid_venues": [
+                                    {
+                                        "name": "Burj Park",
+                                        "price": "AED 500-1500 per person",
+                                        "features": "Prime viewing, food and drinks included",
+                                        "booking": "Tickets sell out months in advance"
+                                    },
+                                    {
+                                        "name": "Address Downtown",
+                                        "price": "AED 2000-5000 per person",
+                                        "features": "Hotel packages, dinner, premium viewing",
+                                        "contact": "+971 4 436 8888"
+                                    }
+                                ],
+                                "free_viewing": [
+                                    "Dubai Mall outside areas (arrive early, very crowded)",
+                                    "Business Bay bridges (good distant view)",
+                                    "Al Seef waterfront (partial view)"
+                                ]
+                            },
+                            "timing": "Fireworks at exactly midnight, show lasts 6-8 minutes",
+                            "crowd_tips": "Arrive 3-4 hours early, expect heavy crowds and traffic"
+                        },
+                        "atlantis_fireworks": {
+                            "location": "Atlantis The Palm, Palm Jumeirah",
+                            "info": "Spectacular fireworks over the iconic Atlantis resort",
+                            "viewing_options": {
+                                "atlantis_hotel": {
+                                    "packages": "AED 1500-4000 per person",
+                                    "features": "Gala dinner, open bar, premium viewing",
+                                    "contact": "+971 4 426 2000"
+                                },
+                                "public_beaches": [
+                                    "JBR Beach (free, arrive early)",
+                                    "Kite Beach (distant view)",
+                                    "La Mer (partial view)"
+                                ]
+                            }
+                        },
+                        "global_village": {
+                            "celebration": "New Year Festival with cultural shows",
+                            "price": "AED 25 entry",
+                            "features": "International food, shopping, fireworks",
+                            "family_friendly": "Yes, suitable for all ages"
+                        }
+                    },
+                    "party_venues": {
+                        "luxury_hotels": [
+                            {
+                                "name": "Burj Al Arab",
+                                "contact": "+971 4 301 7777",
+                                "price": "AED 3000-8000 per person",
+                                "features": "Ultra-luxury gala dinner, champagne, live entertainment"
+                            },
+                            {
+                                "name": "Armani Hotel Dubai",
+                                "contact": "+971 4 888 3888",
+                                "price": "AED 2500-6000 per person",
+                                "features": "Sophisticated celebration, premium location"
+                            }
+                        ],
+                        "nightlife_venues": [
+                            {
+                                "name": "WHITE Dubai",
+                                "contact": "+971 4 437 0777",
+                                "price": "AED 1000-3000 per person",
+                                "features": "Rooftop party, international DJs"
+                            },
+                            {
+                                "name": "Zero Gravity",
+                                "contact": "+971 4 399 0009",
+                                "price": "AED 800-2000 per person",
+                                "features": "Beach club party, outdoor celebration"
+                            }
+                        ]
+                    },
+                    "booking_tips": {
+                        "advance_booking": "Book 2-6 months in advance - popular venues sell out",
+                        "package_deals": "Look for hotel + celebration packages for better value",
+                        "group_bookings": "Discounts available for groups of 8+ people",
+                        "cancellation_policy": "Most venues have strict no-refund policies"
+                    },
+                    "transportation": {
+                        "metro_service": "Extended hours on New Year's Eve",
+                        "traffic_warnings": "Expect severe traffic congestion around venues",
+                        "parking": "Very limited, use public transport or taxi",
+                        "ride_sharing": "Surge pricing applies, book in advance"
+                    }
+                },
+                "other_celebrations": {
+                    "uae_national_day": {
+                        "date": "December 2nd",
+                        "events": "Parades, fireworks, cultural shows",
+                        "venues": "Sheikh Zayed Road, Dubai Marina, various malls",
+                        "entry": "Most events are free"
+                    },
+                    "eid_celebrations": {
+                        "events": "Traditional celebrations, shopping festivals",
+                        "venues": "Malls, cultural centers, mosques",
+                        "features": "Special Eid prayers, family activities, sales"
+                    },
+                    "christmas": {
+                        "venues": "Hotels and malls with Christmas decorations",
+                        "events": "Christmas markets, special dinners",
+                        "note": "Dubai welcomes all religious celebrations"
+                    }
+                },
+                "planning_tips": {
+                    "weather": "December/January is perfect weather (20-25°C)",
+                    "dress_code": "Smart casual to formal depending on venue",
+                    "budget_planning": "New Year events are premium-priced",
+                    "alternative_options": "Consider celebrating at malls or free venues",
+                    "safety": "Large crowds, keep valuables secure, stay hydrated"
+                }
+            },
             "museums": {
                 "dubai_museum": {
                     "name": "Dubai Museum",
