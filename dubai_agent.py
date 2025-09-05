@@ -104,6 +104,9 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'dxb', 'atdxb', 'at dxb', 'luggage', 'baggage', 'storage',
             'lockers', 'left luggage', 'terminal', 'departure', 'arrival',
             'flight', 'airline', 'check-in', 'boarding', 'layover',
+            'driving', 'driving rules', 'license', 'traffic', 'parking',
+            'car rental', 'rent a car', 'speed limit', 'salik', 'toll',
+            'international license', 'uae license', 'driving permit',
             
             # Marine and cruise activities
             'cruise', 'cruises', 'cruise ship', 'boat trip', 'yacht',
@@ -155,6 +158,8 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'skydiving', 'aerial tour', 'flight experience', 'scenic flight',
             'camping', 'desert camping', 'overnight', 'glamping', 'camp',
             'falcons', 'falconry', 'falcon show', 'bird of prey', 'traditional sport',
+            'hiking', 'hike', 'trek', 'trekking', 'walking', 'trails',
+            'mountain', 'mountains', 'nature', 'outdoor', 'hajar mountains',
             
             # Car rentals and luxury vehicles
             'lamborghini', 'ferrari', 'porsche', 'maserati', 'bentley',
