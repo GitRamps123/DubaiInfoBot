@@ -116,6 +116,12 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'drinks', 'cocktail', 'cocktails', 'wine', 'beer', 'spirits',
             'brunch', 'brunches', 'friday brunch', 'weekend brunch',
             
+            # Sports and venues
+            'cricket', 'stadium', 'sports', 'football', 'tennis', 'golf',
+            'swimming', 'gym', 'fitness', 'beach', 'pool', 'marina',
+            'racecourse', 'horse racing', 'formula 1', 'f1', 'motorsport',
+            'dubai sports city', 'sports complex', 'venue', 'arena',
+            
             # Food and dining
             'restaurant', 'restaurants', 'food', 'eat', 'dining', 'menu',
             'breakfast', 'lunch', 'dinner', 'snack', 'buffet', 'cafe', 'café',

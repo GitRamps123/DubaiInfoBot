@@ -299,6 +299,72 @@ class DubaiKnowledge:
                 "adventure": ["Desert Safari", "Dubai Aquarium", "IMG Worlds of Adventure"],
                 "beaches": ["JBR Beach", "Jumeirah Beach", "La Mer", "Kite Beach"]
             },
+            "sports_venues": {
+                "cricket_stadium": {
+                    "name": "Dubai International Cricket Stadium",
+                    "location": "Dubai Sports City",
+                    "info": "Major cricket venue hosting international matches and IPL games",
+                    "address": "Sports City, Dubai",
+                    "capacity": "25,000 spectators",
+                    "events": "International cricket, T20 leagues, domestic tournaments",
+                    "nearby_hotels": {
+                        "luxury": [
+                            {
+                                "name": "The Els Club Dubai",
+                                "distance": "2km from stadium",
+                                "contact": "+971 4 425 1000",
+                                "features": "Golf resort, luxury rooms, multiple restaurants"
+                            },
+                            {
+                                "name": "Arabian Ranches Golf Club",
+                                "distance": "8km from stadium", 
+                                "contact": "+971 4 366 8700",
+                                "features": "Golf resort with accommodation, fine dining"
+                            }
+                        ],
+                        "mid_range": [
+                            {
+                                "name": "Studio One Hotel",
+                                "distance": "12km from stadium",
+                                "contact": "+971 4 704 7777",
+                                "area": "Dubai Studio City",
+                                "features": "Modern hotel, good connectivity to Sports City"
+                            },
+                            {
+                                "name": "Citymax Hotel Bur Dubai",
+                                "distance": "15km from stadium",
+                                "contact": "+971 4 704 8888",
+                                "features": "Budget-friendly, easy metro access"
+                            }
+                        ],
+                        "budget": [
+                            {
+                                "name": "Rove Dubai Marina",
+                                "distance": "18km from stadium",
+                                "contact": "+971 4 703 8777",
+                                "features": "Trendy hotel, good value, metro access"
+                            },
+                            {
+                                "name": "Premier Inn Dubai Silicon Oasis",
+                                "distance": "20km from stadium",
+                                "contact": "+971 4 511 4444",
+                                "features": "Reliable chain, good rates, family-friendly"
+                            }
+                        ]
+                    },
+                    "transportation": {
+                        "car": "30-45 minutes from city center, taxi 80-120 AED",
+                        "metro_bus": "Take metro to UAE Exchange, then bus F55 to Sports City",
+                        "ride_sharing": "Uber/Careem available, 60-100 AED from Downtown",
+                        "parking": "Free parking available at the stadium"
+                    }
+                },
+                "other_venues": {
+                    "dubai_sports_city": "Golf courses, football academy, residential area",
+                    "al_nasr_sports_club": "Multi-sport facility in Oud Metha",
+                    "hamdan_sports_complex": "Swimming and athletics in Al Nadda"
+                }
+            },
             "emergency_services": {
                 "lost_passport": {
                     "immediate_steps": [
