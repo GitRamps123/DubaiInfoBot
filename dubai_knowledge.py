@@ -714,6 +714,77 @@ class DubaiKnowledge:
                     "budget_planning": "New Year events are premium-priced",
                     "alternative_options": "Consider celebrating at malls or free venues",
                     "safety": "Large crowds, keep valuables secure, stay hydrated"
+                },
+                "ramadan_guidelines": {
+                    "info": "Ramadan is the holy month of fasting for Muslims. Dubai respects this tradition while remaining welcoming to all visitors",
+                    "duration": "30 days, dates vary each year (moves 10-11 days earlier annually)",
+                    "key_rules_for_visitors": {
+                        "public_eating_drinking": {
+                            "rule": "No eating, drinking, or smoking in public during daylight hours",
+                            "applies_to": "Everyone, regardless of religion or nationality",
+                            "exceptions": "Private spaces, designated areas, hotel rooms",
+                            "penalty": "Fines up to AED 2000 or imprisonment possible"
+                        },
+                        "dress_code": {
+                            "rule": "Modest dress more strictly enforced during Ramadan",
+                            "guidelines": "Cover shoulders, avoid short skirts/shorts, no revealing clothing",
+                            "applies_where": "All public areas, shopping malls, streets",
+                            "note": "Beach resorts and private pools generally more relaxed"
+                        },
+                        "music_and_entertainment": {
+                            "rule": "Loud music and public entertainment may be restricted",
+                            "affects": "Some restaurants, public events, outdoor music",
+                            "exceptions": "Hotels, private venues, tourist areas often continue normally"
+                        },
+                        "alcohol_service": {
+                            "rule": "Alcohol service may have restricted hours",
+                            "typical_hours": "Usually available after sunset (Iftar time)",
+                            "where": "Licensed restaurants, bars, hotels",
+                            "note": "Some venues may stop service entirely during Ramadan"
+                        }
+                    },
+                    "business_hours": {
+                        "government_offices": "Reduced hours, typically 9 AM - 2 PM",
+                        "banks": "Reduced hours, usually 8 AM - 1:30 PM",
+                        "shopping_malls": "Often open later, extended evening hours after Iftar",
+                        "restaurants": "Many close during day, reopen for Iftar (sunset)",
+                        "private_companies": "Many adopt shorter working hours"
+                    },
+                    "iftar_and_suhoor": {
+                        "iftar": {
+                            "time": "Sunset (breaking the fast)",
+                            "experience": "Special Iftar buffets at hotels and restaurants",
+                            "prices": "AED 150-500 per person for hotel Iftar buffets",
+                            "booking": "Advance reservations recommended",
+                            "atmosphere": "Festive, family-oriented, traditional foods"
+                        },
+                        "suhoor": {
+                            "time": "Pre-dawn meal before fasting begins",
+                            "restaurants": "Some offer late-night/early morning Suhoor menus",
+                            "timing": "Usually 2 AM - 4 AM"
+                        }
+                    },
+                    "cultural_respect_tips": {
+                        "greetings": "'Ramadan Mubarak' or 'Ramadan Kareem' are appropriate greetings",
+                        "behavior": "Be extra respectful, avoid loud behavior during fasting hours",
+                        "understanding": "Muslims abstain from food, drink, smoking from dawn to sunset",
+                        "patience": "Services may be slower, people may be tired from fasting",
+                        "charity": "Ramadan emphasizes charity - many donation opportunities available"
+                    },
+                    "where_to_eat_during_day": {
+                        "hotels": "Most international hotels serve food normally in restaurants",
+                        "private_areas": "Hotel rooms, private offices, designated eating areas",
+                        "some_malls": "Limited food courts may have screened areas",
+                        "airports": "Airport restaurants usually operate normally",
+                        "tourist_areas": "Some areas like Dubai Marina may be more relaxed"
+                    },
+                    "tourist_guidance": {
+                        "preparation": "Stock up on water and snacks for hotel room consumption",
+                        "timing": "Plan activities around Iftar time (sunset) when city comes alive",
+                        "experiences": "Try Iftar buffets for authentic cultural experience",
+                        "respect": "Show cultural sensitivity - it's a holy month for many residents",
+                        "opportunities": "Great time to experience Emirati culture and traditions"
+                    }
                 }
             },
             "desert_camping": {

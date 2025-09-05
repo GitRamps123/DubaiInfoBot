@@ -126,6 +126,8 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'new year', 'celebration', 'fireworks', 'festival', 'holidays',
             'christmas', 'eid', 'national day', 'uae national day',
             'celebration events', 'festive', 'countdown', 'year end',
+            'ramadan', 'ramadan rules', 'fasting', 'iftar', 'suhoor',
+            'holy month', 'islamic rules', 'cultural respect', 'etiquette',
             
             # Sports and venues
             'cricket', 'stadium', 'sports', 'football', 'tennis', 'golf',
