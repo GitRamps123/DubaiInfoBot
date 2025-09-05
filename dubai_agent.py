@@ -72,7 +72,7 @@ Remember: You are a local expert who genuinely cares about helping people make t
             # Core Dubai terms
             'dubai', 'uae', 'emirates', 'emirati', 'arabic', 'middle east', 'gulf',
             
-            # Areas and districts
+            # Areas and neighborhoods
             'jumeirah', 'marina', 'downtown', 'deira', 'bur dubai', 'jbr', 'palm',
             'business bay', 'difc', 'jlt', 'barsha', 'silicon oasis', 'international city',
             'festival city', 'creek', 'karama', 'satwa', 'oud metha', 'trade centre',
@@ -80,6 +80,9 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'nad al sheba', 'dubai south', 'al barari', 'springs', 'meadows',
             'emirates living', 'motor city', 'sports city', 'academic city',
             'healthcare city', 'internet city', 'media city', 'knowledge village',
+            'neighborhood', 'neighbourhood', 'area', 'district', 'first-timers',
+            'first time', 'without car', 'no car', 'walkable', 'public transport',
+            'metro access', 'suits', 'best area', 'where to live', 'where to stay',
             
             # Landmarks and attractions  
             'burj', 'sheikh', 'mall', 'souk', 'metro', 'airport', 'expo',
