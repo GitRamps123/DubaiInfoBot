@@ -158,6 +158,8 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'budget', 'cost', 'price', 'money', 'currency', 'exchange',
             'weather', 'climate', 'temperature', 'season', 'clothes',
             'culture', 'custom', 'tradition', 'etiquette', 'tip', 'advice',
+            'museums', 'museum', 'gallery', 'art', 'history', 'heritage',
+            'exhibition', 'cultural sites', 'historical', 'artifacts',
             
             # Travel preparation and essentials
             'power', 'adapter', 'adapters', 'voltage', 'plug', 'electrical',

@@ -376,6 +376,115 @@ class DubaiKnowledge:
                 "adventure": ["Desert Safari", "Dubai Aquarium", "IMG Worlds of Adventure"],
                 "beaches": ["JBR Beach", "Jumeirah Beach", "La Mer", "Kite Beach"]
             },
+            "museums": {
+                "dubai_museum": {
+                    "name": "Dubai Museum",
+                    "location": "Al Fahidi Fort, Bur Dubai",
+                    "info": "Dubai's main museum showcasing the city's history and heritage",
+                    "contact": "+971 4 353 1862",
+                    "hours": "Saturday-Thursday: 8:30 AM - 8:30 PM, Friday: 2:30 PM - 8:30 PM",
+                    "entry_fee": "AED 3 for adults, AED 1 for children",
+                    "highlights": [
+                        "Traditional Emirati life displays",
+                        "Pearl diving and trading history",
+                        "Archaeological artifacts from 3000 BC",
+                        "Traditional dhow and house models"
+                    ],
+                    "metro_access": "Al Ghubaiba Station (Green Line) + 5-minute walk"
+                },
+                "museum_of_future": {
+                    "name": "Museum of the Future",
+                    "location": "Sheikh Zayed Road, near Emirates Towers",
+                    "info": "Iconic torus-shaped building showcasing future innovations",
+                    "contact": "+971 800 FUTURE",
+                    "website": "www.museumofthefuture.ae",
+                    "hours": "Daily: 10 AM - 6 PM",
+                    "entry_fee": "AED 145 for adults, AED 95 for children (3-15 years)",
+                    "highlights": [
+                        "Space exploration simulations",
+                        "Climate change solutions",
+                        "Artificial intelligence exhibits",
+                        "Futuristic transportation concepts"
+                    ],
+                    "metro_access": "Emirates Towers Station (Red Line) + 3-minute walk"
+                },
+                "al_shindagha_museum": {
+                    "name": "Al Shindagha Museum",
+                    "location": "Al Shindagha Historical District",
+                    "info": "Cultural district with multiple museums about Dubai's heritage",
+                    "contact": "+971 4 515 5999",
+                    "website": "www.alshindaghamuseum.ae",
+                    "hours": "Daily: 10 AM - 10 PM",
+                    "entry_fee": "AED 15 per museum, or AED 30 for combined ticket",
+                    "museums_included": [
+                        "House of Sheikh Saeed Al Maktoum",
+                        "Dubai Creek: Birth of a City",
+                        "Perfume House",
+                        "Traditional Architecture Museum"
+                    ],
+                    "highlights": [
+                        "Historical photographs of Dubai",
+                        "Traditional perfume-making",
+                        "Maritime and trading history",
+                        "Architectural evolution of Dubai"
+                    ],
+                    "metro_access": "Al Ghubaiba Station + abra across creek"
+                },
+                "saruq_al_hadid": {
+                    "name": "Saruq Al Hadid Archaeological Museum",
+                    "location": "Al Shindagha Historical District",
+                    "info": "Archaeological discoveries from UAE's ancient past",
+                    "contact": "+971 4 515 5999",
+                    "hours": "Daily: 10 AM - 10 PM",
+                    "entry_fee": "AED 15 for adults",
+                    "highlights": [
+                        "Bronze Age artifacts",
+                        "Ancient weapons and tools",
+                        "Jewelry from 3000 years ago",
+                        "Interactive archaeological displays"
+                    ]
+                },
+                "coffee_museum": {
+                    "name": "Coffee Museum",
+                    "location": "Al Fahidi Historical District",
+                    "info": "Unique museum dedicated to coffee culture and history",
+                    "contact": "+971 4 353 8777",
+                    "hours": "Saturday-Thursday: 9 AM - 5 PM, Friday: 2 PM - 5 PM",
+                    "entry_fee": "Free admission",
+                    "highlights": [
+                        "Coffee artifacts from around the world",
+                        "Traditional roasting equipment",
+                        "Coffee tasting sessions",
+                        "History of coffee trading in the region"
+                    ],
+                    "metro_access": "Al Ghubaiba Station + 10-minute walk"
+                },
+                "coin_museum": {
+                    "name": "Coin Museum",
+                    "location": "Al Fahidi Historical District", 
+                    "info": "Collection of rare coins and currency from the region",
+                    "hours": "Saturday-Thursday: 8 AM - 7:30 PM, Friday: 3 PM - 7:30 PM",
+                    "entry_fee": "AED 5 for adults, AED 2 for children",
+                    "highlights": [
+                        "Ancient Islamic coins",
+                        "Pre-oil economy currencies",
+                        "Rare Gulf region money",
+                        "Evolution of UAE currency"
+                    ]
+                },
+                "visiting_tips": {
+                    "best_time": "Morning hours (10 AM - 12 PM) for cooler weather and fewer crowds",
+                    "combined_visit": "Visit Dubai Museum and Al Fahidi together - walking distance",
+                    "photography": "Most museums allow photography, but check specific rules",
+                    "guided_tours": "Available at major museums - book in advance",
+                    "transport": "Use metro + walking for most museums, taxi for comfort"
+                },
+                "cultural_passes": {
+                    "dubai_culture_pass": "Access to multiple museums at discounted rates",
+                    "tourist_packages": "Many tour operators offer combined museum visits",
+                    "school_groups": "Special rates available for educational visits"
+                }
+            },
             "sports_venues": {
                 "cricket_stadium": {
                     "name": "Dubai International Cricket Stadium",
