@@ -101,6 +101,11 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'lockers', 'left luggage', 'terminal', 'departure', 'arrival',
             'flight', 'airline', 'check-in', 'boarding', 'layover',
             
+            # Marine and cruise activities
+            'cruise', 'cruises', 'cruise ship', 'boat trip', 'yacht',
+            'sailing', 'ferry', 'dhow cruise', 'dinner cruise', 'marine',
+            'boat tour', 'yacht charter', 'maritime', 'port rashid',
+            
             # Safety and general questions (when asked in Dubai context)
             'safe', 'safety', 'security', 'women', 'solo travel', 'crime',
             'dangerous', 'risk', 'precautions', 'tips', 'advice',

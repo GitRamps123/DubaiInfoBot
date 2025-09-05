@@ -905,6 +905,125 @@ class DubaiKnowledge:
                     "guest_capacity": "Venue capacity varies from 50-500+ guests"
                 }
             },
+            "marine_activities": {
+                "cruise_options": {
+                    "international_cruises": {
+                        "info": "Dubai serves as a major cruise hub for Arabian Gulf and Indian Ocean itineraries",
+                        "cruise_terminals": {
+                            "port_rashid": {
+                                "location": "Near Dubai Creek, Bur Dubai",
+                                "facilities": "Modern terminal with shopping, dining, customs",
+                                "major_lines": ["MSC Cruises", "Costa Cruises", "AIDA Cruises"]
+                            },
+                            "dubai_harbour": {
+                                "location": "Dubai Marina area",
+                                "facilities": "New luxury terminal opened 2021",
+                                "major_lines": ["Royal Caribbean", "Celebrity Cruises"]
+                            }
+                        },
+                        "popular_itineraries": {
+                            "arabian_gulf": {
+                                "duration": "7-14 days",
+                                "destinations": "Qatar, Bahrain, Kuwait, Oman",
+                                "best_season": "October to April",
+                                "prices": "From AED 2,500-8,000 per person"
+                            },
+                            "india_mumbai": {
+                                "duration": "7-10 days",
+                                "destinations": "Mumbai, Goa, Cochin",
+                                "frequency": "Weekly departures peak season",
+                                "prices": "From AED 3,000-10,000 per person"
+                            }
+                        }
+                    },
+                    "local_cruise_experiences": {
+                        "dhow_cruises": {
+                            "dubai_creek": {
+                                "operators": ["Bateaux Dubai", "Al Mansour Dhow"],
+                                "contact": "+971 4 814 5553 (Bateaux)",
+                                "duration": "2-3 hours",
+                                "prices": "AED 120-300 per person",
+                                "features": "Traditional dinner, live entertainment, creek views"
+                            },
+                            "dubai_marina": {
+                                "operators": ["Xclusive Yachts", "Dubai Marina Yacht Club"],
+                                "contact": "+971 4 445 9727 (Xclusive)",
+                                "duration": "2-4 hours",
+                                "prices": "AED 150-400 per person",
+                                "features": "Modern marina views, international buffet"
+                            }
+                        },
+                        "yacht_charters": {
+                            "luxury_providers": [
+                                {
+                                    "name": "Xclusive Yachts",
+                                    "contact": "+971 4 445 9727",
+                                    "website": "www.xclusive.ae",
+                                    "fleet": "50-200 foot yachts",
+                                    "prices": "AED 500-3000 per hour",
+                                    "features": "Professional crew, catering, water sports"
+                                },
+                                {
+                                    "name": "Le Yacht",
+                                    "contact": "+971 4 399 5919",
+                                    "fleet": "Luxury motor yachts, sailing yachts",
+                                    "prices": "AED 800-5000 per hour",
+                                    "features": "Premium service, gourmet dining"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "booking_information": {
+                    "international_cruises": {
+                        "booking_agents": [
+                            {
+                                "name": "Dnata Travel",
+                                "contact": "+971 4 224 8888",
+                                "services": "Full cruise packages, visa assistance"
+                            },
+                            {
+                                "name": "Al Rostamani Travel",
+                                "contact": "+971 4 282 0808",
+                                "services": "Group bookings, shore excursions"
+                            }
+                        ],
+                        "best_time": "November to March for optimal weather",
+                        "advance_booking": "3-6 months recommended for better rates",
+                        "documentation": "Valid passport, cruise visa if required"
+                    },
+                    "local_cruises": {
+                        "booking_methods": "Direct with operators, hotel concierge, online platforms",
+                        "advance_booking": "24-48 hours recommended, especially weekends",
+                        "cancellation": "Most operators offer 24-hour cancellation",
+                        "group_discounts": "Available for 10+ people"
+                    }
+                },
+                "cruise_preparation": {
+                    "what_to_bring": [
+                        "Sunscreen and sunglasses for outdoor decks",
+                        "Light jacket for evening cruises",
+                        "Camera for scenic views",
+                        "Comfortable shoes for walking on deck"
+                    ],
+                    "dress_codes": {
+                        "dhow_cruises": "Smart casual, no shorts for dinner cruises",
+                        "yacht_charters": "Resort casual, swimwear welcome",
+                        "international_cruises": "Formal nights, casual daywear"
+                    },
+                    "health_considerations": {
+                        "sea_sickness": "Calm waters in Arabian Gulf, motion sickness rare",
+                        "sun_protection": "Essential due to strong desert sun reflection",
+                        "hydration": "Stay hydrated, especially during day cruises"
+                    }
+                },
+                "special_experiences": {
+                    "sunset_cruises": "Most popular timing, spectacular views",
+                    "fishing_trips": "Deep sea fishing available from Dubai Marina",
+                    "swimming_stops": "Some yacht charters include swimming/snorkeling",
+                    "event_cruises": "Birthday parties, corporate events, weddings at sea"
+                }
+            },
             "sports_venues": {
                 "cricket_stadium": {
                     "name": "Dubai International Cricket Stadium",
