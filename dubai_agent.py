@@ -297,7 +297,14 @@ Remember: You are a local expert who genuinely cares about helping people make t
                         'info on', 'about the', 'what about', 'describe',
                         'the first', 'the second', 'the third', 'number 1', 'number 2', 'number 3',
                         '1', '2', '3', 'first one', 'second one', 'third one',
-                        'option 1', 'option 2', 'option 3'
+                        'option 1', 'option 2', 'option 3',
+                        # Time and availability related
+                        'is it open', 'are they open', 'open today', 'closed today',
+                        'what time', 'hours', 'timings', 'timing', 'schedule',
+                        'when do they open', 'when do they close', 'open now',
+                        'operating hours', 'business hours', 'opening time',
+                        'closing time', 'open on weekends', 'open tomorrow',
+                        'is there', 'do they have', 'can i', 'how do i'
                     ]
                     
                     query_lower = query.lower()
