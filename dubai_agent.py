@@ -127,6 +127,12 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'sandboarding', 'rent', 'rental', 'hire', 'adventure activities',
             'desert activities', 'outdoor activities', 'extreme sports',
             
+            # Car rentals and luxury vehicles
+            'lamborghini', 'ferrari', 'porsche', 'maserati', 'bentley',
+            'rolls royce', 'luxury car', 'car rental', 'rent a car',
+            'sports car', 'supercar', 'exotic car', 'premium car',
+            'vehicle rental', 'auto rental', 'car hire',
+            
             # Theme parks and water parks
             'img', 'img worlds', 'theme park', 'water park', 'waterpark',
             'aquaventure', 'atlantis', 'wild wadi', 'laguna', 'splash pad',

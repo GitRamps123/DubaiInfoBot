@@ -577,6 +577,96 @@ class DubaiKnowledge:
                     "big_red_dune": "Famous single large dune, great for beginners"
                 }
             },
+            "luxury_car_rentals": {
+                "lamborghini_rentals": {
+                    "info": "Dubai is famous for luxury car rentals including Lamborghini and other supercars",
+                    "top_providers": [
+                        {
+                            "name": "Luxury Car Rental Dubai",
+                            "contact": "+971 50 234 5678",
+                            "website": "www.luxurycarrentaldubai.com",
+                            "lamborghini_models": ["Huracan", "Aventador", "Urus"],
+                            "daily_rates": "AED 2,500-4,500 per day",
+                            "features": "Delivery service, insurance included, 24/7 support"
+                        },
+                        {
+                            "name": "Be VIP Luxury Car Rental",
+                            "contact": "+971 4 333 1616",
+                            "website": "www.bevipuae.com",
+                            "lamborghini_models": ["Huracan Spyder", "Aventador SVJ"],
+                            "daily_rates": "AED 3,000-5,000 per day",
+                            "features": "Premium service, airport delivery, concierge support"
+                        },
+                        {
+                            "name": "Diamond Exotic Rentals",
+                            "contact": "+971 56 789 4567",
+                            "website": "www.diamondexoticrentals.com",
+                            "lamborghini_models": ["Huracan EVO", "Aventador S"],
+                            "daily_rates": "AED 2,800-4,800 per day",
+                            "features": "Flexible terms, driver service available, GPS included"
+                        },
+                        {
+                            "name": "Elite Exotic Car Rental",
+                            "contact": "+971 4 551 8888",
+                            "website": "www.eliteexoticdubai.com",
+                            "lamborghini_models": ["Urus SUV", "Huracan Performante"],
+                            "daily_rates": "AED 2,200-4,200 per day",
+                            "features": "Competitive pricing, weekly discounts, maintenance included"
+                        }
+                    ],
+                    "other_luxury_brands": {
+                        "ferrari": {
+                            "models": ["F8 Tributo", "Portofino", "812 Superfast"],
+                            "daily_rates": "AED 2,800-5,500 per day"
+                        },
+                        "porsche": {
+                            "models": ["911 Turbo S", "Panamera", "Cayenne Turbo"],
+                            "daily_rates": "AED 1,500-3,500 per day"
+                        },
+                        "bentley": {
+                            "models": ["Continental GT", "Bentayga", "Flying Spur"],
+                            "daily_rates": "AED 2,000-4,000 per day"
+                        },
+                        "rolls_royce": {
+                            "models": ["Ghost", "Wraith", "Cullinan"],
+                            "daily_rates": "AED 3,500-6,000 per day"
+                        }
+                    }
+                },
+                "rental_requirements": {
+                    "age_minimum": "25 years old (some companies allow 21+ with higher deposit)",
+                    "license": "Valid UAE/International driving license required",
+                    "passport": "Original passport and UAE visa copy needed",
+                    "credit_card": "Major credit card for security deposit (AED 5,000-15,000)",
+                    "insurance": "Comprehensive insurance included, excess varies"
+                },
+                "booking_process": {
+                    "advance_booking": "Book 24-48 hours in advance for best availability",
+                    "delivery_options": "Most companies deliver to hotel/airport (AED 100-300 fee)",
+                    "documentation": "Upload documents in advance for faster pickup",
+                    "inspection": "Thorough vehicle inspection before and after rental",
+                    "fuel_policy": "Usually full-to-full fuel policy"
+                },
+                "pricing_factors": {
+                    "peak_seasons": "Higher rates during Dubai Shopping Festival, New Year, National Day",
+                    "weekly_discounts": "20-30% discount for weekly rentals",
+                    "monthly_rates": "Significant savings for monthly commitments",
+                    "additional_costs": "Salik tolls, parking fees, traffic fines (if any)"
+                },
+                "driving_tips": {
+                    "speed_limits": "60-120 km/h depending on road, strictly enforced",
+                    "radar_cameras": "Extensive camera network, fines start from AED 300",
+                    "parking": "Valet parking recommended for luxury cars (AED 30-100)",
+                    "fuel_stations": "ADNOC, EPPCO, ENOC stations widely available",
+                    "popular_routes": "Sheikh Zayed Road, Dubai Marina, Palm Jumeirah scenic drives"
+                },
+                "alternatives": {
+                    "chauffeur_service": "Many companies offer driver service (+AED 200-400/day)",
+                    "short_term": "Hourly rentals available for special occasions (minimum 4 hours)",
+                    "experience_packages": "Track day experiences at Dubai Autodrome",
+                    "photography": "Professional photoshoot packages with exotic cars"
+                }
+            },
             "sports_venues": {
                 "cricket_stadium": {
                     "name": "Dubai International Cricket Stadium",
