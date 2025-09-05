@@ -105,6 +105,7 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'cruise', 'cruises', 'cruise ship', 'boat trip', 'yacht',
             'sailing', 'ferry', 'dhow cruise', 'dinner cruise', 'marine',
             'boat tour', 'yacht charter', 'maritime', 'port rashid',
+            'fishing', 'fish', 'deep sea fishing', 'fishing trip', 'angling',
             
             # Safety and general questions (when asked in Dubai context)
             'safe', 'safety', 'security', 'women', 'solo travel', 'crime',
@@ -163,6 +164,7 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'gold', 'jewelry', 'jewellery', 'diamond', 'watch', 'perfume',
             'electronics', 'fashion', 'clothing', 'shoes', 'bags', 'accessories',
             'discount', 'sale', 'bargain', 'price', 'cost', 'cheap', 'expensive',
+            'souvenirs', 'souvenir', 'gifts', 'memento', 'keepsake', 'local crafts',
             
             # Emergency and documents
             'lost', 'stolen', 'emergency', 'help', 'urgent', 'problem',

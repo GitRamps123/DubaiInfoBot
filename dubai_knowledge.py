@@ -233,7 +233,102 @@ class DubaiKnowledge:
                     "Tax-free shopping for tourists",
                     "Dubai Shopping Festival (Jan-Feb) offers great deals",
                     "Most malls open 10 AM - 10 PM (later on weekends)"
-                ]
+                ],
+                "souvenir_shopping": {
+                    "traditional_souvenirs": {
+                        "arabic_items": [
+                            "Oud perfume and incense",
+                            "Traditional Arabic coffee sets",
+                            "Pashmina shawls and scarves",
+                            "Camel leather goods",
+                            "Arabic calligraphy art",
+                            "Traditional lanterns and lamps"
+                        ],
+                        "local_specialties": [
+                            "Gold jewelry (18k and 22k)",
+                            "Dates and Arabic sweets",
+                            "Saffron and spices",
+                            "Pearl jewelry",
+                            "Carpets and rugs"
+                        ]
+                    },
+                    "best_shopping_locations": {
+                        "traditional_markets": [
+                            {
+                                "name": "Gold Souk",
+                                "location": "Deira",
+                                "specialties": "Gold jewelry, precious stones",
+                                "metro": "Al Ras Station (Green Line)",
+                                "tips": "Bargaining expected, check gold purity"
+                            },
+                            {
+                                "name": "Spice Souk",
+                                "location": "Deira, near Gold Souk",
+                                "specialties": "Saffron, dates, nuts, spices",
+                                "metro": "Al Ras Station",
+                                "tips": "Buy saffron here - best prices in Dubai"
+                            },
+                            {
+                                "name": "Textile Souk",
+                                "location": "Bur Dubai",
+                                "specialties": "Fabrics, scarves, traditional clothing",
+                                "metro": "Al Ghubaiba Station",
+                                "tips": "Great for pashminas and silk items"
+                            }
+                        ],
+                        "modern_shopping": [
+                            {
+                                "name": "Dubai Mall",
+                                "souvenirs": "Dubai-themed gifts, luxury items",
+                                "stores": "Galleries Lafayette, souvenir shops",
+                                "prices": "Higher but fixed pricing"
+                            },
+                            {
+                                "name": "Mall of the Emirates",
+                                "souvenirs": "Local brands, perfumes, chocolates",
+                                "features": "Ski Dubai merchandise available"
+                            },
+                            {
+                                "name": "Global Village",
+                                "season": "October to April",
+                                "souvenirs": "International and local items",
+                                "features": "Cultural pavilions, affordable prices"
+                            }
+                        ]
+                    },
+                    "specialty_souvenir_shops": [
+                        {
+                            "name": "Arabian Oud",
+                            "locations": "Multiple malls",
+                            "specialties": "Premium oud perfumes, oil blends",
+                            "price_range": "AED 50-2000"
+                        },
+                        {
+                            "name": "Bateel",
+                            "locations": "Dubai Mall, airports",
+                            "specialties": "Gourmet dates, Arabic sweets",
+                            "price_range": "AED 30-200"
+                        },
+                        {
+                            "name": "Miraj Islamic Art Centre",
+                            "location": "Heritage Village",
+                            "specialties": "Islamic art, calligraphy, antiques",
+                            "price_range": "AED 100-5000"
+                        }
+                    ],
+                    "price_guide": {
+                        "budget_souvenirs": "AED 10-50 (keychains, magnets, small items)",
+                        "mid_range": "AED 50-300 (scarves, perfumes, decorative items)",
+                        "luxury_items": "AED 300-5000+ (gold jewelry, carpets, art)"
+                    },
+                    "souvenir_tips": {
+                        "bargaining": "Expected in souks, start at 30-50% of asking price",
+                        "authenticity": "Buy gold from reputable dealers, check hallmarks",
+                        "customs": "Declare valuable items, keep receipts",
+                        "best_times": "Evening in souks (cooler), weekdays less crowded",
+                        "payment": "Cash preferred in souks, cards accepted in malls"
+                    }
+                }
             },
             "airport_services": {
                 "luggage_storage": {
@@ -1022,6 +1117,61 @@ class DubaiKnowledge:
                     "fishing_trips": "Deep sea fishing available from Dubai Marina",
                     "swimming_stops": "Some yacht charters include swimming/snorkeling",
                     "event_cruises": "Birthday parties, corporate events, weddings at sea"
+                },
+                "fishing_activities": {
+                    "deep_sea_fishing": {
+                        "info": "Dubai offers excellent deep sea fishing in the Arabian Gulf with various fish species",
+                        "providers": [
+                            {
+                                "name": "Al Boom Marine",
+                                "contact": "+971 4 399 3345",
+                                "location": "Dubai Marina",
+                                "prices": "AED 400-800 per person (4-8 hours)",
+                                "features": "Professional equipment, bait, refreshments included"
+                            },
+                            {
+                                "name": "Cayan Fishing",
+                                "contact": "+971 50 454 8585",
+                                "location": "Dubai Marina",
+                                "prices": "AED 350-600 per person",
+                                "features": "Experienced guides, fish cleaning service"
+                            },
+                            {
+                                "name": "Dubai Fishing Trips",
+                                "contact": "+971 55 123 7890",
+                                "location": "Jumeirah Fishing Harbour",
+                                "prices": "AED 300-500 per person",
+                                "features": "Budget-friendly, group bookings"
+                            }
+                        ],
+                        "fish_species": [
+                            "Kingfish (best catch in Dubai waters)",
+                            "Hammour (grouper - local favorite)",
+                            "Tuna (seasonal - winter months)",
+                            "Barracuda and snapper",
+                            "Cobia and amberjack"
+                        ],
+                        "best_seasons": {
+                            "peak_season": "October to April (cooler weather, better fishing)",
+                            "summer_fishing": "Early morning trips only (5-9 AM)"
+                        },
+                        "trip_details": {
+                            "duration": "4-8 hours (half day to full day)",
+                            "group_size": "6-15 people per boat",
+                            "equipment": "Rods, reels, bait, tackle included",
+                            "catch_policy": "Keep your catch or catch & release"
+                        }
+                    },
+                    "shore_fishing": {
+                        "locations": [
+                            "Jumeirah Beach (early morning/evening)",
+                            "Dubai Marina Walk (permit required)",
+                            "Al Mamzar Beach Park (AED 5 entry)",
+                            "Kite Beach (popular spot)"
+                        ],
+                        "requirements": "No license required for recreational fishing",
+                        "best_times": "Early morning (5-8 AM) or evening (5-8 PM)"
+                    }
                 }
             },
             "sports_venues": {
