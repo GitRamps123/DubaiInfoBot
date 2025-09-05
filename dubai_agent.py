@@ -110,6 +110,10 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'driving', 'driving rules', 'license', 'traffic', 'parking',
             'car rental', 'rent a car', 'speed limit', 'salik', 'toll',
             'international license', 'uae license', 'driving permit',
+            'ferrari', 'lamborghini', 'mclaren', 'porsche', 'bentley',
+            'rolls royce', 'maserati', 'aston martin', 'luxury car',
+            'sports car', 'supercar', 'exotic car', 'premium car',
+            'luxury rental', 'exotic rental', 'drive', 'driving experience',
             
             # Marine and cruise activities
             'cruise', 'cruises', 'cruise ship', 'boat trip', 'yacht',
