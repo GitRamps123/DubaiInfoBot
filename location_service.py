@@ -1,5 +1,6 @@
 import json
 import re
+import math
 
 class LocationService:
     def __init__(self):
@@ -41,6 +42,17 @@ class LocationService:
             "la mer": {"area": "jumeirah", "category": "beach"},
             "kite beach": {"area": "jumeirah", "category": "beach"}
         }
+        
+        # UAE boundaries (approximate)
+        self.uae_bounds = {
+            "north": 26.1,    # Northern border with Oman
+            "south": 22.5,    # Southern border with Saudi Arabia/Oman
+            "east": 56.5,     # Eastern border with Oman (Gulf of Oman)
+            "west": 51.0      # Western border with Saudi Arabia
+        }
+        
+        # Dubai city center for distance calculations
+        self.dubai_center = {"lat": 25.2048, "lng": 55.2708}
 
     def normalize_location(self, location_text):
         """Normalize location text to match known areas"""
@@ -64,6 +76,99 @@ class LocationService:
                 return info["area"]
         
         return location_lower  # Return as-is if no match found
+        
+    def is_in_uae(self, latitude, longitude):
+        """Check if coordinates are within UAE boundaries"""
+        if not latitude or not longitude:
+            return False
+            
+        return (self.uae_bounds["south"] <= latitude <= self.uae_bounds["north"] and
+                self.uae_bounds["west"] <= longitude <= self.uae_bounds["east"])
+    
+    def calculate_distance(self, lat1, lng1, lat2, lng2):
+        """Calculate distance between two coordinates using Haversine formula"""
+        R = 6371  # Earth's radius in kilometers
+        
+        dlat = math.radians(lat2 - lat1)
+        dlng = math.radians(lng2 - lng1)
+        
+        a = (math.sin(dlat/2) * math.sin(dlat/2) + 
+             math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * 
+             math.sin(dlng/2) * math.sin(dlng/2))
+        
+        c = 2 * math.atan2(math.sqrt(a), math.sqrt(1-a))
+        
+        return R * c
+    
+    def find_nearest_area(self, latitude, longitude):
+        """Find the nearest Dubai area to given coordinates"""
+        if not self.is_in_uae(latitude, longitude):
+            return None, "outside_uae"
+        
+        nearest_area = None
+        min_distance = float('inf')
+        
+        for area, coords in self.dubai_areas.items():
+            distance = self.calculate_distance(
+                latitude, longitude, 
+                coords["lat"], coords["lng"]
+            )
+            
+            if distance < min_distance:
+                min_distance = distance
+                nearest_area = area
+        
+        # If closest area is more than 50km away, user might not be in Dubai
+        if min_distance > 50:
+            return None, "outside_dubai"
+        
+        return nearest_area, "in_dubai"
+    
+    def process_gps_location(self, latitude, longitude):
+        """Process GPS coordinates and return location info"""
+        try:
+            latitude = float(latitude)
+            longitude = float(longitude)
+        except (ValueError, TypeError):
+            return {
+                "success": False,
+                "error": "Invalid coordinates",
+                "area": None,
+                "status": "error"
+            }
+        
+        # Check if in UAE
+        if not self.is_in_uae(latitude, longitude):
+            return {
+                "success": False,
+                "error": "You appear to be outside the UAE. Dubai recommendations are still available for trip planning!",
+                "area": None,
+                "status": "outside_uae",
+                "coordinates": {"lat": latitude, "lng": longitude}
+            }
+        
+        # Find nearest Dubai area
+        nearest_area, status = self.find_nearest_area(latitude, longitude)
+        
+        if status == "outside_dubai":
+            return {
+                "success": False,
+                "error": "You appear to be in UAE but not in Dubai. I can still provide Dubai information for your visit!",
+                "area": None,
+                "status": "outside_dubai",
+                "coordinates": {"lat": latitude, "lng": longitude}
+            }
+        
+        return {
+            "success": True,
+            "area": nearest_area,
+            "status": "in_dubai",
+            "coordinates": {"lat": latitude, "lng": longitude},
+            "distance_to_center": self.calculate_distance(
+                latitude, longitude,
+                self.dubai_center["lat"], self.dubai_center["lng"]
+            )
+        }
 
     def get_area_info(self, location):
         """Get information about a specific area"""
