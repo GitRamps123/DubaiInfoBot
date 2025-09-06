@@ -7,7 +7,7 @@ import re
 class DubaiWebEnhancer:
     def __init__(self):
         self.cache = {}
-        self.cache_duration = timedelta(hours=6)  # Cache for 6 hours
+        self.cache_duration = timedelta(hours=12)  # Cache for 12 hours to reduce requests
         
         # Reliable Dubai information sources
         self.dubai_sources = {
@@ -60,7 +60,8 @@ class DubaiWebEnhancer:
     def get_current_events(self):
         """Get current events and activities in Dubai"""
         events_info = []
-        for url in self.dubai_sources.get('events', []):
+        # Limit to top 2 event sources for faster response
+        for url in self.dubai_sources.get('events', [])[:2]:
             content = self.get_website_content(url)
             if content:
                 # Extract event information with better parsing
@@ -128,7 +129,7 @@ class DubaiWebEnhancer:
         if current_event:
             events.append(current_event)
         
-        return events[:5]  # Return top 5 events per source
+        return events[:3]  # Return top 3 events per source for speed
     
     def get_weather_update(self):
         """Get current weather information"""

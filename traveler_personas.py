@@ -218,24 +218,32 @@ class TravelerPersonas:
         }
     
     def detect_personas(self, query, context=None):
-        """Detect traveler personas from query and context"""
+        """Detect traveler personas from query and context (optimized for speed)"""
         detected_personas = []
         query_lower = query.lower()
         
+        # Quick keyword matching - only check most relevant personas
         for persona, data in self.persona_keywords.items():
-            if any(keyword in query_lower for keyword in data['keywords']):
+            if any(keyword in query_lower for keyword in data['keywords'][:5]):  # Check only first 5 keywords for speed
                 detected_personas.append(persona)
+                if len(detected_personas) >= 3:  # Limit to 3 personas for performance
+                    break
         
-        # Check context for additional clues
+        # Skip context checking for simple queries to improve speed
+        if len(query_lower.split()) <= 3:  # Only check context for longer queries
+            return detected_personas
+        
+        # Quick context check for additional clues
         if context and context.get('chat_history'):
-            for msg in context['chat_history'][-3:]:
+            for msg in context['chat_history'][-2:]:  # Check only last 2 messages
                 msg_content = msg.get('content', '').lower()
-                for persona, data in self.persona_keywords.items():
-                    if any(keyword in msg_content for keyword in data['keywords']):
+                for persona in ['luxury', 'budget', 'family', 'business']:  # Check only key personas
+                    if persona in self.persona_keywords and any(keyword in msg_content for keyword in self.persona_keywords[persona]['keywords'][:3]):
                         if persona not in detected_personas:
                             detected_personas.append(persona)
+                            break
         
-        return detected_personas
+        return detected_personas[:3]  # Return max 3 personas
     
     def get_persona_recommendations(self, personas):
         """Get recommendations based on detected personas"""

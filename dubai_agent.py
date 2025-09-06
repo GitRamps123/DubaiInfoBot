@@ -396,9 +396,9 @@ Remember: You are a local expert who genuinely cares about helping people make t
         # Get relevant knowledge from knowledge base
         relevant_info = self.dubai_knowledge.get_relevant_info(user_query, context)
         
-        # Enhance with real-time web data for certain query types
+        # Enhance with real-time web data only for specific requests (to improve speed)
         web_enhanced_info = ""
-        if any(keyword in user_query.lower() for keyword in ['current events', 'happening now', 'today', 'this week', 'weather', 'temperature', 'latest']):
+        if any(keyword in user_query.lower() for keyword in ['current events', 'happening now', 'events today', 'this week events', 'weather today', 'temperature now']):
             try:
                 web_data = self.web_enhancer.enhance_knowledge_with_web_data()
                 if web_data:
