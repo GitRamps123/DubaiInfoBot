@@ -3,6 +3,7 @@ import json
 from openai import OpenAI
 from dubai_knowledge import DubaiKnowledge
 from web_enhancement import DubaiWebEnhancer
+from traveler_personas import TravelerPersonas
 
 class DubaiAgent:
     def __init__(self):
@@ -12,6 +13,7 @@ class DubaiAgent:
         self.model = "gpt-4o"  # Using gpt-4o temporarily for stability
         self.dubai_knowledge = DubaiKnowledge()
         self.web_enhancer = DubaiWebEnhancer()
+        self.persona_detector = TravelerPersonas()
         
         self.system_prompt = """You are a friendly and knowledgeable Dubai AI Assistant. You are an expert on all aspects of Dubai and the UAE, designed to help tourists, residents, and nationals with comprehensive information and location-aware recommendations.
 
