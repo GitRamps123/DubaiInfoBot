@@ -388,6 +388,11 @@ Remember: You are a local expert who genuinely cares about helping people make t
                     context_info += f"\nCURRENT USER FOLLOW-UP: {user_query}\n"
                     context_info += "INSTRUCTION: This appears to be a follow-up question. Please provide specific information related to the previous conversation, not general information.\n"
         
+        # Detect traveler personas from query and context
+        detected_personas = self.persona_detector.detect_personas(user_query, context)
+        persona_recommendations = self.persona_detector.get_persona_recommendations(detected_personas)
+        persona_guidance = self.persona_detector.format_persona_guidance(detected_personas, persona_recommendations)
+        
         # Get relevant knowledge from knowledge base
         relevant_info = self.dubai_knowledge.get_relevant_info(user_query, context)
         
@@ -417,8 +422,8 @@ Remember: You are a local expert who genuinely cares about helping people make t
                 # Silently continue if web enhancement fails
                 pass
         
-        # Construct the full prompt
-        full_prompt = f"{context_info}\n{relevant_info}{web_enhanced_info}\n\nUser Query: {user_query}"
+        # Construct the full prompt with persona guidance
+        full_prompt = f"{context_info}\n{relevant_info}{web_enhanced_info}{persona_guidance}\n\nUser Query: {user_query}"
         
         try:
             response = self.client.chat.completions.create(
