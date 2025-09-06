@@ -1,7 +1,6 @@
 import streamlit as st
 from dubai_agent import DubaiAgent
 from location_service import LocationService
-from trip_planner import TripPlanner
 import streamlit.components.v1 as components
 import json
 
@@ -22,9 +21,6 @@ def get_dubai_agent():
 def get_location_service():
     return LocationService()
 
-@st.cache_resource
-def get_trip_planner():
-    return TripPlanner()
 
 # Initialize session state
 if 'messages' not in st.session_state:
@@ -32,7 +28,7 @@ if 'messages' not in st.session_state:
     # Add welcome message
     welcome_msg = {
         "role": "assistant",
-        "content": "🌟 Welcome to your comprehensive Dubai AI Assistant! I'm here to help you discover everything about Dubai - from personalized trip planning to real-time guidance. Whether you're a tourist, resident, or planning your first visit, I can provide location-aware recommendations and comprehensive information about dining, shopping, healthcare, government services, entertainment, transportation, and more.\n\n✨ Use the tabs above to access different features:\n- **Chat**: Ask me anything about Dubai\n- **Trip Planner**: Create personalized itineraries\n- **Area Guide**: Explore Dubai neighborhoods\n- **Emergency Info**: Essential contacts and safety information"
+        "content": "🌟 Welcome to your comprehensive Dubai AI Assistant! I'm here to help you discover everything about Dubai - from personalized trip planning to real-time guidance. Whether you're a tourist, resident, or planning your first visit, I can provide location-aware recommendations and comprehensive information about dining, shopping, healthcare, government services, entertainment, transportation, and more.\n\n💬 Start by asking me anything about Dubai or share your location for personalized recommendations!"
     }
     st.session_state.messages.append(welcome_msg)
 
@@ -47,7 +43,7 @@ st.title("🏗️ Dubai AI Assistant")
 st.markdown("*Your comprehensive guide to everything Dubai has to offer*")
 
 # Navigation tabs
-tab1, tab2, tab3, tab4 = st.tabs(["💬 Chat Assistant", "🗓️ Trip Planner", "📍 Area Guide", "🆘 Emergency Info"])
+tab1 = st.tabs(["💬 Chat Assistant"])[0]
 
 with tab1:
     # Main chat interface
@@ -240,108 +236,6 @@ with tab1:
                 st.session_state.messages.append({"role": "assistant", "content": error_message})
                 st.rerun()
 
-with tab2:
-    # Trip Planning Interface
-    trip_planner = get_trip_planner()
-    trip_planner.show_trip_questionnaire()
-    
-with tab3:
-    # Area Guide
-    st.header("📍 Dubai Neighborhood Guide")
-    st.markdown("Explore different areas of Dubai to find the perfect location for your stay and activities.")
-    
-    # Get neighborhoods data
-    dubai_agent = get_dubai_agent()
-    neighborhoods = dubai_agent.dubai_knowledge.knowledge_base.get('neighborhoods', {})
-    
-    # Area selector
-    area_options = list(neighborhoods.keys())
-    selected_area = st.selectbox(
-        "Choose an area to explore:",
-        [area.replace('_', ' ').title() for area in area_options],
-        key="area_selector"
-    )
-    
-    if selected_area:
-        area_key = selected_area.lower().replace(' ', '_')
-        if area_key in neighborhoods:
-            area_info = neighborhoods[area_key]
-            
-            col1, col2 = st.columns([2, 1])
-            
-            with col1:
-                st.subheader(f"🏙️ {selected_area}")
-                st.write(area_info.get('vibe', ''))
-                
-                st.write(f"**🚇 Metro Access:** {area_info.get('metro_access', '')}")
-                st.write(f"**🏖️ Beach Distance:** {area_info.get('beach_distance', '')}")
-                st.write(f"**💰 Price Range:** {area_info.get('price_range', '')}")
-                
-                if 'key_attractions' in area_info:
-                    st.write("**🎯 Key Attractions:**")
-                    for attraction in area_info['key_attractions']:
-                        st.write(f"• {attraction}")
-                        
-            with col2:
-                st.info(f"**✨ Best For:**\n" + "\n".join([f"• {item}" for item in area_info.get('best_for', [])]))
-                
-                if 'accommodation_types' in area_info:
-                    st.success(f"**🏨 Accommodation:**\n" + "\n".join([f"• {item}" for item in area_info['accommodation_types']]))
-
-with tab4:
-    # Emergency Information
-    st.header("🆘 Emergency & Practical Information")
-    
-    col1, col2 = st.columns(2)
-    
-    dubai_agent = get_dubai_agent()
-    emergency_info = dubai_agent.dubai_knowledge.knowledge_base.get('emergency_info', {})
-    practicalities = dubai_agent.dubai_knowledge.knowledge_base.get('practicalities', {})
-    
-    with col1:
-        st.subheader("📞 Emergency Contacts")
-        
-        if 'emergency_numbers' in emergency_info:
-            for service, number in emergency_info['emergency_numbers'].items():
-                st.write(f"**{service.replace('_', ' ').title()}:** {number}")
-        
-        st.subheader("🏥 Medical Facilities")
-        if 'medical_facilities' in emergency_info:
-            for facility in emergency_info['medical_facilities']:
-                st.write(f"• {facility}")
-                
-        st.subheader("🏛️ Embassy Contacts")
-        if 'embassies' in emergency_info:
-            for embassy, contact in emergency_info['embassies'].items():
-                if embassy != 'embassy_location':
-                    st.write(f"**{embassy.replace('_', ' ').title()}:** {contact}")
-    
-    with col2:
-        st.subheader("🌡️ Heat Safety")
-        if 'heat_safety' in emergency_info:
-            for tip in emergency_info['heat_safety']:
-                st.write(f"• {tip}")
-        
-        st.subheader("📄 Lost Documents")
-        if 'lost_documents' in emergency_info:
-            for step in emergency_info['lost_documents']:
-                st.write(f"• {step}")
-        
-        st.subheader("💊 Pharmacies")
-        st.write(emergency_info.get('pharmacies', 'Available 24/7 in major areas'))
-        
-        # Quick practical info
-        if 'connectivity' in practicalities:
-            st.subheader("📱 Connectivity")
-            conn_info = practicalities['connectivity']
-            st.write(f"**Local SIM:** {conn_info.get('local_sim', '')}")
-            st.write(f"**Data Costs:** {conn_info.get('data_costs', '')}")
-        
-        if 'power_adapters' in practicalities:
-            st.subheader("🔌 Power & Adapters")
-            power_info = practicalities['power_adapters']
-            st.write(f"**Plug Type:** {power_info.get('plug_type', '')}")
-            st.write(f"**Voltage:** {power_info.get('voltage', '')}")
 
 # Footer
 st.markdown("---")
