@@ -172,6 +172,13 @@ Remember: You are a local expert who genuinely cares about helping people make t
             # Safety and general questions (when asked in Dubai context)
             'safe', 'safety', 'security', 'women', 'solo travel', 'crime',
             'dangerous', 'risk', 'precautions', 'tips', 'advice',
+            
+            # Accessibility and disability-related
+            'accessibility', 'accessible', 'disabled', 'disable', 'disability',
+            'wheelchair', 'mobility', 'special needs', 'barrier-free',
+            'ramp', 'elevator', 'lift', 'handicapped', 'accessible facilities',
+            
+            # Legal and law-related
             'laws', 'legal', 'illegal', 'penalties', 'punishment', 'fines',
             'drugs', 'narcotics', 'marijuana', 'cannabis', 'substances',
             'drones', 'drone', 'vaping', 'vape', 'e-cigarette', 'smoking',
