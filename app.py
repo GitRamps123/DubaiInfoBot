@@ -2,6 +2,7 @@ import streamlit as st
 from dubai_agent import DubaiAgent
 from location_service import LocationService
 from trip_planner import TripPlanner
+import streamlit.components.v1 as components
 import json
 
 # Configure page
@@ -63,61 +64,65 @@ with tab1:
         
         if location_option == "Use My Current Location":
             st.info("📱 **GPS Location Detection**")
-            st.markdown("Click the button below to automatically detect your current location.")
+            st.markdown("Share your coordinates to get location-aware recommendations!")
             
-            # GPS location detection interface
-            if st.button("📍 Detect My Location", type="primary"):
+            # Manual coordinate input with smart detection
+            st.markdown("**Enter your GPS coordinates:**")
+            col1, col2 = st.columns(2)
+            with col1:
+                user_lat = st.number_input(
+                    "Latitude", 
+                    value=None,
+                    placeholder="25.2048",
+                    format="%.6f", 
+                    key="user_lat",
+                    help="Your current latitude"
+                )
+            with col2:
+                user_lng = st.number_input(
+                    "Longitude", 
+                    value=None,
+                    placeholder="55.2708",
+                    format="%.6f", 
+                    key="user_lng",
+                    help="Your current longitude"
+                )
+            
+            if st.button("📍 Set My Location", type="primary") and user_lat and user_lng:
+                location_service = get_location_service()
+                result = location_service.process_gps_location(user_lat, user_lng)
+                
+                if result["success"]:
+                    area_name = result["area"].replace('_', ' ').title()
+                    st.session_state.user_location = area_name
+                    st.session_state.location_context = f"near {area_name}"
+                    distance = result.get("distance_to_center", 0)
+                    st.success(f"📍 Location detected: {area_name} (≈{distance:.1f}km from Dubai center)")
+                    st.rerun()
+                else:
+                    st.error(f"⚠️ {result['error']}")
+                    if result["status"] == "outside_uae":
+                        st.info("💡 You can still use this assistant to plan your Dubai trip!")
+                    elif result["status"] == "outside_dubai":
+                        st.info("💡 Providing general Dubai information for your visit!")
+            
+            # Browser geolocation instructions
+            with st.expander("🔍 How to get your GPS coordinates"):
                 st.markdown("""
-                <script>
-                if (navigator.geolocation) {
-                    navigator.geolocation.getCurrentPosition(function(position) {
-                        const lat = position.coords.latitude;
-                        const lng = position.coords.longitude;
-                        
-                        // Send coordinates to Streamlit
-                        window.parent.postMessage({
-                            type: 'gps_location',
-                            latitude: lat,
-                            longitude: lng
-                        }, '*');
-                    }, function(error) {
-                        window.parent.postMessage({
-                            type: 'gps_error',
-                            error: error.message
-                        }, '*');
-                    });
-                } else {
-                    window.parent.postMessage({
-                        type: 'gps_error',
-                        error: 'Geolocation is not supported by this browser.'
-                    }, '*');
-                }
-                </script>
-                """, unsafe_allow_html=True)
+                **On Mobile:**
+                - iPhone: Settings → Privacy & Security → Location Services → Enable
+                - Android: Settings → Location → Turn on location
+                - Open Google Maps, tap blue dot, coordinates shown at bottom
                 
-                # Placeholder for GPS coordinates input (fallback)
-                st.markdown("**Or enter coordinates manually:**")
-                col1, col2 = st.columns(2)
-                with col1:
-                    manual_lat = st.number_input("Latitude", value=25.2048, format="%.6f", key="manual_lat")
-                with col2:
-                    manual_lng = st.number_input("Longitude", value=55.2708, format="%.6f", key="manual_lng")
+                **On Desktop:**
+                - Open Google Maps at maps.google.com
+                - Right-click your location → "What's here?"
+                - Coordinates appear at bottom of screen
                 
-                if st.button("Use These Coordinates"):
-                    location_service = get_location_service()
-                    result = location_service.process_gps_location(manual_lat, manual_lng)
-                    
-                    if result["success"]:
-                        st.session_state.user_location = result["area"].replace('_', ' ').title()
-                        st.session_state.location_context = f"near {st.session_state.user_location}"
-                        st.success(f"📍 Location detected: {st.session_state.user_location}")
-                        st.rerun()
-                    else:
-                        st.error(f"⚠️ {result['error']}")
-                        if result["status"] == "outside_uae":
-                            st.info("💡 You can still use this assistant to plan your Dubai trip!")
-                        elif result["status"] == "outside_dubai":
-                            st.info("💡 Providing general Dubai information for your visit!")
+                **Browser Location:**
+                - Allow location access when prompted
+                - Most browsers show coordinates in developer tools (F12)
+                """)
             
             st.markdown("---")
             
