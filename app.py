@@ -58,10 +58,70 @@ with tab1:
         # Location input options
         location_option = st.radio(
             "How would you like to share your location?",
-            ["Manual Entry", "Popular Areas", "No Location"]
+            ["Use My Current Location", "Manual Entry", "Popular Areas", "No Location"]
         )
         
-        if location_option == "Manual Entry":
+        if location_option == "Use My Current Location":
+            st.info("📱 **GPS Location Detection**")
+            st.markdown("Click the button below to automatically detect your current location.")
+            
+            # GPS location detection interface
+            if st.button("📍 Detect My Location", type="primary"):
+                st.markdown("""
+                <script>
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function(position) {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+                        
+                        // Send coordinates to Streamlit
+                        window.parent.postMessage({
+                            type: 'gps_location',
+                            latitude: lat,
+                            longitude: lng
+                        }, '*');
+                    }, function(error) {
+                        window.parent.postMessage({
+                            type: 'gps_error',
+                            error: error.message
+                        }, '*');
+                    });
+                } else {
+                    window.parent.postMessage({
+                        type: 'gps_error',
+                        error: 'Geolocation is not supported by this browser.'
+                    }, '*');
+                }
+                </script>
+                """, unsafe_allow_html=True)
+                
+                # Placeholder for GPS coordinates input (fallback)
+                st.markdown("**Or enter coordinates manually:**")
+                col1, col2 = st.columns(2)
+                with col1:
+                    manual_lat = st.number_input("Latitude", value=25.2048, format="%.6f", key="manual_lat")
+                with col2:
+                    manual_lng = st.number_input("Longitude", value=55.2708, format="%.6f", key="manual_lng")
+                
+                if st.button("Use These Coordinates"):
+                    location_service = get_location_service()
+                    result = location_service.process_gps_location(manual_lat, manual_lng)
+                    
+                    if result["success"]:
+                        st.session_state.user_location = result["area"].replace('_', ' ').title()
+                        st.session_state.location_context = f"near {st.session_state.user_location}"
+                        st.success(f"📍 Location detected: {st.session_state.user_location}")
+                        st.rerun()
+                    else:
+                        st.error(f"⚠️ {result['error']}")
+                        if result["status"] == "outside_uae":
+                            st.info("💡 You can still use this assistant to plan your Dubai trip!")
+                        elif result["status"] == "outside_dubai":
+                            st.info("💡 Providing general Dubai information for your visit!")
+            
+            st.markdown("---")
+            
+        elif location_option == "Manual Entry":
             user_input_location = st.text_input(
                 "Enter your location in Dubai:",
                 placeholder="e.g., Downtown Dubai, Dubai Marina, JBR..."
