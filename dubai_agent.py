@@ -2,6 +2,7 @@ import os
 import json
 from openai import OpenAI
 from dubai_knowledge import DubaiKnowledge
+from web_enhancement import DubaiWebEnhancer
 
 class DubaiAgent:
     def __init__(self):
@@ -10,6 +11,7 @@ class DubaiAgent:
         self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
         self.model = "gpt-4o"  # Using gpt-4o temporarily for stability
         self.dubai_knowledge = DubaiKnowledge()
+        self.web_enhancer = DubaiWebEnhancer()
         
         self.system_prompt = """You are a friendly and knowledgeable Dubai AI Assistant. You are an expert on all aspects of Dubai and the UAE, designed to help tourists, residents, and nationals with comprehensive information and location-aware recommendations.
 
@@ -346,8 +348,27 @@ Remember: You are a local expert who genuinely cares about helping people make t
         # Get relevant knowledge from knowledge base
         relevant_info = self.dubai_knowledge.get_relevant_info(user_query, context)
         
+        # Enhance with real-time web data for certain query types
+        web_enhanced_info = ""
+        if any(keyword in user_query.lower() for keyword in ['current events', 'happening now', 'today', 'this week', 'weather', 'temperature', 'latest']):
+            try:
+                web_data = self.web_enhancer.enhance_knowledge_with_web_data()
+                if web_data:
+                    web_enhanced_info = f"\n\nREAL-TIME WEB INFORMATION (Updated: {web_data.get('last_updated', 'Recently')}):\n"
+                    if 'current_events' in web_data and web_data['current_events']:
+                        web_enhanced_info += "Current Events & Activities:\n"
+                        for event in web_data['current_events'][:2]:  # Top 2 sources
+                            web_enhanced_info += f"- {event.get('content', '')[:200]}...\n"
+                    if 'weather_update' in web_data and web_data['weather_update']:
+                        web_enhanced_info += "Weather Update:\n"
+                        for weather in web_data['weather_update'][:1]:  # Top source
+                            web_enhanced_info += f"- {weather.get('content', '')[:150]}...\n"
+            except Exception as e:
+                # Silently continue if web enhancement fails
+                pass
+        
         # Construct the full prompt
-        full_prompt = f"{context_info}\n{relevant_info}\n\nUser Query: {user_query}"
+        full_prompt = f"{context_info}\n{relevant_info}{web_enhanced_info}\n\nUser Query: {user_query}"
         
         try:
             response = self.client.chat.completions.create(

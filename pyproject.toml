@@ -6,4 +6,5 @@ requires-python = ">=3.11"
 dependencies = [
     "openai>=1.105.0",
     "streamlit>=1.49.1",
+    "trafilatura>=2.0.0",
 ]
