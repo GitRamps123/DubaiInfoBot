@@ -184,6 +184,8 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'drones', 'drone', 'vaping', 'vape', 'e-cigarette', 'smoking',
             'e-scooters', 'scooter', 'alcohol', 'drinking', 'public drinking',
             'banned', 'prohibited', 'restrictions', 'heavy penalties',
+            'lottery', 'gambling', 'betting', 'casino', 'poker', 'slots',
+            'raffle', 'sweepstakes', 'gaming', 'jackpot', 'scratch cards',
             
             # Technology and telecommunications
             'sim card', 'sim', 'esim', 'e-sim', 'prepaid', 'postpaid',
