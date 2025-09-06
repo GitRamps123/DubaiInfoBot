@@ -356,9 +356,16 @@ Remember: You are a local expert who genuinely cares about helping people make t
                 if web_data:
                     web_enhanced_info = f"\n\nREAL-TIME WEB INFORMATION (Updated: {web_data.get('last_updated', 'Recently')}):\n"
                     if 'current_events' in web_data and web_data['current_events']:
-                        web_enhanced_info += "Current Events & Activities:\n"
-                        for event in web_data['current_events'][:2]:  # Top 2 sources
-                            web_enhanced_info += f"- {event.get('content', '')[:200]}...\n"
+                        web_enhanced_info += "Current Events & Activities (from Dubai Calendar & Event Sources):\n"
+                        for event_source in web_data['current_events'][:2]:  # Top 2 sources
+                            if 'parsed_events' in event_source and event_source['parsed_events']:
+                                for event in event_source['parsed_events'][:3]:  # Top 3 events per source
+                                    web_enhanced_info += f"• {event.get('title', '')}\n"
+                                    if event.get('details'):
+                                        web_enhanced_info += f"  Details: {' | '.join(event['details'][:2])}\n"
+                            else:
+                                # Fallback to raw content if parsing didn't work
+                                web_enhanced_info += f"- {event_source.get('raw_content', '')[:200]}...\n"
                     if 'weather_update' in web_data and web_data['weather_update']:
                         web_enhanced_info += "Weather Update:\n"
                         for weather in web_data['weather_update'][:1]:  # Top source

@@ -13,7 +13,13 @@ class DubaiWebEnhancer:
         self.dubai_sources = {
             'events': [
                 'https://www.dubaitourism.ae/en/things-to-do/events',
-                'https://www.visitdubai.com/en/things-to-do/events'
+                'https://www.visitdubai.com/en/things-to-do/events',
+                'https://www.dubaicalendar.ae/',
+                'https://www.dubaicalendar.ae/en/events',
+                'https://www.timeoutdubai.com/things-to-do/events',
+                'https://www.whatson.ae/dubai',
+                'https://insydo.com/dubai/events',
+                'https://www.eventbrite.com/d/united-arab-emirates--dubai/events/'
             ],
             'attractions': [
                 'https://www.dubaitourism.ae/en/things-to-do/attractions',
@@ -57,12 +63,72 @@ class DubaiWebEnhancer:
         for url in self.dubai_sources.get('events', []):
             content = self.get_website_content(url)
             if content:
+                # Extract event information with better parsing
+                parsed_events = self.parse_event_content(content, url)
                 events_info.append({
                     'source': url,
-                    'content': content[:1000],  # First 1000 chars
+                    'raw_content': content[:1000],  # First 1000 chars
+                    'parsed_events': parsed_events,
                     'updated': datetime.now().isoformat()
                 })
         return events_info
+    
+    def parse_event_content(self, content, source_url):
+        """Parse event content to extract key event details"""
+        events = []
+        lines = content.split('\n')
+        
+        # Keywords that typically indicate event information
+        event_indicators = [
+            'event', 'festival', 'exhibition', 'concert', 'show', 'conference',
+            'workshop', 'seminar', 'fair', 'market', 'performance', 'tour',
+            'celebration', 'launch', 'opening', 'closing', 'premiere'
+        ]
+        
+        # Date patterns (various formats)
+        date_patterns = [
+            r'\b\d{1,2}[/-]\d{1,2}[/-]\d{4}\b',  # DD/MM/YYYY or DD-MM-YYYY
+            r'\b\w+\s+\d{1,2},?\s+\d{4}\b',      # Month DD, YYYY
+            r'\b\d{1,2}\s+\w+\s+\d{4}\b',        # DD Month YYYY
+        ]
+        
+        current_event = {}
+        for i, line in enumerate(lines):
+            line_lower = line.lower().strip()
+            
+            # Skip empty lines
+            if not line_lower:
+                continue
+                
+            # Check if line contains event indicators
+            has_event_keyword = any(keyword in line_lower for keyword in event_indicators)
+            
+            # Check for dates
+            has_date = any(re.search(pattern, line) for pattern in date_patterns)
+            
+            if has_event_keyword or has_date:
+                # If we have a current event, save it
+                if current_event:
+                    events.append(current_event.copy())
+                    current_event = {}
+                
+                # Start new event
+                current_event = {
+                    'title': line.strip()[:100],  # Limit title length
+                    'details': [],
+                    'source': source_url
+                }
+                
+                # Add next few lines as details
+                for j in range(1, 4):  # Next 3 lines
+                    if i + j < len(lines) and lines[i + j].strip():
+                        current_event['details'].append(lines[i + j].strip()[:200])
+        
+        # Add the last event if exists
+        if current_event:
+            events.append(current_event)
+        
+        return events[:5]  # Return top 5 events per source
     
     def get_weather_update(self):
         """Get current weather information"""
