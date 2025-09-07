@@ -452,7 +452,20 @@ class DubaiKnowledge:
                     "license": "International driving permit accepted for tourists",
                     "parking": "Paid parking in most areas (AED 2-4/hour)",
                     "free_parking": "Fridays and public holidays",
-                    "car_rental": "Available from AED 80/day, major companies present"
+                    "car_rental": "Available from AED 80/day, major companies present",
+                    "fuel_prices": {
+                        "info": "Current fuel prices in Dubai (as of October 2023)",
+                        "super_98": "AED 3.31 per liter",
+                        "special_95": "AED 3.20 per liter", 
+                        "diesel": "AED 3.57 per liter",
+                        "note": "Prices fluctuate monthly based on global oil markets",
+                        "tips": [
+                            "Check latest prices at petrol stations before long trips",
+                            "Most rental cars use Special 95 (regular unleaded)",
+                            "Budget approximately AED 50-100 for city driving per day",
+                            "Major stations: ADNOC, EPPCO, ENOC widely available"
+                        ]
+                    }
                 },
                 "walking": {
                     "info": "Many areas are walkable with covered walkways",
