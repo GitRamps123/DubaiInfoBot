@@ -2325,7 +2325,7 @@ class DubaiKnowledge:
                         },
                         "day2": {
                             "morning": "Motiongate Dubai (10:00-20:00) - AED 295",
-                            "afternoon": "Continue at Motiongate - Hollywood, Bollywood, Smurfs",
+                            "afternoon": "Continue at Motiongate - Hollywood studios, DreamWorks, Smurfs zones",
                             "evening": "Riverland Dubai dining and entertainment - AED 100-200",
                             "transport": "Dubai Metro + taxi to Dubai Parks - AED 50-80",
                             "total_cost": "AED 445-575 per person"
