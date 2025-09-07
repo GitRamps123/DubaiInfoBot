@@ -358,6 +358,11 @@ Remember: You are a local expert who genuinely cares about helping people make t
                         'the first', 'the second', 'the third', 'number 1', 'number 2', 'number 3',
                         '1', '2', '3', 'first one', 'second one', 'third one',
                         'option 1', 'option 2', 'option 3',
+                        # Naming and terminology questions
+                        'what is called', 'what are called', 'what is it called', 'what are they called',
+                        'called what', 'names of', 'name of', 'what name', 'whats the name',
+                        'what are the names', 'what is the name', 'called', 'name',
+                        'terminology', 'term', 'terms', 'what do you call',
                         # Time and availability related
                         'is it open', 'are they open', 'open today', 'closed today',
                         'what time', 'hours', 'timings', 'timing', 'schedule',
