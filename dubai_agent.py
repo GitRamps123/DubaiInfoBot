@@ -131,6 +131,9 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'nad al sheba', 'dubai south', 'al barari', 'springs', 'meadows',
             'emirates living', 'motor city', 'sports city', 'academic city',
             'healthcare city', 'internet city', 'media city', 'knowledge village',
+            'al jaddaf', 'jaddaf', 'al nahda', 'nahda', 'al qouz', 'qouz',
+            'al khawaneej', 'khawaneej', 'al mizhar', 'mizhar', 'al mamzar', 'mamzar',
+            'al muhaisnah', 'muhaisnah', 'al twar', 'twar', 'al wasl', 'wasl',
             'neighborhood', 'neighbourhood', 'area', 'district', 'first-timers',
             'first time', 'without car', 'no car', 'walkable', 'public transport',
             'metro access', 'suits', 'best area', 'where to live', 'where to stay',
@@ -269,6 +272,8 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'electronics', 'fashion', 'clothing', 'shoes', 'bags', 'accessories',
             'discount', 'sale', 'bargain', 'price', 'cost', 'cheap', 'expensive',
             'souvenirs', 'souvenir', 'gifts', 'memento', 'keepsake', 'local crafts',
+            'baqala', 'baqalas', 'grocery', 'groceries', 'convenience store', 'supermarket',
+            'hypermarket', 'mini market', 'corner shop', 'local shop', 'provisions',
             
             # Emergency and documents
             'lost', 'stolen', 'emergency', 'help', 'urgent', 'problem',
