@@ -1,5 +1,6 @@
 import os
 import json
+from datetime import datetime
 from openai import OpenAI
 from dubai_knowledge import DubaiKnowledge
 from web_enhancement import DubaiWebEnhancer
@@ -415,44 +416,34 @@ Remember: You are a local expert who genuinely cares about helping people make t
                     context_info += f"\nCURRENT USER FOLLOW-UP: {user_query}\n"
                     context_info += "INSTRUCTION: This appears to be a follow-up question. Please provide specific information related to the previous conversation, not general information.\n"
         
-        # Detect traveler personas from query and context
-        detected_personas = self.persona_detector.detect_personas(user_query, context)
-        persona_recommendations = self.persona_detector.get_persona_recommendations(detected_personas)
-        persona_guidance = self.persona_detector.format_persona_guidance(detected_personas, persona_recommendations)
+        # Fast persona detection - skip for simple queries to improve speed
+        persona_guidance = ""
+        if len(user_query) > 20:  # Only process personas for detailed queries
+            detected_personas = self.persona_detector.detect_personas(user_query, context)
+            if detected_personas:  # Only if personas detected
+                persona_recommendations = self.persona_detector.get_persona_recommendations(detected_personas)
+                persona_guidance = self.persona_detector.format_persona_guidance(detected_personas, persona_recommendations)
         
         # Get relevant knowledge from knowledge base
         relevant_info = self.dubai_knowledge.get_relevant_info(user_query, context)
         
-        # Enhance with real-time web data only for specific requests (to improve speed)
+        # Fast web enhancement - only for explicit event queries
         web_enhanced_info = ""
-        if any(keyword in user_query.lower() for keyword in [
-            'current events', 'happening now', 'events today', 'this week events', 'weekend events',
-            'top events', 'events this weekend', 'what events', 'what\'s happening', 'happening this',
-            'activities this weekend', 'things to do this weekend', 'events tonight', 'weekend activities',
-            'this weekend', 'upcoming events', 'latest events', 'new events', 'popular events',
-            'weather today', 'temperature now', 'current weather'
-        ]):
+        event_keywords = ['events this weekend', 'top events', 'what events', 'happening this weekend']
+        if any(keyword in user_query.lower() for keyword in event_keywords):
             try:
-                web_data = self.web_enhancer.enhance_knowledge_with_web_data()
-                if web_data:
-                    web_enhanced_info = f"\n\nREAL-TIME WEB INFORMATION (Updated: {web_data.get('last_updated', 'Recently')}):\n"
-                    if 'current_events' in web_data and web_data['current_events']:
-                        web_enhanced_info += "Current Events & Activities (from Dubai Calendar & Event Sources):\n"
-                        for event_source in web_data['current_events'][:2]:  # Top 2 sources
-                            if 'parsed_events' in event_source and event_source['parsed_events']:
-                                for event in event_source['parsed_events'][:3]:  # Top 3 events per source
-                                    web_enhanced_info += f"• {event.get('title', '')}\n"
-                                    if event.get('details'):
-                                        web_enhanced_info += f"  Details: {' | '.join(event['details'][:2])}\n"
-                            else:
-                                # Fallback to raw content if parsing didn't work
-                                web_enhanced_info += f"- {event_source.get('raw_content', '')[:200]}...\n"
-                    if 'weather_update' in web_data and web_data['weather_update']:
-                        web_enhanced_info += "Weather Update:\n"
-                        for weather in web_data['weather_update'][:1]:  # Top source
-                            web_enhanced_info += f"- {weather.get('content', '')[:150]}...\n"
-            except Exception as e:
-                # Silently continue if web enhancement fails
+                # Quick web fetch with timeout
+                web_data = self.web_enhancer.enhance_knowledge_with_web_data('events')
+                if web_data and 'current_events' in web_data and web_data['current_events']:
+                    web_enhanced_info = f"\n\nLATEST EVENTS (Updated: {datetime.now().strftime('%H:%M')}):\n"
+                    for event_source in web_data['current_events'][:1]:  # Only 1 source
+                        if 'parsed_events' in event_source and event_source['parsed_events']:
+                            for event in event_source['parsed_events'][:2]:  # Max 2 events
+                                web_enhanced_info += f"• {event.get('title', '')}\n"
+                        elif event_source.get('raw_content'):
+                            web_enhanced_info += f"- {event_source['raw_content'][:150]}...\n"
+            except Exception:
+                # Skip web enhancement if it fails - don't slow down response
                 pass
         
         # Construct the full prompt with persona guidance
