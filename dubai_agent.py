@@ -421,38 +421,17 @@ Remember: You are a local expert who genuinely cares about helping people make t
                     context_info += f"\nCURRENT USER FOLLOW-UP: {user_query}\n"
                     context_info += "INSTRUCTION: This appears to be a follow-up question. Please provide specific information related to the previous conversation, not general information.\n"
         
-        # Fast persona detection - skip for simple queries to improve speed
+        # Skip persona detection for speed
         persona_guidance = ""
-        if len(user_query) > 20:  # Only process personas for detailed queries
-            detected_personas = self.persona_detector.detect_personas(user_query, context)
-            if detected_personas:  # Only if personas detected
-                persona_recommendations = self.persona_detector.get_persona_recommendations(detected_personas)
-                persona_guidance = self.persona_detector.format_persona_guidance(detected_personas, persona_recommendations)
         
         # Get relevant knowledge from knowledge base
         relevant_info = self.dubai_knowledge.get_relevant_info(user_query, context)
         
-        # Fast web enhancement - only for explicit event queries
+        # Disable web enhancement for maximum speed
         web_enhanced_info = ""
-        event_keywords = ['events this weekend', 'top events', 'what events', 'happening this weekend']
-        if any(keyword in user_query.lower() for keyword in event_keywords):
-            try:
-                # Quick web fetch with timeout
-                web_data = self.web_enhancer.enhance_knowledge_with_web_data('events')
-                if web_data and 'current_events' in web_data and web_data['current_events']:
-                    web_enhanced_info = f"\n\nLATEST EVENTS (Updated: {datetime.now().strftime('%H:%M')}):\n"
-                    for event_source in web_data['current_events'][:1]:  # Only 1 source
-                        if 'parsed_events' in event_source and event_source['parsed_events']:
-                            for event in event_source['parsed_events'][:2]:  # Max 2 events
-                                web_enhanced_info += f"• {event.get('title', '')}\n"
-                        elif event_source.get('raw_content'):
-                            web_enhanced_info += f"- {event_source['raw_content'][:150]}...\n"
-            except Exception:
-                # Skip web enhancement if it fails - don't slow down response
-                pass
         
-        # Construct the full prompt with persona guidance
-        full_prompt = f"{context_info}\n{relevant_info}{web_enhanced_info}{persona_guidance}\n\nUser Query: {user_query}"
+        # Simplified prompt for speed
+        full_prompt = f"{relevant_info}\n\nUser Query: {user_query}"
         
         try:
             response = self.client.chat.completions.create(
@@ -461,8 +440,8 @@ Remember: You are a local expert who genuinely cares about helping people make t
                     {"role": "system", "content": self.system_prompt},
                     {"role": "user", "content": full_prompt}
                 ],
-                max_tokens=1500,
-                temperature=0.7
+                max_tokens=800,
+                temperature=0.3
             )
             
             # Debug: Check if we got a response
