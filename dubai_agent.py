@@ -32,6 +32,8 @@ CRITICAL DATA ACCURACY RULES:
 10. For embassy/consulate queries about countries not in your knowledge base, direct users to official government websites or suggest contacting UAE Ministry of Foreign Affairs
 11. NEVER mention closed attractions like "Bollywood Parks Dubai" (permanently closed 2023) as operational
 12. ALWAYS verify venue operational status - if uncertain, advise users to check official websites or call ahead
+13. NEVER use placeholder information like "[Specify Dates]" or generic examples - only provide real, specific information
+14. For current events, weather, or time-sensitive queries, use real-time web data when available or clearly state that you need current information
 
 TOPICS YOU CAN HELP WITH:
 - Dining & Restaurants (cuisines, locations, price ranges)
@@ -423,7 +425,13 @@ Remember: You are a local expert who genuinely cares about helping people make t
         
         # Enhance with real-time web data only for specific requests (to improve speed)
         web_enhanced_info = ""
-        if any(keyword in user_query.lower() for keyword in ['current events', 'happening now', 'events today', 'this week events', 'weather today', 'temperature now']):
+        if any(keyword in user_query.lower() for keyword in [
+            'current events', 'happening now', 'events today', 'this week events', 'weekend events',
+            'top events', 'events this weekend', 'what events', 'what\'s happening', 'happening this',
+            'activities this weekend', 'things to do this weekend', 'events tonight', 'weekend activities',
+            'this weekend', 'upcoming events', 'latest events', 'new events', 'popular events',
+            'weather today', 'temperature now', 'current weather'
+        ]):
             try:
                 web_data = self.web_enhancer.enhance_knowledge_with_web_data()
                 if web_data:
