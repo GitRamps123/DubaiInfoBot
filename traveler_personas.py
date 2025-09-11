@@ -1,5 +1,5 @@
 """
-Comprehensive traveler persona detection and recommendation system for Dubai AI Assistant
+Comprehensive traveler persona detection and recommendation system for Visit Dubai AI Agent
 """
 
 class TravelerPersonas:

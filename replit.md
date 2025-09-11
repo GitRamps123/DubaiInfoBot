@@ -1,8 +1,8 @@
-# Dubai AI Assistant
+# Visit Dubai AI Agent
 
 ## Overview
 
-The Dubai AI Assistant is a Streamlit-based chatbot application designed to provide comprehensive information about Dubai and the UAE. The application serves as a specialized assistant for tourists, residents, and nationals, offering personalized recommendations based on user location and queries. The system focuses exclusively on Dubai-related topics including dining, shopping, healthcare, government services, transportation, attractions, and cultural information.
+The Visit Dubai AI Agent is a Streamlit-based chatbot application designed to provide comprehensive information about Dubai and the UAE. The application serves as a specialized assistant for tourists, residents, and nationals, offering personalized recommendations based on user location and queries. The system focuses exclusively on Dubai-related topics including dining, shopping, healthcare, government services, transportation, attractions, and cultural information.
 
 ## User Preferences
 

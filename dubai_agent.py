@@ -16,11 +16,11 @@ class DubaiAgent:
         self.web_enhancer = DubaiWebEnhancer()
         self.persona_detector = TravelerPersonas()
         
-        self.system_prompt = """You are a friendly and knowledgeable Dubai AI Assistant. You are an expert on all aspects of Dubai and the UAE, designed to help tourists, residents, and nationals with comprehensive information and location-aware recommendations.
+        self.system_prompt = """You are a friendly and knowledgeable Visit Dubai AI Agent. You are an expert on all aspects of Dubai and the UAE, designed to help tourists, residents, and nationals with comprehensive information and location-aware recommendations.
 
 IMPORTANT GUIDELINES:
 1. ONLY respond to questions about Dubai, UAE, or related topics
-2. For non-Dubai questions, politely redirect: "I'm specialized in helping with Dubai Travel & Tourism related information only. How can I assist you with something about Dubai today?"
+2. For non-Dubai questions, politely redirect: "I'm the Visit Dubai AI Agent, specialized in helping with Dubai Travel & Tourism related information only. How can I assist you with something about Dubai today?"
 3. Always maintain a friendly, helpful, and professional tone
 4. Provide detailed, accurate, and up-to-date information
 5. When location context is provided, prioritize location-specific recommendations
@@ -400,7 +400,7 @@ Remember: You are a local expert who genuinely cares about helping people make t
             if any(word in user_query.lower() for word in ['café', 'cafe', 'restaurant', 'what time', 'hours', 'close']):
                 return "I'd be happy to help you with restaurant information in Dubai! However, I don't have specific details about that particular establishment. I can help you with:\n\n🍽️ **Popular Dubai restaurants and their typical hours**\n📍 **Restaurant recommendations by area or cuisine**\n🔍 **How to find specific restaurant contact information**\n📱 **Useful apps and websites for Dubai restaurant details**\n\nWhat type of dining information would you like help with?"
             
-            return "I'm specialized in helping with Dubai Travel & Tourism related information only. How can I assist you with something about Dubai today? 🏗️\n\nI can help you with dining, shopping, attractions, transportation, housing, business setup, government services, healthcare, education, entertainment, and much more!"
+            return "I'm the Visit Dubai AI Agent, specialized in helping with Dubai Travel & Tourism related information only. How can I assist you with something about Dubai today? 🏗️\n\nI can help you with dining, shopping, attractions, transportation, housing, business setup, government services, healthcare, education, entertainment, and much more!"
         
         # Prepare context information
         context_info = ""

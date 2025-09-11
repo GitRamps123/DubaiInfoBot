@@ -6,7 +6,7 @@ import json
 
 # Configure page
 st.set_page_config(
-    page_title="Dubai AI Assistant",
+    page_title="Visit Dubai AI Agent",
     page_icon="🏗️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -28,7 +28,7 @@ if 'messages' not in st.session_state:
     # Add welcome message
     welcome_msg = {
         "role": "assistant",
-        "content": "🌟 Welcome to your comprehensive Dubai AI Assistant! I'm here to help you discover everything about Dubai - from personalized trip planning to real-time guidance. Whether you're a tourist, resident, or planning your first visit, I can provide location-aware recommendations and comprehensive information about dining, shopping, healthcare, government services, entertainment, transportation, and more.\n\n💬 Start by asking me anything about Dubai or share your location for personalized recommendations!"
+        "content": "🌟 Welcome to your comprehensive Visit Dubai AI Agent! I'm here to help you discover everything about Dubai - from personalized trip planning to real-time guidance. Whether you're a tourist, resident, or planning your first visit, I can provide location-aware recommendations and comprehensive information about dining, shopping, healthcare, government services, entertainment, transportation, and more.\n\n💬 Start by asking me anything about Dubai or share your location for personalized recommendations!"
     }
     st.session_state.messages.append(welcome_msg)
 
@@ -39,7 +39,7 @@ if 'location_context' not in st.session_state:
     st.session_state.location_context = ""
 
 # Header
-st.title("🏗️ Dubai AI Assistant")
+st.title("🏗️ Visit Dubai AI Agent")
 st.markdown("*Your comprehensive guide to everything Dubai has to offer*")
 
 # Navigation tabs

@@ -17,10 +17,10 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Dubai AI Assistant"
+args = "Visit Dubai AI Agent"
 
 [[workflows.workflow]]
-name = "Dubai AI Assistant"
+name = "Visit Dubai AI Agent"
 author = "agent"
 
 [[workflows.workflow.tasks]]
