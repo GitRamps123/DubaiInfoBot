@@ -125,6 +125,8 @@ Remember: You are a local expert who genuinely cares about helping people make t
         dubai_keywords = [
             # Core Dubai terms
             'dubai', 'uae', 'emirates', 'emirati', 'arabic', 'middle east', 'gulf',
+            'tunisian', 'tunisia', 'moroccan', 'morocco', 'egyptian', 'egypt',
+            'algerian', 'algeria', 'lebanese', 'lebanon', 'syrian', 'syria',
             
             # Areas and neighborhoods
             'jumeirah', 'marina', 'downtown', 'deira', 'bur dubai', 'jbr', 'palm',
@@ -377,7 +379,10 @@ Remember: You are a local expert who genuinely cares about helping people make t
                         'when do they open', 'when do they close', 'open now',
                         'operating hours', 'business hours', 'opening time',
                         'closing time', 'open on weekends', 'open tomorrow',
-                        'is there', 'do they have', 'can i', 'how do i'
+                        'is there', 'do they have', 'can i', 'how do i',
+                        # Nationality follow-ups for visa questions
+                        'i am', 'am from', 'citizen of', 'nationality is', 'passport',
+                        'my country', 'from tunisia', 'from morocco', 'from egypt', 'from algeria'
                     ]
                     
                     query_lower = query.lower()
