@@ -11,7 +11,7 @@ class DubaiAgent:
         # the newest OpenAI model is "gpt-5" which was released August 7, 2025.
         # do not change this unless explicitly requested by the user
         self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-        self.model = "gpt-4o"  # Using gpt-4o temporarily for stability
+        self.model = "gpt-4o-mini"  # Using faster mini model for speed
         self.dubai_knowledge = DubaiKnowledge()
         self.web_enhancer = DubaiWebEnhancer()
         self.persona_detector = TravelerPersonas()
@@ -396,6 +396,7 @@ Remember: You are a local expert who genuinely cares about helping people make t
     def get_response(self, user_query, context=None):
         """Generate response for user query with context"""
         
+        
         # Check if query is Dubai-related, considering conversation context
         if not self.is_dubai_related_with_context(user_query, context):
             # Special handling for restaurant/café queries that might be Dubai-related
@@ -442,8 +443,9 @@ Remember: You are a local expert who genuinely cares about helping people make t
                     {"role": "system", "content": self.system_prompt},
                     {"role": "user", "content": full_prompt}
                 ],
-                max_tokens=800,
-                temperature=0.3
+                max_tokens=300,
+                temperature=0.0,
+                timeout=8
             )
             
             # Debug: Check if we got a response
