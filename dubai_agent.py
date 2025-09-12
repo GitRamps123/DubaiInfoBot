@@ -354,7 +354,9 @@ Remember: You are a local expert who genuinely cares about helping people make t
                     # This appears to be a follow-up to a Dubai conversation
                     # Check if the current query is a typical follow-up pattern
                     follow_up_patterns = [
-                        'what are the rates', 'how much', 'price', 'cost', 'rates',
+                        'what are the rates', 'how much', 'price', 'cost', 'rates', 'per night', 
+                        'nightly rates', 'room rates', 'accommodation rates', 'for each of them',
+                        'for all of them', 'for these hotels', 'for those hotels', 'each hotel',
                         'more information', 'tell me more', 'details', 'opening hours',
                         'how to get there', 'directions', 'contact', 'booking',
                         'availability', 'when', 'where exactly', 'address',
@@ -430,8 +432,8 @@ Remember: You are a local expert who genuinely cares about helping people make t
         # Disable web enhancement for maximum speed
         web_enhanced_info = ""
         
-        # Simplified prompt for speed
-        full_prompt = f"{relevant_info}\n\nUser Query: {user_query}"
+        # Include context for follow-up questions
+        full_prompt = f"{context_info}\n{relevant_info}\n\nUser Query: {user_query}"
         
         try:
             response = self.client.chat.completions.create(

@@ -35,5 +35,13 @@ outputType = "webview"
 localPort = 5000
 externalPort = 80
 
+[[ports]]
+localPort = 33899
+externalPort = 3000
+
+[[ports]]
+localPort = 44843
+externalPort = 3001
+
 [agent]
 integrations = ["web_scraper==1.0.0", "python_openai==1.0.0"]
