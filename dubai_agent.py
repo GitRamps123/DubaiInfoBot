@@ -122,6 +122,39 @@ Remember: You are a local expert who genuinely cares about helping people make t
 
     def is_dubai_related(self, query):
         """Check if the query is related to Dubai or UAE"""
+        
+        query_lower = query.lower()
+        
+        # ESSENTIAL VISITOR PATTERNS: Default to Dubai-relevant for key travel services
+        # These patterns are essential for Dubai visitors even without explicit location
+        essential_patterns = [
+            # Transportation booking and usage
+            r'\b(book|hail|get|call|order|reserve|need|want|looking for)\s*.*?\b(taxi|cab|uber|careem|ride|rideshare|transport|airport transfer)\b',
+            r'\b(taxi|cab|uber|careem|bus|metro|tram|nol|rta|fare|ticket|pass|transport|rideshare|ride)\b',
+            # Visitor utilities and essentials
+            r'\b(sim|esim|e-sim|mobile data|wifi|currency exchange|atm|dirham|aed|tipping|dress code|ramadan|alcohol|emergency|999|998|hospital|clinic|pharmacy|visa|immigration|customs|weather|heat|plug|adapter|voltage)\b',
+            # Common visitor services
+            r'\b(airport|arrival|departure|luggage|baggage|hotel|accommodation|restaurant|food|eat|dining|shopping|buy|currency|money|exchange)\b'
+        ]
+        
+        # Check for negative geolocation (other cities/countries explicitly mentioned)
+        negative_locations = [
+            r'\bin\s+(abu dhabi|sharjah|ajman|ras al khaimah|fujairah|umm al quwain|doha|qatar|riyadh|jeddah|saudi|london|paris|new york|mumbai|delhi|cairo|istanbul|beirut|amman|kuwait|bahrain|muscat|oman)\b',
+            r'\b(abu dhabi|sharjah|ajman|ras al khaimah|fujairah|umm al quwain|doha|qatar|riyadh|jeddah|saudi|london|paris|new york|mumbai|delhi|cairo|istanbul|beirut|amman|kuwait|bahrain|muscat|oman)\s+(taxi|airport|hotel|restaurant)\b'
+        ]
+        
+        import re
+        
+        # If query explicitly mentions other locations, redirect
+        for neg_pattern in negative_locations:
+            if re.search(neg_pattern, query_lower):
+                return False
+        
+        # If query contains essential visitor patterns without other locations, treat as Dubai
+        for essential_pattern in essential_patterns:
+            if re.search(essential_pattern, query_lower):
+                return True
+        
         dubai_keywords = [
             # Core Dubai terms
             'dubai', 'uae', 'emirates', 'emirati', 'arabic', 'middle east', 'gulf',
@@ -165,7 +198,7 @@ Remember: You are a local expert who genuinely cares about helping people make t
             'mastercard', 'visa card', 'american express', 'forex',
             
             # Transportation and airport
-            'rta', 'nol card', 'abra', 'water taxi', 'dubai taxi',
+            'rta', 'nol card', 'abra', 'water taxi', 'dubai taxi', 'taxi', 'cab', 'uber', 'careem', 'airport transfer', 'rideshare', 'ride', 'fare', 'meter',
             'dxb', 'atdxb', 'at dxb', 'luggage', 'baggage', 'storage',
             'lockers', 'left luggage', 'terminal', 'departure', 'arrival',
             'flight', 'airline', 'check-in', 'boarding', 'layover',
