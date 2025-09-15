@@ -40,7 +40,7 @@ if 'location_context' not in st.session_state:
 
 # Header
 st.title("🏗️ Visit Dubai AI Agent")
-st.markdown("*Your comprehensive guide to everything Dubai has to offer*")
+st.markdown("*Your AI assistant for every Dubai visitor question.*")
 
 # Navigation tabs
 tab1 = st.tabs(["💬 Chat Assistant"])[0]
