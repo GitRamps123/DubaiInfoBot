@@ -403,7 +403,7 @@ Remember: You are a local expert who genuinely cares about helping people make t
             if any(word in user_query.lower() for word in ['café', 'cafe', 'restaurant', 'what time', 'hours', 'close']):
                 return "I'd be happy to help you with restaurant information in Dubai! However, I don't have specific details about that particular establishment. I can help you with:\n\n🍽️ **Popular Dubai restaurants and their typical hours**\n📍 **Restaurant recommendations by area or cuisine**\n🔍 **How to find specific restaurant contact information**\n📱 **Useful apps and websites for Dubai restaurant details**\n\nWhat type of dining information would you like help with?"
             
-            return "I'm the Visit Dubai AI Agent, specialized in helping with Dubai Travel & Tourism related information only. How can I assist you with something about Dubai today? 🏗️\n\nI can help you with dining, shopping, attractions, transportation, housing, business setup, government services, healthcare, education, entertainment, and much more!"
+            return "I'm the Visit Dubai AI Agent, specialized in helping with Dubai Travel & Tourism related information only. How can I assist you with something about Dubai today? 🌆\n\nI can help you with dining, shopping, attractions, transportation, housing, business setup, government services, healthcare, education, entertainment, and much more!"
         
         # Prepare context information
         context_info = ""

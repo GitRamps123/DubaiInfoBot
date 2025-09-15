@@ -7,7 +7,7 @@ import json
 # Configure page
 st.set_page_config(
     page_title="Visit Dubai AI Agent",
-    page_icon="🏗️",
+    page_icon="🌆",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -39,7 +39,7 @@ if 'location_context' not in st.session_state:
     st.session_state.location_context = ""
 
 # Header
-st.title("🏗️ Visit Dubai AI Agent")
+st.title("🌆 Visit Dubai AI Agent")
 st.markdown("*Your AI assistant for every Dubai visitor question.*")
 
 # Navigation tabs
