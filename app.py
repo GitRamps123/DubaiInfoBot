@@ -28,7 +28,7 @@ if 'messages' not in st.session_state:
     # Add welcome message
     welcome_msg = {
         "role": "assistant",
-        "content": "🌟 Welcome to your comprehensive Visit Dubai AI Agent! I'm here to help you discover everything about Dubai - from personalized trip planning to real-time guidance. Whether you're a tourist, resident, or planning your first visit, I can provide location-aware recommendations and comprehensive information about dining, shopping, healthcare, government services, entertainment, transportation, and more.\n\n💬 Start by asking me anything about Dubai or share your location for personalized recommendations!"
+        "content": "🌟 Visit Dubai AI Agent is a digital assistant built to help tourists and visitors get clear, reliable answers about Dubai. From planning your trip to navigating the city and discovering attractions, it provides quick, friendly support whenever you need it.\n\n💬 Start by asking me anything about Dubai or share your location for personalized recommendations!"
     }
     st.session_state.messages.append(welcome_msg)
 
