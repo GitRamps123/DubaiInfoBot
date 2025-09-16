@@ -51,5 +51,9 @@ externalPort = 4200
 localPort = 44843
 externalPort = 3001
 
+[[ports]]
+localPort = 45827
+externalPort = 3003
+
 [agent]
 integrations = ["web_scraper==1.0.0", "python_openai==1.0.0"]

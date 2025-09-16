@@ -189,10 +189,11 @@ with tab1:
             })
             st.rerun()
         
-        # Clear chat button
+        # New chat button
         st.markdown("---")
-        if st.button("🗑️ Clear Chat History"):
+        if st.button("🆕 New Chat", type="secondary", use_container_width=True):
             st.session_state.messages = [st.session_state.messages[0]]  # Keep welcome message
+            st.success("Started new chat! 💬")
             st.rerun()
 
     # Display chat history
