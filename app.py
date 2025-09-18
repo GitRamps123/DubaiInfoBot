@@ -161,33 +161,38 @@ with tab1:
         # Quick action buttons
         st.markdown("**🚀 Quick Actions:**")
         
-        if st.button("🍽️ Find Restaurants"):
-            st.session_state.messages.append({
-                "role": "user", 
-                "content": f"Show me restaurants {st.session_state.location_context or 'in Dubai'}"
-            })
+        def process_quick_action(query):
+            """Process a quick action query and generate AI response"""
+            # Add user message to chat history
+            st.session_state.messages.append({"role": "user", "content": query})
+            
+            # Get AI response
+            try:
+                dubai_agent = get_dubai_agent()
+                context = {
+                    "user_location": st.session_state.user_location,
+                    "location_context": st.session_state.location_context,
+                    "chat_history": st.session_state.messages[-3:]  # Limited context for performance
+                }
+                response = dubai_agent.get_response(query, context)
+                st.session_state.messages.append({"role": "assistant", "content": response})
+            except Exception as e:
+                error_message = "I apologize, but I'm having trouble processing your request right now. Please try again in a moment."
+                st.session_state.messages.append({"role": "assistant", "content": error_message})
+            
             st.rerun()
+        
+        if st.button("🍽️ Find Restaurants"):
+            process_quick_action(f"Show me restaurants {st.session_state.location_context or 'in Dubai'}")
         
         if st.button("🛍️ Shopping Areas"):
-            st.session_state.messages.append({
-                "role": "user", 
-                "content": f"Where can I go shopping {st.session_state.location_context or 'in Dubai'}?"
-            })
-            st.rerun()
+            process_quick_action(f"Where can I go shopping {st.session_state.location_context or 'in Dubai'}?")
         
         if st.button("🎯 Top Attractions"):
-            st.session_state.messages.append({
-                "role": "user", 
-                "content": f"What are the must-see attractions {st.session_state.location_context or 'in Dubai'}?"
-            })
-            st.rerun()
+            process_quick_action(f"What are the must-see attractions {st.session_state.location_context or 'in Dubai'}?")
         
         if st.button("🚇 Transport Info"):
-            st.session_state.messages.append({
-                "role": "user", 
-                "content": f"How do I get around Dubai from {st.session_state.user_location or 'my location'}?"
-            })
-            st.rerun()
+            process_quick_action(f"How do I get around Dubai from {st.session_state.user_location or 'my location'}?")
         
         # New chat button
         st.markdown("---")
