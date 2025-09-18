@@ -161,38 +161,30 @@ with tab1:
         # Quick action buttons
         st.markdown("**🚀 Quick Actions:**")
         
-        def process_quick_action(query):
-            """Process a quick action query and generate AI response"""
-            # Add user message to chat history
+        if st.button("🍽️ Find Restaurants"):
+            query = f"Show me restaurants {st.session_state.location_context or 'in Dubai'}"
             st.session_state.messages.append({"role": "user", "content": query})
-            
-            # Get AI response
-            try:
-                dubai_agent = get_dubai_agent()
-                context = {
-                    "user_location": st.session_state.user_location,
-                    "location_context": st.session_state.location_context,
-                    "chat_history": st.session_state.messages[-3:]  # Limited context for performance
-                }
-                response = dubai_agent.get_response(query, context)
-                st.session_state.messages.append({"role": "assistant", "content": response})
-            except Exception as e:
-                error_message = "I apologize, but I'm having trouble processing your request right now. Please try again in a moment."
-                st.session_state.messages.append({"role": "assistant", "content": error_message})
-            
+            # Set a flag to process this query
+            st.session_state.quick_action_query = query
             st.rerun()
         
-        if st.button("🍽️ Find Restaurants"):
-            process_quick_action(f"Show me restaurants {st.session_state.location_context or 'in Dubai'}")
-        
         if st.button("🛍️ Shopping Areas"):
-            process_quick_action(f"Where can I go shopping {st.session_state.location_context or 'in Dubai'}?")
+            query = f"Where can I go shopping {st.session_state.location_context or 'in Dubai'}?"
+            st.session_state.messages.append({"role": "user", "content": query})
+            st.session_state.quick_action_query = query
+            st.rerun()
         
         if st.button("🎯 Top Attractions"):
-            process_quick_action(f"What are the must-see attractions {st.session_state.location_context or 'in Dubai'}?")
+            query = f"What are the must-see attractions {st.session_state.location_context or 'in Dubai'}?"
+            st.session_state.messages.append({"role": "user", "content": query})
+            st.session_state.quick_action_query = query
+            st.rerun()
         
         if st.button("🚇 Transport Info"):
-            process_quick_action(f"How do I get around Dubai from {st.session_state.user_location or 'my location'}?")
+            query = f"How do I get around Dubai from {st.session_state.user_location or 'my location'}?"
+            st.session_state.messages.append({"role": "user", "content": query})
+            st.session_state.quick_action_query = query
+            st.rerun()
         
         # New chat button
         st.markdown("---")
@@ -200,6 +192,28 @@ with tab1:
             st.session_state.messages = [st.session_state.messages[0]]  # Keep welcome message
             st.success("Started new chat! 💬")
             st.rerun()
+
+    # Process quick action query if set
+    if hasattr(st.session_state, 'quick_action_query') and st.session_state.quick_action_query:
+        query = st.session_state.quick_action_query
+        st.session_state.quick_action_query = None  # Clear the flag
+        
+        # Generate AI response for quick action
+        with st.spinner("Thinking..."):
+            try:
+                dubai_agent = get_dubai_agent()
+                context = {
+                    "user_location": st.session_state.user_location,
+                    "location_context": st.session_state.location_context,
+                    "chat_history": st.session_state.messages[-3:]
+                }
+                response = dubai_agent.get_response(query, context)
+                st.session_state.messages.append({"role": "assistant", "content": response})
+                st.rerun()
+            except Exception as e:
+                error_message = "I apologize, but I'm having trouble processing your request right now. Please try again in a moment."
+                st.session_state.messages.append({"role": "assistant", "content": error_message})
+                st.rerun()
 
     # Display chat history
     for message in st.session_state.messages:
