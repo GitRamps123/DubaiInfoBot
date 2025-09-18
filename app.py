@@ -21,6 +21,38 @@ def get_dubai_agent():
 def get_location_service():
     return LocationService()
 
+def display_long_response(content, max_chunk_size=1500):
+    """Display long responses in smaller chunks to avoid Streamlit truncation issues"""
+    if len(content) <= 2000:
+        st.markdown(content)
+        return
+    
+    # Split response into smaller, manageable chunks
+    chunks = []
+    current_chunk = ""
+    words = content.split(' ')
+    
+    for word in words:
+        if len(current_chunk + word + ' ') > max_chunk_size:
+            if current_chunk:
+                chunks.append(current_chunk.strip())
+            current_chunk = word + ' '
+        else:
+            current_chunk += word + ' '
+    
+    # Add the final chunk
+    if current_chunk.strip():
+        chunks.append(current_chunk.strip())
+    
+    print(f"DEBUG: Split {len(content)} char response into {len(chunks)} chunks")
+    
+    # Display each chunk using st.write to avoid markdown limits
+    for i, chunk in enumerate(chunks):
+        # Use container to ensure proper formatting
+        with st.container():
+            st.write(chunk)
+        print(f"DEBUG: Displayed chunk {i+1}: {len(chunk)} characters")
+
 
 # Initialize session state
 if 'messages' not in st.session_state:
@@ -224,27 +256,9 @@ with tab1:
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
             content = message["content"]
-            # For very long assistant messages, split into chunks to avoid display issues
-            if message["role"] == "assistant" and len(content) > 3000:
-                chunks = []
-                current_chunk = ""
-                words = content.split(' ')
-                
-                for word in words:
-                    if len(current_chunk + word + ' ') > 2500:  # Chunk size limit
-                        if current_chunk:
-                            chunks.append(current_chunk.strip())
-                        current_chunk = word + ' '
-                    else:
-                        current_chunk += word + ' '
-                
-                # Add the final chunk
-                if current_chunk.strip():
-                    chunks.append(current_chunk.strip())
-                
-                # Display each chunk
-                for chunk in chunks:
-                    st.markdown(chunk)
+            # Use unified display function for all messages
+            if message["role"] == "assistant":
+                display_long_response(content)
             else:
                 st.markdown(content)
 
@@ -288,34 +302,8 @@ with tab1:
                     if not response or response.strip() == "":
                         response = "I apologize, but I received an empty response. Please try asking your question again."
                     
-                    # For very long responses, split into chunks to avoid Streamlit display issues
-                    if len(response) > 3000:
-                        # Split response into manageable chunks
-                        chunks = []
-                        current_chunk = ""
-                        words = response.split(' ')
-                        
-                        for word in words:
-                            if len(current_chunk + word + ' ') > 2500:  # Chunk size limit
-                                if current_chunk:
-                                    chunks.append(current_chunk.strip())
-                                current_chunk = word + ' '
-                            else:
-                                current_chunk += word + ' '
-                        
-                        # Add the final chunk
-                        if current_chunk.strip():
-                            chunks.append(current_chunk.strip())
-                        
-                        print(f"DEBUG: Split response into {len(chunks)} chunks")
-                        
-                        # Display each chunk
-                        for i, chunk in enumerate(chunks):
-                            st.markdown(chunk)
-                            print(f"DEBUG: Displayed chunk {i+1}: {len(chunk)} characters")
-                    else:
-                        # Display the response immediately for shorter responses
-                        st.markdown(response)
+                    # Display the response using unified function
+                    display_long_response(response)
                     
                     # Add assistant response to chat history
                     st.session_state.messages.append({"role": "assistant", "content": response})
