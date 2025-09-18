@@ -439,7 +439,12 @@ Remember: You are a local expert who genuinely cares about helping people make t
             # Dubai area names
             'jumeirah', 'jumeriah', 'downtown', 'marina', 'jbr', 'deira', 'bur dubai',
             'difc', 'business bay', 'palm jumeirah', 'creek', 'souk', 'burj khalifa',
-            'burj al arab', 'mall', 'airport', 'metro', 'taxi', 'emirate'
+            'burj al arab', 'mall', 'airport', 'metro', 'taxi', 'emirate',
+            # Travel requirements and services
+            'insurance', 'visa', 'passport', 'requirements', 'documents', 'entry',
+            'currency', 'exchange', 'money', 'cost', 'price', 'budget', 'weather',
+            'climate', 'season', 'temperature', 'safety', 'emergency', 'health',
+            'vaccination', 'medical', 'customs', 'duties', 'taxes'
         ]
         is_dubai_related = any(keyword in query_lower for keyword in dubai_keywords)
         
