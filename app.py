@@ -21,13 +21,17 @@ def get_dubai_agent():
 def get_location_service():
     return LocationService()
 
-def display_long_response(content, max_chunk_size=800):
-    """Display long responses in smaller chunks to avoid Streamlit truncation issues"""
-    if len(content) <= 800:
+def display_long_response(content, max_chunk_size=500):
+    """Display responses in small chunks to completely avoid any Streamlit truncation"""
+    print(f"DEBUG: Input response length: {len(content)} characters")
+    
+    # Force chunking for ANY response over 500 characters
+    if len(content) <= 500:
+        print(f"DEBUG: Short response, using single st.markdown")
         st.markdown(content)
         return
     
-    # Split response into smaller, manageable chunks
+    # Split response into very small, manageable chunks
     chunks = []
     current_chunk = ""
     words = content.split(' ')
@@ -46,12 +50,11 @@ def display_long_response(content, max_chunk_size=800):
     
     print(f"DEBUG: Split {len(content)} char response into {len(chunks)} chunks")
     
-    # Display each chunk using st.write to avoid markdown limits
+    # Display each chunk using st.markdown with containers
     for i, chunk in enumerate(chunks):
-        # Use container to ensure proper formatting
-        with st.container():
-            st.write(chunk)
-        print(f"DEBUG: Displayed chunk {i+1}: {len(chunk)} characters")
+        print(f"DEBUG: About to display chunk {i+1}: {len(chunk)} characters")
+        st.markdown(chunk)
+        print(f"DEBUG: Displayed chunk {i+1} successfully")
 
 
 # Initialize session state
