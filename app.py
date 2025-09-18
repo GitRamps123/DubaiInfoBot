@@ -208,6 +208,11 @@ with tab1:
                     "chat_history": st.session_state.messages[-3:]
                 }
                 response = dubai_agent.get_response(query, context)
+                
+                # Debug logging for response length
+                response_length = len(response) if response else 0
+                print(f"DEBUG: Quick Action Response length: {response_length} characters")
+                
                 st.session_state.messages.append({"role": "assistant", "content": response})
                 st.rerun()
             except Exception as e:
@@ -218,7 +223,30 @@ with tab1:
     # Display chat history
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
-            st.markdown(message["content"])
+            content = message["content"]
+            # For very long assistant messages, split into chunks to avoid display issues
+            if message["role"] == "assistant" and len(content) > 3000:
+                chunks = []
+                current_chunk = ""
+                words = content.split(' ')
+                
+                for word in words:
+                    if len(current_chunk + word + ' ') > 2500:  # Chunk size limit
+                        if current_chunk:
+                            chunks.append(current_chunk.strip())
+                        current_chunk = word + ' '
+                    else:
+                        current_chunk += word + ' '
+                
+                # Add the final chunk
+                if current_chunk.strip():
+                    chunks.append(current_chunk.strip())
+                
+                # Display each chunk
+                for chunk in chunks:
+                    st.markdown(chunk)
+            else:
+                st.markdown(content)
 
     # Chat input at bottom
     if prompt := st.chat_input("Ask me anything about Dubai..."):
@@ -250,12 +278,44 @@ with tab1:
                     # Get response
                     response = dubai_agent.get_response(full_prompt, context)
                     
+                    # Debug logging for response length
+                    response_length = len(response) if response else 0
+                    print(f"DEBUG: Response length from agent: {response_length} characters")
+                    if response:
+                        print(f"DEBUG: Response ends with: {response[-50:]}")
+                    
                     # Validate response
                     if not response or response.strip() == "":
                         response = "I apologize, but I received an empty response. Please try asking your question again."
                     
-                    # Display the response immediately
-                    st.markdown(response)
+                    # For very long responses, split into chunks to avoid Streamlit display issues
+                    if len(response) > 3000:
+                        # Split response into manageable chunks
+                        chunks = []
+                        current_chunk = ""
+                        words = response.split(' ')
+                        
+                        for word in words:
+                            if len(current_chunk + word + ' ') > 2500:  # Chunk size limit
+                                if current_chunk:
+                                    chunks.append(current_chunk.strip())
+                                current_chunk = word + ' '
+                            else:
+                                current_chunk += word + ' '
+                        
+                        # Add the final chunk
+                        if current_chunk.strip():
+                            chunks.append(current_chunk.strip())
+                        
+                        print(f"DEBUG: Split response into {len(chunks)} chunks")
+                        
+                        # Display each chunk
+                        for i, chunk in enumerate(chunks):
+                            st.markdown(chunk)
+                            print(f"DEBUG: Displayed chunk {i+1}: {len(chunk)} characters")
+                    else:
+                        # Display the response immediately for shorter responses
+                        st.markdown(response)
                     
                     # Add assistant response to chat history
                     st.session_state.messages.append({"role": "assistant", "content": response})
