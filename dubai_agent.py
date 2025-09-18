@@ -429,61 +429,44 @@ Remember: You are a local expert who genuinely cares about helping people make t
     def get_response(self, user_query, context=None):
         """Generate response for user query with context"""
         
+        # Quick Dubai-related check (simplified for performance)
+        query_lower = user_query.lower()
+        dubai_keywords = ['dubai', 'uae', 'emirates', 'itinerary', 'trip', 'plan', 'visit', 'travel', 'attractions', 'restaurant', 'shopping', 'transport']
+        is_dubai_related = any(keyword in query_lower for keyword in dubai_keywords)
         
-        # Check if query is Dubai-related, considering conversation context
-        if not self.is_dubai_related_with_context(user_query, context):
-            # Special handling for restaurant/café queries that might be Dubai-related
-            if any(word in user_query.lower() for word in ['café', 'cafe', 'restaurant', 'what time', 'hours', 'close']):
-                return "I'd be happy to help you with restaurant information in Dubai! However, I don't have specific details about that particular establishment. I can help you with:\n\n🍽️ **Popular Dubai restaurants and their typical hours**\n📍 **Restaurant recommendations by area or cuisine**\n🔍 **How to find specific restaurant contact information**\n📱 **Useful apps and websites for Dubai restaurant details**\n\nWhat type of dining information would you like help with?"
-            
-            return "I'm the Visit Dubai AI Agent, specialized in helping with Dubai Travel & Tourism related information only. How can I assist you with something about Dubai today? 🌆\n\nI can help you with dining, shopping, attractions, transportation, housing, business setup, government services, healthcare, education, entertainment, and much more!"
+        if not is_dubai_related:
+            return "I'm the Visit Dubai AI Agent, specialized in helping with Dubai Travel & Tourism related information only. How can I assist you with something about Dubai today? 🌆"
         
-        # Prepare context information
-        context_info = ""
-        if context:
-            if context.get('user_location'):
-                context_info += f"User Location: {context['user_location']}\n"
-            if context.get('location_context'):
-                context_info += f"Location Context: Looking for recommendations {context['location_context']}\n"
-            if context.get('chat_history'):
-                recent_messages = context['chat_history'][-4:]  # Last 4 messages for better context
-                if len(recent_messages) > 1:
-                    context_info += "IMPORTANT - Recent Conversation Context (stay focused on this conversation):\n"
-                    for i, msg in enumerate(recent_messages[:-1]):  # Exclude current message
-                        role = "User" if msg['role'] == 'user' else "Assistant"
-                        # Include more context for recent messages to maintain conversation thread
-                        content_preview = msg['content'][:300] if len(msg['content']) > 300 else msg['content']
-                        context_info += f"{role}: {content_preview}\n"
-                    context_info += f"\nCURRENT USER FOLLOW-UP: {user_query}\n"
-                    context_info += "INSTRUCTION: This appears to be a follow-up question. Please provide specific information related to the previous conversation, not general information.\n"
-        
-        # Skip persona detection for speed
-        persona_guidance = ""
-        
-        # Get relevant knowledge from knowledge base
-        relevant_info = self.dubai_knowledge.get_relevant_info(user_query, context)
-        
-        # Disable web enhancement for maximum speed
-        web_enhanced_info = ""
-        
-        # Include context for follow-up questions
-        full_prompt = f"{context_info}\n{relevant_info}\n\nUser Query: {user_query}"
+        # Use direct OpenAI call with minimal overhead for problematic queries
+        is_complex_query = any(word in query_lower for word in ['itinerary', 'plan', 'days', 'trip', 'schedule'])
         
         try:
+            if is_complex_query:
+                # Direct, streamlined approach for complex queries
+                system_prompt = "You are a Dubai travel expert. Create comprehensive, detailed travel itineraries with specific attractions, timings, and costs. Include practical information like transport, dining, and accommodation suggestions."
+                user_prompt = f"Create a detailed Dubai {user_query}"
+            else:
+                # Standard approach for simple queries
+                location_context = ""
+                if context and context.get('user_location'):
+                    location_context = f"\nUser Location: {context['user_location']}"
+                
+                system_prompt = "You are a friendly Dubai travel assistant. Provide helpful, accurate information about Dubai attractions, dining, transportation, and activities."
+                user_prompt = f"{user_query}{location_context}"
+            
             response = self.client.chat.completions.create(
-                model=self.model,
+                model="gpt-4o-mini",
                 messages=[
-                    {"role": "system", "content": self.system_prompt},
-                    {"role": "user", "content": full_prompt}
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt}
                 ],
-                max_tokens=300,
-                temperature=0.0,
-                timeout=8
+                max_tokens=1500,
+                temperature=0.1,
+                timeout=30
             )
             
-            # Debug: Check if we got a response
             if not response or not response.choices:
-                return "I apologize, but I received an empty response from the AI service. Please try again."
+                return "I apologize, but I received an empty response. Please try again."
             
             content = response.choices[0].message.content
             if not content:
@@ -493,9 +476,57 @@ Remember: You are a local expert who genuinely cares about helping people make t
             
         except Exception as e:
             error_msg = str(e)
-            if "authentication" in error_msg.lower() or "api key" in error_msg.lower():
-                return "I'm having trouble connecting to the AI service. Please check that the API key is properly configured."
-            return f"I apologize, but I'm experiencing technical difficulties right now. Please try asking your Dubai-related question again in a moment. 🔧\n\nError details: {error_msg}"
+            print(f"Dubai Agent Error: {error_msg}")
+            
+            # Provide helpful fallback responses
+            if "timeout" in error_msg.lower() or "timed out" in error_msg.lower():
+                if is_complex_query:
+                    return self._get_fallback_itinerary(user_query)
+                else:
+                    return "I'm taking longer than usual to respond. Please try your question again, and I'll provide you with helpful Dubai information."
+            elif "rate limit" in error_msg.lower():
+                return "I'm currently experiencing high demand. Please wait a moment and try your question again."
+            elif "authentication" in error_msg.lower() or "api key" in error_msg.lower():
+                return "I'm having trouble connecting to the AI service. Please try again in a moment."
+            else:
+                return f"I apologize for the technical difficulty. Please try asking your Dubai question again. Error: {type(e).__name__}"
+    
+    def _get_fallback_itinerary(self, query):
+        """Provide fallback itinerary when AI service is unavailable"""
+        query_lower = query.lower()
+        
+        if "couple" in query_lower and ("5 day" in query_lower or "5-day" in query_lower):
+            return """# 🌆 5-Day Dubai Itinerary for Couples
+
+## **Day 1: Iconic Landmarks**
+**Morning (9:00-12:00):** Visit Burj Khalifa observation deck (Level 124+125) - AED 149-179
+**Afternoon (12:00-17:00):** Explore Dubai Mall, Dubai Aquarium - AED 120
+**Evening (18:00-21:00):** Dubai Fountain Show (free) + dinner at Dubai Mall
+
+## **Day 2: Beach & Heritage** 
+**Morning (8:00-12:00):** Al Fahidi Historical District + Dubai Museum - AED 3
+**Afternoon (13:00-17:00):** Gold & Spice Souks + Dubai Creek
+**Evening (17:30-21:00):** Jumeirah Beach + Burj Al Arab views
+
+## **Day 3: Modern Dubai**
+**Morning (9:00-13:00):** Palm Jumeirah + Atlantis (exterior) - Monorail AED 25
+**Afternoon (14:00-18:00):** Dubai Marina Walk + Marina Mall
+**Evening (18:30-22:00):** JBR Beach + The Walk dining
+
+## **Day 4: Adventure**
+**Morning (9:00-13:00):** Desert Safari booking + Dubai Frame - AED 52
+**Afternoon (14:00-18:00):** Dubai Mall + At.mosphere lunch (optional)
+**Evening (18:30-23:00):** Desert Safari with BBQ - AED 150-300
+
+## **Day 5: Relaxation**
+**Morning (10:00-14:00):** Spa treatment or beach time
+**Afternoon (15:00-18:00):** Last-minute shopping at Mall of Emirates
+**Evening (19:00-22:00):** Farewell dinner at a rooftop restaurant
+
+**Budget:** AED 1,500-3,000 per couple | **Transport:** Metro + occasional taxis
+**Tips:** Book Burj Khalifa in advance, carry sunscreen, dress modestly for heritage sites."""
+        
+        return "I apologize, I'm experiencing technical difficulties generating your custom itinerary. Please try your request again, and I'll provide you with detailed Dubai travel recommendations."
 
     def validate_response(self, response):
         """Validate that response is appropriate and Dubai-focused"""

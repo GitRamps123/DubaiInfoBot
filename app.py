@@ -208,34 +208,43 @@ with tab1:
         if st.session_state.location_context and "near" not in prompt.lower():
             full_prompt += f" {st.session_state.location_context}"
         
-        # Add user message to chat history
+        # Add user message to chat history immediately
         st.session_state.messages.append({"role": "user", "content": prompt})
         
+        # Display the user message immediately
+        with st.chat_message("user"):
+            st.markdown(prompt)
+        
         # Get AI response with thinking placeholder
-        with st.spinner("Thinking..."):
-            dubai_agent = get_dubai_agent()
-            location_service = get_location_service()
-            
-            # Prepare context
-            context = {
-                "user_location": st.session_state.user_location,
-                "location_context": st.session_state.location_context,
-                "chat_history": st.session_state.messages[-5:]  # Last 5 messages for context
-            }
-            
-            try:
-                response = dubai_agent.get_response(full_prompt, context)
-                
-                # Add assistant response to chat history
-                st.session_state.messages.append({"role": "assistant", "content": response})
-                
-                # Rerun to show updated conversation with input at bottom
-                st.rerun()
-                
-            except Exception as e:
-                error_message = "I apologize, but I'm having trouble processing your request right now. Please try again in a moment."
-                st.session_state.messages.append({"role": "assistant", "content": error_message})
-                st.rerun()
+        with st.chat_message("assistant"):
+            with st.spinner("Thinking..."):
+                try:
+                    dubai_agent = get_dubai_agent()
+                    
+                    # Prepare context
+                    context = {
+                        "user_location": st.session_state.user_location,
+                        "location_context": st.session_state.location_context,
+                        "chat_history": st.session_state.messages[-5:]  # Last 5 messages for context
+                    }
+                    
+                    # Get response
+                    response = dubai_agent.get_response(full_prompt, context)
+                    
+                    # Validate response
+                    if not response or response.strip() == "":
+                        response = "I apologize, but I received an empty response. Please try asking your question again."
+                    
+                    # Display the response immediately
+                    st.markdown(response)
+                    
+                    # Add assistant response to chat history
+                    st.session_state.messages.append({"role": "assistant", "content": response})
+                    
+                except Exception as e:
+                    error_message = f"I apologize, but I'm having trouble processing your request right now. Please try again in a moment.\n\nError: {str(e)}"
+                    st.markdown(error_message)
+                    st.session_state.messages.append({"role": "assistant", "content": error_message})
 
 
 # Footer
