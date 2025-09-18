@@ -431,7 +431,16 @@ Remember: You are a local expert who genuinely cares about helping people make t
         
         # Quick Dubai-related check (simplified for performance)
         query_lower = user_query.lower()
-        dubai_keywords = ['dubai', 'uae', 'emirates', 'itinerary', 'trip', 'plan', 'visit', 'travel', 'attractions', 'restaurant', 'shopping', 'transport']
+        dubai_keywords = [
+            'dubai', 'uae', 'emirates', 'itinerary', 'trip', 'plan', 'visit', 'travel', 
+            'attractions', 'restaurant', 'shopping', 'transport',
+            # Accommodation keywords
+            'hotel', 'hotels', 'resort', 'resorts', 'accommodation', 'stay', 'staying',
+            # Dubai area names
+            'jumeirah', 'jumeriah', 'downtown', 'marina', 'jbr', 'deira', 'bur dubai',
+            'difc', 'business bay', 'palm jumeirah', 'creek', 'souk', 'burj khalifa',
+            'burj al arab', 'mall', 'airport', 'metro', 'taxi', 'emirate'
+        ]
         is_dubai_related = any(keyword in query_lower for keyword in dubai_keywords)
         
         if not is_dubai_related:
