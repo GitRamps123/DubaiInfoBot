@@ -21,9 +21,9 @@ def get_dubai_agent():
 def get_location_service():
     return LocationService()
 
-def display_long_response(content, max_chunk_size=1200):
+def display_long_response(content, max_chunk_size=800):
     """Display long responses in smaller chunks to avoid Streamlit truncation issues"""
-    if len(content) <= 1000:
+    if len(content) <= 800:
         st.markdown(content)
         return
     
