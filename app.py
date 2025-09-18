@@ -21,13 +21,13 @@ def get_dubai_agent():
 def get_location_service():
     return LocationService()
 
-def display_long_response(content, max_chunk_size=500):
-    """Display responses in small chunks to completely avoid any Streamlit truncation"""
+def display_long_response(content, max_chunk_size=300):
+    """Display responses in very small chunks to completely avoid any Streamlit truncation"""
     print(f"DEBUG: Input response length: {len(content)} characters")
     
-    # Force chunking for ANY response over 500 characters
-    if len(content) <= 500:
-        print(f"DEBUG: Short response, using single st.markdown")
+    # Force chunking for ANY response over 300 characters to be absolutely safe
+    if len(content) <= 300:
+        print(f"DEBUG: Very short response, using single st.markdown")
         st.markdown(content)
         return
     
@@ -37,7 +37,7 @@ def display_long_response(content, max_chunk_size=500):
     words = content.split(' ')
     
     for word in words:
-        if len(current_chunk + word + ' ') > max_chunk_size:
+        if len(current_chunk + word + ' ') > 200:
             if current_chunk:
                 chunks.append(current_chunk.strip())
             current_chunk = word + ' '
