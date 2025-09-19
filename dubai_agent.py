@@ -451,30 +451,36 @@ Remember: You are a local expert who genuinely cares about helping people make t
         if not is_dubai_related:
             return "I'm the Visit Dubai AI Agent, specialized in helping with Dubai Travel & Tourism related information only. How can I assist you with something about Dubai today? 🌆"
         
-        # Use direct OpenAI call with minimal overhead for problematic queries
+        # Use enhanced knowledge base for all queries
         is_complex_query = any(word in query_lower for word in ['itinerary', 'plan', 'days', 'trip', 'schedule'])
         
         try:
-            if is_complex_query:
-                # Direct, streamlined approach for complex queries
-                system_prompt = "You are a Dubai travel expert. Create comprehensive, detailed travel itineraries with specific attractions, timings, and costs. Include practical information like transport, dining, and accommodation suggestions."
-                user_prompt = f"Create a detailed Dubai {user_query}"
-            else:
-                # Standard approach for simple queries
-                location_context = ""
-                if context and context.get('user_location'):
-                    location_context = f"\nUser Location: {context['user_location']}"
-                
-                system_prompt = "You are a friendly Dubai travel assistant. Provide helpful, accurate information about Dubai attractions, dining, transportation, and activities."
-                user_prompt = f"{user_query}{location_context}"
+            # Build comprehensive context with knowledge base
+            knowledge_context = ""
+            
+            # Add water parks information for water park queries
+            if any(word in query_lower for word in ['water park', 'waterpark', 'water parks', 'waterparks', 'aquaventure', 'wild wadi', 'laguna', 'splash pad', 'yas waterworld']):
+                water_parks_info = self.dubai_knowledge.knowledge_base.get("water_parks")
+                if water_parks_info:
+                    import json
+                    knowledge_context += f"\n\nWATER PARKS DETAILED INFORMATION:\n{json.dumps(water_parks_info, indent=2)}"
+            
+            # Add location context if available
+            location_context = ""
+            if context and context.get('user_location'):
+                location_context = f"\nUser Location: {context['user_location']}"
+            
+            # Use comprehensive system prompt with knowledge base
+            full_prompt = self.system_prompt + knowledge_context
+            user_prompt = f"{user_query}{location_context}"
             
             response = self.client.chat.completions.create(
-                model="gpt-4o-mini",
+                model=self.model,
                 messages=[
-                    {"role": "system", "content": system_prompt},
+                    {"role": "system", "content": full_prompt},
                     {"role": "user", "content": user_prompt}
                 ],
-                max_tokens=1500,
+                max_tokens=2000,
                 temperature=0.1,
                 timeout=30
             )

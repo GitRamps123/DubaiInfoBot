@@ -1764,6 +1764,13 @@ class DubaiKnowledge:
                     "info": "World-class waterpark with record-breaking slides",
                     "contact": "+971 4 426 2000",
                     "website": "www.atlantis.com/dubai",
+                    "timings": "Daily 10:00 AM - 6:00 PM (extended hours in summer)",
+                    "pricing": {
+                        "adults": "AED 320 (peak season), AED 280 (off-peak)",
+                        "children": "AED 260 (3-11 years), Free (under 3)",
+                        "residents": "AED 240 adults, AED 200 children (with Emirates ID)",
+                        "packages": "Atlantis hotel guests get discounted rates"
+                    },
                     "features": ["Leap of Faith slide", "Shark Lagoon", "Private beaches"],
                     "nearby_hotels": [
                         {
@@ -1792,6 +1799,13 @@ class DubaiKnowledge:
                     "info": "Family-friendly waterpark with Arabian adventure theme",
                     "contact": "+971 4 348 4444",
                     "website": "www.wildwadi.com",
+                    "timings": "Daily 10:00 AM - 6:00 PM (until 7:00 PM in summer)",
+                    "pricing": {
+                        "adults": "AED 336 (peak season), AED 295 (off-peak)",
+                        "children": "AED 280 (3-11 years), Free (under 3)",
+                        "residents": "AED 250 adults, AED 210 children (with Emirates ID)",
+                        "packages": "Jumeirah hotel guests get free access"
+                    },
                     "features": ["Flowrider surfing", "Lazy river", "Family slides"],
                     "nearby_hotels": [
                         {
@@ -1820,6 +1834,13 @@ class DubaiKnowledge:
                     "info": "Boutique waterpark with premium beach club vibes",
                     "contact": "+971 4 584 7777",
                     "website": "www.lagunadubai.com",
+                    "timings": "Daily 10:00 AM - 7:00 PM (until 8:00 PM weekends)",
+                    "pricing": {
+                        "adults": "AED 195 (weekdays), AED 225 (weekends)",
+                        "children": "AED 165 (3-11 years), Free (under 3)",
+                        "cabana_rental": "AED 500-1200 per day (varies by size)",
+                        "residents": "AED 155 adults, AED 135 children (with Emirates ID)"
+                    },
                     "features": ["Infinity pool", "Private cabanas", "Beach access"],
                     "nearby_hotels": [
                         {
@@ -1835,6 +1856,37 @@ class DubaiKnowledge:
                             "features": "Hip hotel, rooftop pool, beach access"
                         }
                     ]
+                },
+                "yas_waterworld": {
+                    "name": "Yas Waterworld",
+                    "location": "Yas Island, Abu Dhabi (popular day trip from Dubai)",
+                    "info": "Emirati-themed waterpark with over 40 rides and attractions",
+                    "contact": "+971 2 414 2000",
+                    "website": "www.yaswaterworld.com",
+                    "timings": "Daily 10:00 AM - 6:00 PM (seasonal variations)",
+                    "pricing": {
+                        "adults": "AED 350 (peak season), AED 295 (off-peak)",
+                        "children": "AED 280 (3-11 years), Free (under 3)",
+                        "combo_tickets": "Available with other Yas Island attractions",
+                        "transport_from_dubai": "AED 150-200 via tour operators"
+                    },
+                    "features": ["Dawwama hydromagnetic tornado", "Pearl diving experiences", "43+ rides"],
+                    "distance_from_dubai": "130km (1.5 hours drive)"
+                },
+                "splash_pad": {
+                    "name": "Splash Pad",
+                    "location": "Jumeirah Beach Residence (JBR)",
+                    "info": "Family-friendly water play area designed for younger children",
+                    "contact": "+971 4 424 7424",
+                    "timings": "Daily 10:00 AM - 8:00 PM (weather permitting)",
+                    "pricing": {
+                        "entry": "AED 85 per child (includes play session)",
+                        "adults": "Free entry for supervising adults",
+                        "packages": "Birthday party packages available from AED 300",
+                        "age_range": "Designed for children 2-12 years"
+                    },
+                    "features": ["Interactive water games", "Safe shallow areas", "Beach proximity"],
+                    "target_audience": "Families with young children"
                 },
                 "transportation_tips": {
                     "aquaventure": "Monorail from Gateway Station, taxi from Marina 30-40 AED",
