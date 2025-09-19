@@ -22,73 +22,26 @@ def get_location_service():
     return LocationService()
 
 def display_long_response(content, max_chunk_size=100):
-    """MARKDOWN-AWARE chunking that never breaks bold formatting"""
-    print(f"DEBUG: MARKDOWN-AWARE - Input response length: {len(content)} characters")
-    print(f"DEBUG: MARKDOWN-AWARE - Response preview: '{content[:100]}...'")
-    print(f"DEBUG: MARKDOWN-AWARE - Response ending: '...{content[-100:]}'")
+    """BULLETPROOF single-display solution for custom domain compatibility"""
+    print(f"DEBUG: BULLETPROOF-SINGLE - Input response length: {len(content)} characters")
+    print(f"DEBUG: BULLETPROOF-SINGLE - Response preview: '{content[:100]}...'")
+    print(f"DEBUG: BULLETPROOF-SINGLE - Response ending: '...{content[-100:]}'")
     
-    # Ultra-aggressive: chunk ANY response over 100 characters
-    if len(content) <= 100:
-        print(f"DEBUG: MARKDOWN-AWARE - Tiny response, using single st.write")
-        st.write(content)
-        return
+    # CRITICAL FIX: Always use single st.markdown() call to prevent content loss
+    # Custom domain appears to have issues with multiple consecutive st.write() calls
+    print(f"DEBUG: BULLETPROOF-SINGLE - Using single st.markdown() for entire response")
     
-    # Markdown-aware chunking that preserves **bold** tokens as units
-    import re
+    try:
+        # Use st.markdown with unsafe_allow_html=False for safety
+        st.markdown(content)
+        print(f"DEBUG: BULLETPROOF-SINGLE - Successfully displayed entire {len(content)} character response")
+    except Exception as e:
+        # Fallback: if single display fails, show error
+        print(f"DEBUG: BULLETPROOF-SINGLE - Single display failed: {str(e)}")
+        error_msg = f"Response display error. Content length: {len(content)} characters. Please refresh and try again."
+        st.error(error_msg)
     
-    # Split content into tokens: words and complete **bold** units
-    bold_pattern = r'\*\*[^*]+\*\*'
-    tokens = []
-    last_end = 0
-    
-    # Find all bold patterns first
-    for match in re.finditer(bold_pattern, content):
-        # Add text before this bold pattern
-        before_text = content[last_end:match.start()]
-        if before_text.strip():
-            tokens.extend(before_text.split())
-        
-        # Add the complete bold token as a single unit
-        bold_token = match.group()
-        tokens.append(bold_token)
-        last_end = match.end()
-    
-    # Add any remaining text after the last bold pattern
-    remaining_text = content[last_end:]
-    if remaining_text.strip():
-        tokens.extend(remaining_text.split())
-    
-    # Now chunk the tokens, never breaking bold units
-    chunks = []
-    current_chunk = ""
-    max_chunk_chars = 150  # Larger chunks since we preserve markdown integrity
-    
-    for token in tokens:
-        # Test adding this token
-        test_chunk = current_chunk + (" " if current_chunk else "") + token
-        
-        if len(test_chunk) > max_chunk_chars and current_chunk:
-            # Current chunk is full, save it and start new one
-            chunks.append(current_chunk.strip())
-            current_chunk = token
-        else:
-            # Add token to current chunk
-            current_chunk = test_chunk
-    
-    # Add final chunk
-    if current_chunk.strip():
-        chunks.append(current_chunk.strip())
-    
-    print(f"DEBUG: MARKDOWN-AWARE - Split {len(content)} char response into {len(chunks)} markdown-preserving chunks")
-    
-    # Display each chunk using st.write() 
-    for i, chunk in enumerate(chunks):
-        print(f"DEBUG: MARKDOWN-AWARE - About to display chunk {i+1}/{len(chunks)}: {len(chunk)} characters")
-        print(f"DEBUG: MARKDOWN-AWARE - Chunk {i+1} preview: '{chunk[:50]}...'")
-        st.write(chunk)
-        print(f"DEBUG: MARKDOWN-AWARE - Successfully displayed chunk {i+1}/{len(chunks)}")
-    
-    print(f"DEBUG: MARKDOWN-AWARE - COMPLETED displaying all {len(chunks)} chunks")
+    print(f"DEBUG: BULLETPROOF-SINGLE - COMPLETED single display operation")
 
 
 # Initialize session state
