@@ -431,21 +431,82 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
             full_prompt = self.system_prompt + knowledge_context
             user_prompt = f"{user_query}{location_context}"
             
-            response = self.client.chat.completions.create(
-                model=self.model,
-                messages=[
-                    {"role": "system", "content": full_prompt},
-                    {"role": "user", "content": user_prompt}
-                ],
-                max_tokens=1500,  # Reduced for faster responses
-                temperature=0.1,
-                timeout=20  # Reduced timeout
-            )
+            # Generate response with auto-continue logic for long responses
+            full_content = ""
+            continue_count = 0
+            max_continues = 3
             
-            if not response or not response.choices:
-                return "I apologize, but I received an empty response. Please try again."
+            while continue_count <= max_continues:
+                if continue_count == 0:
+                    # First request
+                    current_messages = [
+                        {"role": "system", "content": full_prompt},
+                        {"role": "user", "content": user_prompt}
+                    ]
+                else:
+                    # Continuation request
+                    current_messages = [
+                        {"role": "system", "content": full_prompt},
+                        {"role": "user", "content": user_prompt},
+                        {"role": "assistant", "content": full_content},
+                        {"role": "user", "content": "Continue where you left off. Do not repeat previous content."}
+                    ]
+                
+                response = self.client.chat.completions.create(
+                    model=self.model,
+                    messages=current_messages,
+                    max_tokens=2000,  # Increased for longer responses
+                    temperature=0.1,
+                    timeout=30  # Increased timeout for longer responses
+                )
+                
+                if not response or not response.choices:
+                    if continue_count == 0:
+                        return "I apologize, but I received an empty response. Please try again."
+                    else:
+                        break  # Return what we have so far
+                
+                content = response.choices[0].message.content
+                finish_reason = response.choices[0].finish_reason
+                usage = response.usage
+                
+                # Debug logging
+                print(f"RESPONSE DEBUG - Continue #{continue_count}")
+                print(f"  Content length: {len(content) if content else 0}")
+                print(f"  Finish reason: {finish_reason}")
+                print(f"  Tokens used: {usage.completion_tokens if usage else 'N/A'}")
+                
+                if not content:
+                    if continue_count == 0:
+                        return "I apologize, but the response was empty. Please try asking your Dubai question again."
+                    else:
+                        break  # Return what we have so far
+                
+                # Add content to full response
+                if continue_count == 0:
+                    full_content = content
+                else:
+                    full_content += content
+                
+                # Check if we need to continue
+                if finish_reason == "stop":
+                    print(f"  ✅ Response complete (finish_reason: stop)")
+                    break
+                elif finish_reason == "length":
+                    print(f"  🔄 Response truncated, attempting continuation...")
+                    continue_count += 1
+                    continue
+                else:
+                    print(f"  ⚠️  Unknown finish_reason: {finish_reason}, stopping")
+                    break
             
-            content = response.choices[0].message.content
+            content = full_content
+            
+            print(f"FINAL RESPONSE DEBUG:")
+            print(f"  Total length: {len(content)}")
+            print(f"  Continuations used: {continue_count}")
+            print(f"  Response ends with: '{content[-100:] if len(content) > 100 else content}'")
+            
             if not content:
                 return "I apologize, but the response was empty. Please try asking your Dubai question again."
             
