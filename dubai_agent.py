@@ -394,6 +394,34 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
                     for park_name, park_data in water_parks_info.items():
                         knowledge_context += f"{park_name}: {park_data.get('location', '')}, {park_data.get('timings', '')}, Adults: {park_data.get('pricing', {}).get('adults', '')}, Children: {park_data.get('pricing', {}).get('children', '')}, Features: {', '.join(park_data.get('features', [])[:3])}\n"
             
+            # Add visa and government services for visa-related queries
+            if any(word in query_lower for word in ['visa', 'gdrfa', 'tourist visa', 'entry visa', 'overstay', 'sponsor', 'embassy', 'government services', 'application process']):
+                gov_services = self.dubai_knowledge.knowledge_base.get("government_services")
+                if gov_services:
+                    import json
+                    knowledge_context += f"\n\nVISA & GOVERNMENT SERVICES 2025:\n{json.dumps(gov_services, indent=2)}"
+            
+            # Add social media and Instagram spots for photography queries
+            if any(word in query_lower for word in ['instagram', 'photo', 'photography', 'social media', 'hashtag', 'instagrammable', 'picture', 'selfie']):
+                social_spots = self.dubai_knowledge.knowledge_base.get("social_media_hotspots")
+                if social_spots:
+                    import json
+                    knowledge_context += f"\n\nINSTAGRAM & PHOTOGRAPHY SPOTS:\n{json.dumps(social_spots, indent=2)}"
+            
+            # Add stopover experiences for layover queries
+            if any(word in query_lower for word in ['layover', 'stopover', 'transit', 'connecting flight', '12 hours', '24 hours', '48 hours', '72 hours', 'airport', 'celebrity', 'martin lawrence', 'budget challenge']):
+                stopover_info = self.dubai_knowledge.knowledge_base.get("stopover_experiences")
+                if stopover_info:
+                    import json
+                    knowledge_context += f"\n\nSTOPOVER & LAYOVER EXPERIENCES:\n{json.dumps(stopover_info, indent=2)}"
+            
+            # Add music and arts scene for cultural queries
+            if any(word in query_lower for word in ['music', 'arts', 'culture', 'alserkal', 'gallery', 'concert', 'performance', 'david guetta', 'hans zimmer', 'creative', 'cultural district']):
+                music_arts = self.dubai_knowledge.knowledge_base.get("music_arts_scene")
+                if music_arts:
+                    import json
+                    knowledge_context += f"\n\nMUSIC & ARTS SCENE:\n{json.dumps(music_arts, indent=2)}"
+            
             # Add location context if available
             location_context = ""
             if context and context.get('user_location'):

@@ -1938,10 +1938,118 @@ class DubaiKnowledge:
                 }
             },
             "government_services": {
+                "visa_2025_updates": {
+                    "new_90_day_sponsor_free": {
+                        "fee": "AED 600 (no local sponsor required)",
+                        "validity": "90 days from entry with multiple entries",
+                        "target": "Tourists, job seekers, business visitors",
+                        "application": "smart.gdrfad.gov.ae or GDRFA Dubai App"
+                    },
+                    "updated_tourist_fees": {
+                        "30_day_single": "AED 210 (AED 200 + 5% VAT)",
+                        "60_day_single": "AED 315 (AED 300 + 5% VAT)",
+                        "5_year_multi": "Available through GDRFA portal"
+                    },
+                    "overstay_penalties": "AED 100/day for tourist visas + AED 200 exit fee",
+                    "processing": "24/7 digital services, 48hr standard processing"
+                },
                 "visa": "Tourist visas available on arrival for many nationalities",
-                "emirates_id": "Required for all residents",
+                "emirates_id": "Required for all residents", 
                 "driving_license": "Can be obtained with valid residence visa",
                 "business_setup": "Free zones available for 100% foreign ownership"
+            },
+            "social_media_hotspots": {
+                "most_instagrammable": {
+                    "burj_khalifa": {
+                        "best_spots": "Dubai Mall fountain area, Dubai Frame viewing windows",
+                        "timing": "Sunset for golden hour shots, night for LED light shows",
+                        "hashtags": ["#burjkhalifa", "#visitdubai", "#downtowndubai"]
+                    },
+                    "dubai_frame": {
+                        "feature": "Frames city skyline through viewing windows",
+                        "timing": "Golden hour for best contrast",
+                        "instagram_tip": "Capture both old and new Dubai in single frame"
+                    },
+                    "la_mer_beach": {
+                        "features": "Colorful beach huts, street art, graffiti walls",
+                        "best_angles": "Against water backdrop with art installations",
+                        "accessibility": "Easy public transport access"
+                    },
+                    "madinat_jumeirah": {
+                        "style": "Arabian architecture with waterways",
+                        "timing": "Evening for beautiful lighting on traditional buildings",
+                        "unique_shots": "Traditional abra boats in waterways"
+                    },
+                    "dubai_design_district": {
+                        "features": "Modern art installations, creative sculptures",
+                        "target_audience": "Art and design enthusiasts",
+                        "changing_displays": "Rotating art exhibitions and installations"
+                    },
+                    "dubai_miracle_garden": {
+                        "season": "October to April only",
+                        "features": "Flower sculptures, themed displays",
+                        "instagram_appeal": "Colorful floral backdrops and unique structures"
+                    }
+                },
+                "trending_hashtags_2025": {
+                    "primary": ["#visitdubai", "#mydubai", "#dubailife", "#uae", "#dxb"],
+                    "attractions": ["#burjkhalifa", "#palmjumeirah", "#dubaimall", "#atlantisdubai"],
+                    "lifestyle": ["#dubailuxury", "#dubainightlife", "#dubaitourism", "#dubaiinstagram"],
+                    "areas": ["#downtowndubai", "#dubaimarina", "#jbrdubai", "#businessbaydubai"]
+                }
+            },
+            "stopover_experiences": {
+                "layover_packages": {
+                    "12_hours": {
+                        "highlights": ["Burj Khalifa visit", "Dubai Mall", "Traditional souk experience"],
+                        "transport": "Metro from airport directly to attractions",
+                        "budget_tip": "$25 challenge - street food, public transport, free attractions"
+                    },
+                    "24_hours": {
+                        "highlights": ["Desert safari", "Beach time", "Downtown exploration", "Traditional dinner"],
+                        "celebrity_route": "Following Martin Lawrence 24-hour Dubai experience",
+                        "logistics": "Store luggage at airport, use metro for city access"
+                    },
+                    "48_hours": {
+                        "highlights": ["Full city tour", "Adventure activities", "Cultural experiences", "Luxury dining"],
+                        "inspiration": "Sam Kolder birthday trip itinerary",
+                        "accommodation": "Airport hotels or downtown for convenience"
+                    },
+                    "72_hours": {
+                        "highlights": ["Complete Dubai experience", "Day trips to other emirates", "Shopping festivals"],
+                        "celebrity_inspiration": "K-Pop star SUHO 72-hour comprehensive tour",
+                        "seasonal_activities": "Adjust based on summer/winter season"
+                    }
+                },
+                "budget_challenges": {
+                    "25_dollar_12_hours": {
+                        "transport": "Metro day pass (AED 22/$6)",
+                        "food": "Local street food and affordable cafes",
+                        "attractions": "Free attractions like Dubai Fountain, beaches, souks",
+                        "shopping": "Window shopping in malls with free AC and WiFi"
+                    }
+                }
+            },
+            "music_arts_scene": {
+                "live_music_venues": {
+                    "featured_locations": {
+                        "aya_universe": "Immersive art and music experiences",
+                        "madinat_jumeirah": "Traditional and contemporary performances",
+                        "sand_sherpa": "Desert music experiences"
+                    },
+                    "celebrity_performances": {
+                        "international_artists": ["David Guetta", "Hans Zimmer"],
+                        "music_tourism": "Dubai attracts world-class performers year-round"
+                    }
+                },
+                "cultural_districts": {
+                    "alserkal_avenue": {
+                        "description": "Dubai's premier arts and culture district",
+                        "features": ["Contemporary art galleries", "Creative spaces", "Artisan cafes", "Cultural events"],
+                        "location": "Al Quoz industrial area",
+                        "best_for": "Art enthusiasts, creative professionals, cultural tourists"
+                    }
+                }
             },
             "vacation_rentals": {
                 "info": "Dubai offers diverse vacation rental options from luxury villas to budget apartments",
