@@ -262,46 +262,41 @@ with tab1:
         # Add user message to chat history immediately
         st.session_state.messages.append({"role": "user", "content": prompt})
         
-        # Display the user message immediately
-        with st.chat_message("user"):
-            st.markdown(prompt)
-        
-        # Get AI response with thinking placeholder
-        with st.chat_message("assistant"):
-            with st.spinner("Thinking..."):
-                try:
-                    dubai_agent = get_dubai_agent()
-                    
-                    # Prepare context
-                    context = {
-                        "user_location": st.session_state.user_location,
-                        "location_context": st.session_state.location_context,
-                        "chat_history": st.session_state.messages[-5:]  # Last 5 messages for context
-                    }
-                    
-                    # Get response
-                    response = dubai_agent.get_response(full_prompt, context)
-                    
-                    # Debug logging for response length
-                    response_length = len(response) if response else 0
-                    print(f"DEBUG: Response length from agent: {response_length} characters")
-                    if response:
-                        print(f"DEBUG: Response ends with: {response[-50:]}")
-                    
-                    # Validate response
-                    if not response or response.strip() == "":
-                        response = "I apologize, but I received an empty response. Please try asking your question again."
-                    
-                    # Display the response using unified function
-                    display_long_response(response)
-                    
-                    # Add assistant response to chat history
-                    st.session_state.messages.append({"role": "assistant", "content": response})
-                    
-                except Exception as e:
-                    error_message = f"I apologize, but I'm having trouble processing your request right now. Please try again in a moment.\n\nError: {str(e)}"
-                    st.markdown(error_message)
-                    st.session_state.messages.append({"role": "assistant", "content": error_message})
+        # Get AI response with thinking placeholder - NO IMMEDIATE DISPLAY
+        with st.spinner("Thinking..."):
+            try:
+                dubai_agent = get_dubai_agent()
+                
+                # Prepare context
+                context = {
+                    "user_location": st.session_state.user_location,
+                    "location_context": st.session_state.location_context,
+                    "chat_history": st.session_state.messages[-5:]  # Last 5 messages for context
+                }
+                
+                # Get response
+                response = dubai_agent.get_response(full_prompt, context)
+                
+                # Debug logging for response length
+                response_length = len(response) if response else 0
+                print(f"DEBUG: Response length from agent: {response_length} characters")
+                if response:
+                    print(f"DEBUG: Response ends with: {response[-50:]}")
+                
+                # Validate response
+                if not response or response.strip() == "":
+                    response = "I apologize, but I received an empty response. Please try asking your question again."
+                
+                # CRITICAL FIX: Add to session state FIRST, then rerun for proper display
+                st.session_state.messages.append({"role": "assistant", "content": response})
+                print(f"DEBUG: Added response to session state, forcing rerun for complete display")
+                st.rerun()
+                
+            except Exception as e:
+                error_message = f"I apologize, but I'm having trouble processing your request right now. Please try again in a moment.\n\nError: {str(e)}"
+                st.session_state.messages.append({"role": "assistant", "content": error_message})
+                print(f"DEBUG: Added error message to session state, forcing rerun")
+                st.rerun()
 
 
 # Footer
