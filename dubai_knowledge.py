@@ -3291,7 +3291,12 @@ class DubaiKnowledge:
             "luxury|expensive|premium|exclusive|vip|high end|fine dining": "luxury_experiences",
             "emergency|help|police|hospital|lost|problem|urgent|crisis": "emergency_info",
             "neighborhood|area|stay|accommodation|hotel|where to stay": "neighborhoods",
-            "metro|tram|bus|transport|nol|taxi|uber|careem|airport": "transport_guidance"
+            "metro|tram|bus|transport|nol|taxi|uber|careem|airport": "transport_guidance",
+            "event|events|festival|festivals|concert|concerts|show|shows|calendar|entertainment|basketball|comedy|untold": "events_calendar_2025",
+            "global village|season 30|cultural pavilions|cultures|country pavilions|exo planet|cyber city|stunt show": "global_village_season_30",
+            "statistics|visitors|tourism data|ranking|growth|occupancy|hotels count|international visitors|most visited": "tourism_statistics_2025",
+            "winter|coolest winter|outdoor activities|camping|hiking|cycling|seasonal|october|november|december|january": "worlds_coolest_winter_2025",
+            "current price|2025 price|pricing|ticket price|admission|cost|burj khalifa price|museum future price|desert safari price": "attractions"
         }
         
         # Find matching sections

@@ -382,8 +382,14 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
         is_complex_query = any(word in query_lower for word in ['itinerary', 'plan', 'days', 'trip', 'schedule'])
         
         try:
-            # Build comprehensive context with knowledge base
+            # Build comprehensive context with enhanced knowledge base
             knowledge_context = ""
+            
+            # CRITICAL FIX: Always get relevant info from enhanced knowledge base
+            relevant_knowledge = self.dubai_knowledge.get_relevant_info(user_query, context)
+            if relevant_knowledge:
+                knowledge_context += f"\n\nENHANCED DUBAI KNOWLEDGE 2025:\n{relevant_knowledge}\n"
+                print(f"DEBUG: Enhanced knowledge retrieved - {len(relevant_knowledge)} characters")
             
             # Add water parks information for water park queries (optimized format)
             if any(word in query_lower for word in ['water park', 'waterpark', 'water parks', 'waterparks', 'aquaventure', 'wild wadi', 'laguna', 'splash pad', 'yas waterworld']):
