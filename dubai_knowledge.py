@@ -556,6 +556,47 @@ class DubaiKnowledge:
                     "deep_dive_dubai": {
                         "price": "from AED 400",
                         "features": "World's deepest diving pool"
+                    },
+                    "dubai_miracle_garden": {
+                        "price": "from AED 115 adults, AED 90 children",
+                        "area": "72,000 square metres (780,000 sq ft)",
+                        "flowers": "50+ million flowers, 250 million plants",
+                        "status": "World's largest flower garden",
+                        "season": "Open October to April annually",
+                        "hours": "Daily 9 AM - 9 PM (Mon-Fri), 9 AM - 11 PM (weekends)",
+                        "location": "Dubailand district",
+                        "features": [
+                            "Guinness World Records holder for largest flower structure (Airbus A380)",
+                            "Tallest topiary sculpture (18m Mickey Mouse weighing 35 tonnes)", 
+                            "Longest flower wall (1 km with 22 million flowers)",
+                            "Disney character topiary displays",
+                            "Dubai Butterfly Garden (15,000 butterflies from 26 species)",
+                            "Sustainable irrigation using treated wastewater (757,082 litres daily)"
+                        ],
+                        "best_time": "November to March for perfect weather",
+                        "note": "Closed May-September due to extreme temperatures"
+                    },
+                    "dubai_desert_conservation_reserve": {
+                        "area": "225 square kilometres (87 sq mi)",
+                        "established": "2003 by Emiri decree",
+                        "percentage_dubai": "5% of Dubai's total landmass",
+                        "wildlife": [
+                            "Largest free-roaming Arabian Oryx herd in UAE",
+                            "Arabian gazelles and sand gazelles",
+                            "Various birds, reptiles, and insects",
+                            "Native desert flora"
+                        ],
+                        "location": "South-east Dubai emirate",
+                        "experiences": [
+                            "Al Maha Desert Resort and Spa accommodation",
+                            "Wildlife conservation tours",
+                            "Desert safaris with conservation focus",
+                            "Stargazing experiences",
+                            "Traditional Bedouin cultural activities"
+                        ],
+                        "conservation": "Successful Arabian Oryx reintroduction program",
+                        "access": "Guided tours and luxury resort stays only",
+                        "significance": "Dubai's premier nature reserve and eco-tourism destination"
                     }
                 }
             },
@@ -672,9 +713,13 @@ class DubaiKnowledge:
             "tourism_statistics_2025": {
                 "dubai_global_ranking": {
                     "world_ranking": "3rd most visited city globally (2023 data)",
+                    "us_news_rankings": {
+                        "january_travel": "#15 in Best Places to Visit in January",
+                        "world_destinations": "#26 in World's Best Places to Visit"
+                    },
                     "annual_visitors": "17 million international visitors in 2023",
-                    "visitor_growth": "2025 Jan-Jul: 11.17M visitors (+5% vs 2024)",
-                    "2024_full_year": "18.72M visitors (+9% vs 2023)"
+                    "visitor_growth": "2025 Jan-Jul: 11.17M overnight visitors (+5% vs 2024)",
+                    "2024_full_year": "18.72M overnight visitors (+9% vs 2023)"
                 },
                 "accommodation_capacity": {
                     "total_hotels": "800+ hotels across Dubai",
@@ -3296,7 +3341,9 @@ class DubaiKnowledge:
             "global village|season 30|cultural pavilions|cultures|country pavilions|exo planet|cyber city|stunt show": "global_village_season_30",
             "statistics|visitors|tourism data|ranking|growth|occupancy|hotels count|international visitors|most visited": "tourism_statistics_2025",
             "winter|coolest winter|outdoor activities|camping|hiking|cycling|seasonal|october|november|december|january": "worlds_coolest_winter_2025",
-            "current price|2025 price|pricing|ticket price|admission|cost|burj khalifa price|museum future price|desert safari price": "attractions"
+            "current price|2025 price|pricing|ticket price|admission|cost|burj khalifa price|museum future price|desert safari price": "attractions",
+            "miracle garden|flower garden|flowers|butterfly garden|topiary|disney characters|seasonal garden|guinness world record": "attractions",
+            "desert conservation|arabian oryx|wildlife|conservation reserve|nature reserve|al maha|eco tourism|desert wildlife": "attractions"
         }
         
         # Find matching sections
