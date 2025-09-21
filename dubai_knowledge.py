@@ -482,7 +482,259 @@ class DubaiKnowledge:
                 "iconic": ["Burj Khalifa", "Burj Al Arab", "Dubai Fountain", "Palm Jumeirah"],
                 "cultural": ["Dubai Museum", "Al Fahidi Historical District", "Dubai Opera"],
                 "adventure": ["Desert Safari", "Dubai Aquarium", "IMG Worlds of Adventure"],
-                "beaches": ["JBR Beach", "Jumeirah Beach", "La Mer", "Kite Beach"]
+                "beaches": ["JBR Beach", "Jumeirah Beach", "La Mer", "Kite Beach"],
+                "current_pricing_2025": {
+                    "burj_khalifa": {
+                        "price": "from AED 159",
+                        "levels": "Level 124+125 standard ticket",
+                        "contact": "+971 4 888 8888",
+                        "hours": "Daily 8:30 AM - 11:00 PM"
+                    },
+                    "museum_of_future": {
+                        "price": "from AED 159", 
+                        "hours": "Daily 10:00 AM - 8:00 PM",
+                        "features": "7 floors of future technology exhibits"
+                    },
+                    "desert_safari": {
+                        "price": "from AED 99",
+                        "inclusions": "Dune bashing, camel ride, BBQ dinner, entertainment, pickup/drop-off"
+                    },
+                    "aquaventure_waterpark": {
+                        "price": "from AED 270",
+                        "location": "Atlantis The Palm",
+                        "features": "Water slides, marine exhibits, beach access"
+                    },
+                    "img_worlds": {
+                        "price": "from AED 220",
+                        "features": "Marvel, Cartoon Network, dinosaur zones"
+                    },
+                    "dubai_frame": {
+                        "price": "from AED 48",
+                        "hours": "Daily 9:00 AM - 9:00 PM"
+                    },
+                    "green_planet": {
+                        "price": "from AED 129",
+                        "features": "Indoor rainforest with 3,000 plants and animals"
+                    },
+                    "dubai_aquarium": {
+                        "price": "from AED 199",
+                        "location": "Dubai Mall",
+                        "features": "Underwater tunnel, shark feeding shows"
+                    },
+                    "ski_dubai": {
+                        "price": "from AED 240",
+                        "location": "Mall of the Emirates",
+                        "features": "Real snow slopes, ski lessons, penguin encounters"
+                    },
+                    "aya_universe": {
+                        "price": "from AED 98",
+                        "features": "Immersive digital art experience"
+                    },
+                    "la_perle": {
+                        "price": "from AED 153",
+                        "features": "Aqua-theatrical show with acrobatics"
+                    },
+                    "wild_wadi": {
+                        "price": "from AED 199",
+                        "location": "Jumeirah",
+                        "features": "Water park with 30 rides and attractions"
+                    },
+                    "view_at_palm": {
+                        "price": "from AED 90",
+                        "location": "Palm Jumeirah",
+                        "features": "360-degree observation deck"
+                    },
+                    "dubai_dolphinarium": {
+                        "price": "from AED 50",
+                        "features": "Dolphin and seal shows"
+                    },
+                    "xline_zipline": {
+                        "price": "from AED 685",
+                        "location": "Dubai Marina",
+                        "features": "Urban zipline experience"
+                    },
+                    "deep_dive_dubai": {
+                        "price": "from AED 400",
+                        "features": "World's deepest diving pool"
+                    }
+                }
+            },
+            "events_calendar_2025": {
+                "info": "Dubai hosts world-class events year-round with major festivals, concerts, and cultural celebrations",
+                "featured_events": {
+                    "untold_festival": {
+                        "description": "International electronic music festival",
+                        "type": "Music Festival",
+                        "season": "March 2025",
+                        "venue": "Dubai Media City Amphitheatre"
+                    },
+                    "dubai_comedy_festival": {
+                        "description": "World-class comedians performing non-stop shows",
+                        "type": "Comedy",
+                        "season": "January-February 2025",
+                        "venues": "Multiple theaters across Dubai"
+                    },
+                    "dubai_basketball": {
+                        "description": "Top-tier basketball league games",
+                        "type": "Sports",
+                        "season": "October 2024 - May 2025",
+                        "venue": "Coca-Cola Arena"
+                    },
+                    "shubh_live": {
+                        "description": "Global Punjabi hip-hop star Middle East debut",
+                        "type": "Concert",
+                        "venue": "Coca-Cola Arena"
+                    },
+                    "sb19_live": {
+                        "description": "High-energy P-pop from Southeast Asia's biggest music group",
+                        "type": "Concert",
+                        "venue": "Coca-Cola Arena"
+                    },
+                    "slavas_snow_show": {
+                        "description": "Global theatrical hit performance",
+                        "type": "Theater",
+                        "venue": "Dubai Opera"
+                    }
+                },
+                "seasonal_events": {
+                    "dubai_shopping_festival": {
+                        "period": "January - February",
+                        "highlights": "Massive discounts, entertainment, fireworks, concerts"
+                    },
+                    "dubai_food_festival": {
+                        "period": "February - March", 
+                        "highlights": "Restaurant weeks, food trucks, celebrity chefs"
+                    },
+                    "ramadan_celebrations": {
+                        "period": "March - April 2025 (varies by lunar calendar)",
+                        "highlights": "Iftar experiences, cultural events, special dining"
+                    },
+                    "dubai_summer_surprises": {
+                        "period": "June - August",
+                        "highlights": "Indoor activities, mall promotions, family entertainment"
+                    }
+                },
+                "sports_events": {
+                    "dubai_tennis_championships": "February",
+                    "dubai_world_cup": "March (horse racing)",
+                    "dubai_marathon": "January",
+                    "emirates_dubai_7s": "December (rugby)"
+                }
+            },
+            "global_village_season_30": {
+                "info": "Global Village Season 30 brings together 90+ cultures in one magnificent destination",
+                "season_dates": "October 2025 to May 2026",
+                "highlights": {
+                    "cultural_pavilions": "90+ countries represented with authentic shopping and dining",
+                    "entertainment": "Over 40,000 shows and events throughout the season",
+                    "dining": "200+ restaurants, cafes, and street food stalls",
+                    "attractions": [
+                        "EXO Planet City - futuristic attractions including Mirror Maze, 5D Cinema, Flying Theatre",
+                        "Carnaval - traditional rides and games",
+                        "Cyber City Danger Zone Stunt Show - fire effects, street bikes, monster trucks",
+                        "Main Stage productions and cultural showcases"
+                    ]
+                },
+                "featured_zones": {
+                    "exo_planet_city": {
+                        "attractions": [
+                            "Mirror Maze - dazzling reflective experience",
+                            "5D Cinema - multi-sensory movie experience", 
+                            "Flying Theatre - breathtaking aerial journey",
+                            "Galaxy Hunter - interstellar simulator"
+                        ]
+                    },
+                    "cultural_pavilions": [
+                        "Africa Pavilion",
+                        "Egypt Pavilion", 
+                        "Morocco Pavilion",
+                        "Americas Pavilion",
+                        "India Pavilion",
+                        "Japan Pavilion"
+                    ]
+                },
+                "special_experiences": {
+                    "ramadan_eid": "Special Multaqa shopping experience with traditional décor",
+                    "wonderers_kids_fest": "Giant board games and skill-based challenges",
+                    "international_performances": "Dynamic shows by global talents"
+                },
+                "vip_packages": {
+                    "info": "VIP Packs sold exclusively through Coca-Cola Arena website",
+                    "warning": "No other vendors authorized - beware of fraud"
+                },
+                "practical_info": {
+                    "hours": "Daily 4:00 PM - 12:00 AM (midnight)",
+                    "entry_fee": "AED 25 general admission",
+                    "parking": "Free parking available",
+                    "transport": "Shuttle buses from metro stations"
+                }
+            },
+            "tourism_statistics_2025": {
+                "dubai_global_ranking": {
+                    "world_ranking": "3rd most visited city globally (2023 data)",
+                    "annual_visitors": "17 million international visitors in 2023",
+                    "visitor_growth": "2025 Jan-Jul: 11.17M visitors (+5% vs 2024)",
+                    "2024_full_year": "18.72M visitors (+9% vs 2023)"
+                },
+                "accommodation_capacity": {
+                    "total_hotels": "800+ hotels across Dubai",
+                    "total_rooms": "150,000+ hotel rooms available",
+                    "hotel_breakdown": {
+                        "5_star_hotels": "157 hotels with 51,809 rooms",
+                        "4_star_hotels": "194 hotels with 43,283 rooms",
+                        "1_3_star_hotels": "274 hotels with 28,789 rooms"
+                    },
+                    "occupancy_rate": "77% average occupancy (2023)"
+                },
+                "top_visitor_countries": {
+                    "india": "1,842,000 visitors (2022)",
+                    "oman": "1,311,000 visitors (2022)",
+                    "saudi_arabia": "1,216,000 visitors (2022)",
+                    "united_kingdom": "1,043,000 visitors (2022)",
+                    "russia": "758,000 visitors (2022)",
+                    "united_states": "590,000 visitors (2022)"
+                },
+                "economic_impact": {
+                    "tourism_contribution": "Significant portion of Dubai GDP",
+                    "average_spend": "$553 per visitor per day (2018 data)",
+                    "total_spend": "$30.82 billion tourist spending (2018)",
+                    "strategy_2031": "Target 40M hotel guests and AED 450bn GDP contribution"
+                }
+            },
+            "worlds_coolest_winter_2025": {
+                "info": "UAE's national winter tourism campaign highlighting outdoor activities and experiences",
+                "campaign_message": "Enjoy every moment of the #WorldsCoolestWinter in the UAE",
+                "seasonal_focus": "October 2025 - April 2026 (peak winter season)",
+                "activity_categories": {
+                    "bazaar_markets": "Traditional shopping experiences",
+                    "beaches": "Perfect weather for beach activities", 
+                    "cycling_routes": "Ideal temperatures for outdoor cycling",
+                    "best_islands": "Island hopping and water activities",
+                    "camping_places": "Desert and mountain camping spots",
+                    "caravan_camping": "RV and caravan-friendly locations",
+                    "extreme_activities": "Adventure sports and adrenaline experiences",
+                    "heritage_places": "Cultural and historical site visits",
+                    "hidden_gems": "Off-the-beaten-path discoveries",
+                    "hiking_trails": "Mountain and desert hiking opportunities",
+                    "kids_activities": "Family-friendly outdoor experiences",
+                    "museums": "Cultural learning in perfect weather",
+                    "theme_parks": "Outdoor entertainment venues",
+                    "attractions": "Sightseeing in comfortable temperatures",
+                    "glamping": "Luxury camping experiences"
+                },
+                "dubai_specific_activities": {
+                    "outdoor_attractions": "Dubai Miracle Garden, Global Village, La Mer Beach",
+                    "desert_experiences": "Enhanced desert safaris, camping, stargazing",
+                    "beach_activities": "Water sports, beach clubs, sunset experiences",
+                    "cycling": "Al Qudra Cycle Track, Dubai Marina cycling paths",
+                    "hiking": "Hatta Mountains, Jebel Jais day trips"
+                },
+                "weather_advantages": {
+                    "temperature": "20-30°C (68-86°F) perfect for outdoor activities",
+                    "humidity": "Lower humidity levels than summer",
+                    "sunshine": "Clear skies and abundant sunshine",
+                    "rainfall": "Minimal rainfall, ideal for planning"
+                }
             },
             "hatta_day_trips": {
                 "info": "Hatta is a mountainous exclave of Dubai, perfect for day trips featuring outdoor activities and cultural heritage",
