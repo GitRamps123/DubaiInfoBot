@@ -663,8 +663,8 @@ class DubaiKnowledge:
                 }
             },
             "global_village_season_30": {
-                "info": "Global Village Season 30 brings together 90+ cultures in one magnificent destination",
-                "season_dates": "October 2025 to May 2026",
+                "info": "Global Village Season 30 - milestone 30th season bringing together 90+ cultures in one magnificent destination",
+                "season_dates": "October 15, 2025 to May 10, 2026",
                 "highlights": {
                     "cultural_pavilions": "90+ countries represented with authentic shopping and dining",
                     "entertainment": "Over 40,000 shows and events throughout the season",
@@ -704,10 +704,34 @@ class DubaiKnowledge:
                     "warning": "No other vendors authorized - beware of fraud"
                 },
                 "practical_info": {
-                    "hours": "Daily 4:00 PM - 12:00 AM (midnight)",
-                    "entry_fee": "AED 25 general admission",
+                    "hours": "Saturday-Wednesday: 4:00 PM - 12:00 AM, Thursday-Friday: 4:00 PM - 1:00 AM",
+                    "entry_fee": "AED 25 weekdays, AED 30 weekends/holidays",
+                    "location": "Exit 37, Sheikh Mohammed bin Zayed Road (E311), Dubailand",
                     "parking": "Free parking available",
-                    "transport": "Shuttle buses from metro stations"
+                    "transport": "Shuttle buses from metro stations",
+                    "special_days": "Mondays: Families and ladies only"
+                },
+                "ticket_pricing_2025": {
+                    "general_admission": {
+                        "weekdays": "AED 25 (Sunday-Wednesday)",
+                        "weekends": "AED 30 (Thursday-Friday + public holidays)",
+                        "online_discount": "AED 27 (vs AED 30 at gate)",
+                        "free_entry": "Children under 3, seniors 65+, people of determination + 1 carer"
+                    },
+                    "vip_packages": {
+                        "silver": "AED 1,200 - VIP entry, parking, Wonder Pass credits",
+                        "gold": "AED 2,450 - Additional tickets, vouchers, discounts",
+                        "platinum": "AED 3,400 - Enhanced benefits + extras",
+                        "diamond": "From AED 3,500+ - Premium tier with maximum perks",
+                        "mega_silver": "AED 3,350 - Includes Dubai Parks annual pass",
+                        "mega_gold": "AED 4,900 - Ultimate Platinum Plus Dubai Parks pass"
+                    },
+                    "vip_sale_dates": {
+                        "pre_booking": "September 20-26, 2025",
+                        "general_sale": "September 27, 2025 at 10am",
+                        "purchase_location": "Exclusively at coca-cola-arena.com",
+                        "special_prize": "One VIP pack holder receives AED 30,000 prize cheque"
+                    }
                 }
             },
             "tourism_statistics_2025": {
