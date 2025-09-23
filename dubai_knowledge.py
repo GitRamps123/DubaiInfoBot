@@ -742,26 +742,43 @@ class DubaiKnowledge:
                         "world_destinations": "#26 in World's Best Places to Visit"
                     },
                     "annual_visitors": "17 million international visitors in 2023",
-                    "visitor_growth": "2025 Jan-Jul: 11.17M overnight visitors (+5% vs 2024)",
-                    "2024_full_year": "18.72M overnight visitors (+9% vs 2023)"
+                    "2024_full_year": "18.72M international visitors (+9% vs 2023)",
+                    "2025_h1_performance": "9.88M international visitors H1 2025 (+6% vs H1 2024)",
+                    "2025_projection": "22M visitors projected for full year 2025 (+17.5% growth)"
                 },
                 "accommodation_capacity": {
-                    "total_hotels": "800+ hotels across Dubai",
-                    "total_rooms": "150,000+ hotel rooms available",
+                    "total_establishments": "822 hotels across Dubai (2025)",
+                    "total_rooms": "152,483 hotel rooms available (2025)",
                     "hotel_breakdown": {
                         "5_star_hotels": "157 hotels with 51,809 rooms",
                         "4_star_hotels": "194 hotels with 43,283 rooms",
                         "1_3_star_hotels": "274 hotels with 28,789 rooms"
                     },
-                    "occupancy_rate": "77% average occupancy (2023)"
+                    "2025_h1_performance": {
+                        "occupancy_rate": "80.6% hotel occupancy",
+                        "room_nights_sold": "22.24M (+4% YoY)",
+                        "average_daily_rate": "+5% growth",
+                        "revenue_per_room": "+7% increase"
+                    }
                 },
-                "top_visitor_countries": {
-                    "india": "1,842,000 visitors (2022)",
-                    "oman": "1,311,000 visitors (2022)",
-                    "saudi_arabia": "1,216,000 visitors (2022)",
-                    "united_kingdom": "1,043,000 visitors (2022)",
-                    "russia": "758,000 visitors (2022)",
-                    "united_states": "590,000 visitors (2022)"
+                "top_visitor_countries_2024": {
+                    "india": "2.2M visitors (12.83%)",
+                    "oman": "1.57M visitors (9.13%)",
+                    "saudi_arabia": "1.45M visitors (8.47%)",
+                    "united_kingdom": "1.25M visitors (7.26%)",
+                    "russia": "905,520 visitors (5.28%)",
+                    "united_states": "704,865 visitors (4.11%)"
+                },
+                "visitor_regions_2025_h1": {
+                    "western_europe": "2.12M visitors (22% - largest source)",
+                    "cis_eastern_europe": "15% share",
+                    "south_asia": "15% share",
+                    "gcc_countries": "1.51M visitors (15%)",
+                    "mena_region": "1.12M visitors (11%)",
+                    "northeast_southeast_asia": "9% share",
+                    "americas": "7% share",
+                    "africa": "4% share",
+                    "australasia": "2% share"
                 },
                 "economic_impact": {
                     "tourism_contribution": "Significant portion of Dubai GDP",
@@ -3328,6 +3345,206 @@ class DubaiKnowledge:
                         ]
                     }
                 }
+            },
+            "medical_tourism_2023": {
+                "overview": "Dubai has rapidly grown into a leading medical tourism hub, attracting patients worldwide for high-quality healthcare and wellness treatments",
+                "2023_statistics": {
+                    "international_patients": "691,000 medical tourists (+2.5% from 674,000 in 2022)",
+                    "direct_spending": "AED 1.03 billion ($280.4 million)",
+                    "indirect_economic_impact": "AED 2.3 billion ($626 million) contributing to GDP",
+                    "growth_trajectory": {
+                        "2021": "630,000 medical tourists",
+                        "2022": "674,000 medical tourists (AED 992M spending)",
+                        "2023": "691,000 medical tourists (AED 1.03B spending)"
+                    }
+                },
+                "patient_demographics": {
+                    "gender_split": {
+                        "women": "58% of medical tourists",
+                        "men": "42% of medical tourists"
+                    },
+                    "geographic_distribution": {
+                        "asia": "33% of visitors",
+                        "gcc_countries": "28%",
+                        "europe_cis": "23%",
+                        "other_regions": "16%"
+                    }
+                },
+                "top_specialties": {
+                    "dentistry": "29% of demand - dental implants, cosmetic dentistry, orthodontics",
+                    "dermatology": "27% of demand - laser treatments, cosmetic procedures, skin care",
+                    "gynecology": "13% of demand - fertility treatments (IVF), women's health services",
+                    "other_specialties": "Cosmetic surgery, orthopedics, cardiology, wellness retreats"
+                },
+                "key_facilities": {
+                    "dubai_healthcare_city": "Dedicated medical tourism zone with dozens of clinics and hospitals",
+                    "government_hospitals": "Rashid Hospital, Dubai Hospital, Latifa Hospital",
+                    "private_hospitals": "American Hospital, Mediclinic, Saudi German Hospital, Aster",
+                    "specialized_centers": "Orthopedic centers, fertility clinics, cosmetic surgery centers"
+                },
+                "advantages": {
+                    "quality": "Western-trained doctors, international standards, English-speaking staff",
+                    "cost": "Competitive pricing compared to Western markets",
+                    "convenience": "Medical visa support, shorter wait times, advanced technology",
+                    "location": "Strategic hub for regional patients, excellent connectivity"
+                }
+            },
+            "business_events_mice_2025": {
+                "overview": "Dubai is a leading global MICE (Meetings, Incentives, Conferences, Exhibitions) destination",
+                "h1_2025_performance": {
+                    "successful_bids": "249 events secured for 2025-2029",
+                    "total_submissions": "391 bids submitted",
+                    "conversion_rate": "64% (up from 58% in H1 2024)",
+                    "expected_delegates": "127,087 delegates (35% YoY increase)",
+                    "growth": "29% increase in bid submissions"
+                },
+                "major_events_pipeline": {
+                    "2025_2026": {
+                        "token2049": "15,000 delegates (2026) - returning cryptocurrency event",
+                        "google_conferences": "4,000 delegates each (2026, 2028)",
+                        "isuog_congress": "2,000 delegates (2026) - World Congress on Ultrasound",
+                        "ctbuh_conference": "1,500 delegates (2026) - Council on Tall Buildings",
+                        "isea_symposium": "1,000 delegates (2026) - Electronic Art Symposium"
+                    },
+                    "2027": {
+                        "cervical_spine_congress": "800 delegates - medical congress",
+                        "medical_informatics": "Major international medical event",
+                        "isaps_olympiad": "Global medical congress"
+                    },
+                    "2028_2029": {
+                        "sibos_2029": "12,000 delegates - major financial services event",
+                        "space_research_assembly": "International space research conference (2028)",
+                        "computer_vision_conference": "Tech conference (2029)"
+                    }
+                },
+                "corporate_incentives": {
+                    "africa_energy_forum": "2,000 delegates (2026)",
+                    "herbalife_incentive": "2,400 delegates",
+                    "planisware_incentive": "1,300 delegates",
+                    "forever_living_rally": "Global corporate event (2026)"
+                },
+                "infrastructure": {
+                    "dubai_world_trade_centre": "Regional MICE hub with world-class facilities",
+                    "expo_city": "Legacy venue from Expo 2020 with massive capacity",
+                    "coca_cola_arena": "Major events and entertainment venue",
+                    "dubai_association_centre": "Supporting business events ecosystem"
+                },
+                "market_position": {
+                    "global_ranking": "#1 globally for association meeting attendance",
+                    "2024_performance": "437 successful bids (20% increase YoY)",
+                    "regional_market": "$53.63B (2022) → $76.67B (2028) - 6.1% annual growth",
+                    "strategic_alignment": "Supporting Dubai Economic Agenda D33"
+                }
+            },
+            "accessibility_services": {
+                "overview": "Dubai uses 'People of Determination' terminology and leads globally in accessibility for travelers with disabilities",
+                "transportation": {
+                    "specialized_taxis": {
+                        "service": "24/7 People of Determination Taxi with wheelchair-accessible vehicles",
+                        "booking": "DTC App, +971 4 208 0190, 80088088, Bolt platform",
+                        "discount": "50% off with Sanad Tourist Card",
+                        "features": "Wheelchair lifts, space for 2 wheelchairs, companion seating, trained drivers"
+                    },
+                    "public_transport": {
+                        "metro": "Wheelchair spaces, tactile guidance, audio/visual alerts for all disabilities",
+                        "buses": "Accommodates up to 2 wheelchairs, accessible design",
+                        "water_transport": "Wheelchair ramps on ferries, assistance at marine stations",
+                        "free_travel": "NOL card holders get free metro and bus travel"
+                    }
+                },
+                "airport_services": {
+                    "dxb_enhancements": "520+ hearing loops installed (world's largest airport deployment)",
+                    "available_services": [
+                        "Priority drop-off zones and dedicated check-in",
+                        "Wheelchair services and immigration assistance",
+                        "Complimentary parking for People of Determination",
+                        "Visual/hearing impairment support",
+                        "Autism and hidden disability assistance",
+                        "Continuous supervision available"
+                    ],
+                    "emirates_innovations": {
+                        "be_my_eyes_app": "First airline globally to offer this visual assistance service",
+                        "vr_airport_tours": "Virtual reality tours for trip preparation",
+                        "sign_language_robot": "Automated sign language assistance",
+                        "sensory_guides": "For neurodivergent travelers at Terminal 3",
+                        "wheelchair_protection": "Advanced wheelchair protection devices"
+                    }
+                },
+                "sanad_tourist_card": {
+                    "application": "Digital through Dubai Now app (24-hour processing)",
+                    "requirements": "UAE PASS account + medical documentation",
+                    "benefits": [
+                        "Exclusive discounts at attractions, restaurants, retail",
+                        "Seamless city-wide access",
+                        "Available for tourists, residents, and citizens"
+                    ]
+                },
+                "infrastructure": {
+                    "hotels": "Roll-in showers, step-free access, spacious accommodations widely available",
+                    "attractions": "Many provide specialized services and accessibility features",
+                    "public_spaces": "Accessible parking, walkways, building entrances throughout city",
+                    "legal_framework": "Law No. 3 of 2022 ensuring rights of People of Determination"
+                },
+                "contact_information": {
+                    "pod_taxi": "+971 4 208 0190 / 80088088 (24/7 booking, 50% discount with Sanad)",
+                    "mobility_services": "+971 4 898 0300 (equipment rentals, accessibility solutions)",
+                    "dtc_customer_service": "8009090 (general taxi inquiries)",
+                    "tourism_info": "Visit Dubai website for comprehensive accessibility guides"
+                }
+            },
+            "michelin_fine_dining_2025": {
+                "overview": "Dubai achieved culinary milestone in 2025 with first-ever three Michelin star restaurants",
+                "three_star_restaurants": {
+                    "tresind_studio": {
+                        "location": "St. Regis Gardens, The Palm Jumeirah",
+                        "chef": "Himanshu Saini",
+                        "cuisine": "Modern Indian",
+                        "historic_achievement": "First Indian restaurant in the world to earn three Michelin stars",
+                        "world_ranking": "#11 on The World's 50 Best Restaurants 2024",
+                        "dining_experience": "Immersive Indian concept, 60% vegetarian menu option, philosophy: 'Atithi Devo Bhava' (Guest Is God)",
+                        "awards": "Winner of 'The Art of Hospitality' award at MENA's 50 Best Restaurants 2022"
+                    },
+                    "fzn_by_bjorn_frantzen": {
+                        "location": "Atlantis The Palm, Crescent Road",
+                        "chef": "Björn Frantzén (Head Chef: Torsten Vildgaard)",
+                        "cuisine": "Modern European with Scandinavian and Asian influences",
+                        "historic_achievement": "First restaurant in UAE to receive three Michelin stars",
+                        "unique_record": "Makes Björn Frantzén the only chef worldwide with three separate three-star restaurants",
+                        "dining_experience": "Intimate 27 seats, multi-stage dining from lounge to open kitchen",
+                        "pricing": {
+                            "tasting_menu": "AED 2,000",
+                            "wine_pairings": "AED 1,400-5,000",
+                            "non_alcoholic_pairing": "AED 750"
+                        }
+                    }
+                },
+                "michelin_overview_2025": {
+                    "total_recognized": "119 restaurants covering 35+ cuisine types",
+                    "star_distribution": {
+                        "3_stars": "2 restaurants (Trèsind Studio, FZN by Björn Frantzén)",
+                        "2_stars": "3 restaurants (Row on 45, Il Ristorante – Niko Romito, Stay by Yannick Alleno)",
+                        "1_star": "14 restaurants (including new additions Manāo and Jamavar)",
+                        "bib_gourmand": "22 restaurants",
+                        "green_stars": "3 restaurants (Boca, Lowe, Teible)"
+                    }
+                },
+                "emirati_cuisine": {
+                    "must_try_dishes": {
+                        "al_machboos": "Spiced rice with chicken/lamb/fish, similar to biryani with cardamom and dried limes (national dish)",
+                        "harees": "Slow-cooked wheat and meat porridge, rich texture, popular during Ramadan",
+                        "thareed": "Bread casserole with regag flatbread layered with meat/vegetable stew",
+                        "balaleet": "Sweet vermicelli noodles with omelette for breakfast",
+                        "chabab": "Cardamom pancakes",
+                        "luqaimat": "Deep-fried dough balls with date syrup or honey, especially during Ramadan"
+                    },
+                    "recommended_restaurants": "Al Fanar, SMCCU cultural meals, Al Khayma Heritage Restaurant (Bib Gourmand)"
+                },
+                "dining_customs": {
+                    "tipping": "10% customary if service not included",
+                    "ramadan_considerations": "Eating/drinking in public restricted during daylight, curtained restaurants available for tourists",
+                    "alcohol_service": "Only at licensed venues (hotels, bars, clubs), legal drinking age 21",
+                    "weekend_brunch": "Famous Friday brunch tradition with lavish buffets and drinks at hotels"
+                }
             }
         }
 
@@ -3367,7 +3584,11 @@ class DubaiKnowledge:
             "winter|coolest winter|outdoor activities|camping|hiking|cycling|seasonal|october|november|december|january": "worlds_coolest_winter_2025",
             "current price|2025 price|pricing|ticket price|admission|cost|burj khalifa price|museum future price|desert safari price": "attractions",
             "miracle garden|flower garden|flowers|butterfly garden|topiary|disney characters|seasonal garden|guinness world record": "attractions",
-            "desert conservation|arabian oryx|wildlife|conservation reserve|nature reserve|al maha|eco tourism|desert wildlife": "attractions"
+            "desert conservation|arabian oryx|wildlife|conservation reserve|nature reserve|al maha|eco tourism|desert wildlife": "attractions",
+            "medical tourism|health tourism|healthcare|dental|dentistry|dermatology|gynecology|ivf|fertility|cosmetic surgery|medical facilities": "medical_tourism_2023",
+            "business events|mice|meetings|conferences|exhibitions|conventions|corporate events|incentives|trade shows|business tourism": "business_events_mice_2025",
+            "accessibility|disability|wheelchair|people of determination|special needs|accessible taxi|sanad card|hearing loops": "accessibility_services",
+            "michelin|michelin star|fine dining|tresind studio|fzn|bjorn frantzen|three star|emirati cuisine|al machboos|luqaimat": "michelin_fine_dining_2025"
         }
         
         # Find matching sections
