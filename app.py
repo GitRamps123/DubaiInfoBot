@@ -23,20 +23,23 @@ def get_dubai_agent():
 def get_location_service():
     return LocationService()
 
-def add_hotel_affiliate_link(response, user_query):
-    """Add affiliate link for hotel-related queries"""
+def add_hotel_affiliate_link(response, user_query, message_id=None):
+    """Add affiliate link for hotel-related queries - only once per response"""
     # Check if affiliates are enabled
     enable_affiliates = os.environ.get("ENABLE_AFFILIATES", "false").lower() == "true"
     if not enable_affiliates:
+        print(f"DEBUG: Affiliates disabled, skipping for query: {user_query}")
         return response
     
     # Get affiliate URL
     hotels_affiliate_url = os.environ.get("HOTELS_AFFILIATE_URL")
     if not hotels_affiliate_url:
+        print(f"DEBUG: No affiliate URL configured, skipping for query: {user_query}")
         return response
     
     # Check if response already contains the affiliate link to avoid duplication
-    if "See Dubai hotel deals on Hotels.com" in response:
+    if "See Dubai hotel deals on Hotels.com" in response or "dpbolvw.net" in response:
+        print(f"DEBUG: Affiliate link already present in response, skipping for query: {user_query}")
         return response
     
     # Hotel intent detection - case insensitive regex
@@ -45,6 +48,9 @@ def add_hotel_affiliate_link(response, user_query):
         # Append affiliate link with proper formatting
         affiliate_cta = f"\n\n🏨 Need a place to stay? [See Dubai hotel deals on Hotels.com]({hotels_affiliate_url})\n*Your booking supports our Dubai AI Visitor Agent, at no cost to you.*"
         response += affiliate_cta
+        print(f"DEBUG: Added affiliate link to response for query: {user_query}")
+    else:
+        print(f"DEBUG: No hotel intent detected for query: {user_query}")
     
     return response
 
@@ -86,6 +92,9 @@ if 'user_location' not in st.session_state:
 
 if 'location_context' not in st.session_state:
     st.session_state.location_context = ""
+
+if 'affiliate_added_messages' not in st.session_state:
+    st.session_state.affiliate_added_messages = set()
 
 # Header
 st.title("🌆 Visit Dubai AI Agent")
