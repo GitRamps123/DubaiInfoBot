@@ -25,32 +25,42 @@ def get_location_service():
 
 def add_hotel_affiliate_link(response, user_query, message_id=None):
     """Add affiliate link for hotel-related queries - only once per response"""
-    # Check if affiliates are enabled
-    enable_affiliates = os.environ.get("ENABLE_AFFILIATES", "false").lower() == "true"
+    query_hash = str(hash(user_query))[:8]
+    print(f"DEBUG-AFFILIATE: ENTRY for query hash {query_hash}: '{user_query[:50]}...'", flush=True)
+    
+    # Check if affiliates are enabled - accept multiple truthy values
+    enable_affiliates_raw = os.environ.get("ENABLE_AFFILIATES", "false")
+    enable_affiliates = enable_affiliates_raw.lower() in {"true", "1", "yes", "on"}
+    print(f"DEBUG-AFFILIATE: ENABLE_AFFILIATES='{enable_affiliates_raw}' -> {enable_affiliates}", flush=True)
+    
     if not enable_affiliates:
-        print(f"DEBUG: Affiliates disabled, skipping for query: {user_query}")
+        print(f"DEBUG-AFFILIATE: Affiliates disabled, skipping for query hash {query_hash}", flush=True)
         return response
     
-    # Get affiliate URL
-    hotels_affiliate_url = os.environ.get("HOTELS_AFFILIATE_URL")
-    if not hotels_affiliate_url:
-        print(f"DEBUG: No affiliate URL configured, skipping for query: {user_query}")
+    # Get affiliate URL and validate it's properly configured
+    hotels_affiliate_url = os.environ.get("HOTELS_AFFILIATE_URL", "").strip()
+    url_configured = bool(hotels_affiliate_url and hotels_affiliate_url.startswith("http"))
+    print(f"DEBUG-AFFILIATE: URL configured: {url_configured}", flush=True)
+    
+    if not url_configured:
+        print(f"DEBUG-AFFILIATE: No valid affiliate URL configured, skipping for query hash {query_hash}", flush=True)
         return response
     
-    # Check if response already contains the affiliate link to avoid duplication
-    if "See Dubai hotel deals on Hotels.com" in response or "dpbolvw.net" in response:
-        print(f"DEBUG: Affiliate link already present in response, skipping for query: {user_query}")
+    # Check if response already contains the actual affiliate URL to avoid duplication
+    if hotels_affiliate_url in response:
+        print(f"DEBUG-AFFILIATE: Affiliate URL already present in response, skipping for query hash {query_hash}", flush=True)
         return response
     
     # Hotel intent detection - case insensitive regex
     hotel_pattern = r'\b(hotel|hotels|accommodation|stay|where to stay|book a hotel)\b'
-    if re.search(hotel_pattern, user_query, re.IGNORECASE):
+    intent_detected = bool(re.search(hotel_pattern, user_query, re.IGNORECASE))
+    print(f"DEBUG-AFFILIATE: Hotel intent detected: {intent_detected} for query hash {query_hash}", flush=True)
+    
+    if intent_detected:
         # Append affiliate link with proper formatting
         affiliate_cta = f"\n\n🏨 Need a place to stay? [See Dubai hotel deals on Hotels.com]({hotels_affiliate_url})\n*Your booking supports our Dubai AI Visitor Agent, at no cost to you.*"
         response += affiliate_cta
-        print(f"DEBUG: Added affiliate link to response for query: {user_query}")
-    else:
-        print(f"DEBUG: No hotel intent detected for query: {user_query}")
+        print(f"DEBUG-AFFILIATE: Added affiliate link to response for query hash {query_hash}", flush=True)
     
     return response
 
@@ -95,6 +105,13 @@ if 'location_context' not in st.session_state:
 
 if 'affiliate_added_messages' not in st.session_state:
     st.session_state.affiliate_added_messages = set()
+
+# Startup environment logging (only once)
+if 'startup_logged' not in st.session_state:
+    enable_affiliates_raw = os.environ.get("ENABLE_AFFILIATES", "NOT_SET")
+    hotels_url_exists = bool(os.environ.get("HOTELS_AFFILIATE_URL", "").strip())
+    print(f"DEBUG-STARTUP: ENABLE_AFFILIATES='{enable_affiliates_raw}', HOTELS_URL_EXISTS={hotels_url_exists}", flush=True)
+    st.session_state.startup_logged = True
 
 # Header
 st.title("🌆 Visit Dubai AI Agent")
