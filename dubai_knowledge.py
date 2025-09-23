@@ -3661,7 +3661,7 @@ class DubaiKnowledge:
         
         # Map query keywords to knowledge sections
         keyword_mapping = {
-            "food|dining|restaurant|eat": "dining",
+            "food|dining|restaurant|eat|restaurants|indian food|pakistani food|biryani|al ibrahimi|biryani pot|gazebo|kamat|indian restaurant|pakistani restaurant|deira restaurant|curry|tandoor": "dining",
             "shop|mall|buy|souk": "shopping", 
             "transport|metro|taxi|bus|drive": "transportation",
             "hospital|doctor|health|medical": "healthcare",
