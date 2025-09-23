@@ -3,6 +3,8 @@ from dubai_agent import DubaiAgent
 from location_service import LocationService
 import streamlit.components.v1 as components
 import json
+import os
+import re
 
 # Configure page
 st.set_page_config(
@@ -20,6 +22,31 @@ def get_dubai_agent():
 @st.cache_resource
 def get_location_service():
     return LocationService()
+
+def add_hotel_affiliate_link(response, user_query):
+    """Add affiliate link for hotel-related queries"""
+    # Check if affiliates are enabled
+    enable_affiliates = os.environ.get("ENABLE_AFFILIATES", "false").lower() == "true"
+    if not enable_affiliates:
+        return response
+    
+    # Get affiliate URL
+    hotels_affiliate_url = os.environ.get("HOTELS_AFFILIATE_URL")
+    if not hotels_affiliate_url:
+        return response
+    
+    # Check if response already contains the affiliate link to avoid duplication
+    if "See Dubai hotel deals on Hotels.com" in response:
+        return response
+    
+    # Hotel intent detection - case insensitive regex
+    hotel_pattern = r'\b(hotel|hotels|accommodation|stay|where to stay|book a hotel)\b'
+    if re.search(hotel_pattern, user_query, re.IGNORECASE):
+        # Append affiliate link with proper formatting
+        affiliate_cta = f"\n\n🏨 Need a place to stay? [See Dubai hotel deals on Hotels.com]({hotels_affiliate_url})\n*Your booking supports our Dubai AI Visitor Agent, at no cost to you.*"
+        response += affiliate_cta
+    
+    return response
 
 def display_long_response(content, max_chunk_size=100):
     """BULLETPROOF single-display solution for custom domain compatibility"""
@@ -231,6 +258,9 @@ with tab1:
                 }
                 response = dubai_agent.get_response(query, context)
                 
+                # Add hotel affiliate link if applicable
+                response = add_hotel_affiliate_link(response, query)
+                
                 # Debug logging for response length
                 response_length = len(response) if response else 0
                 print(f"DEBUG: Quick Action Response length: {response_length} characters")
@@ -276,6 +306,9 @@ with tab1:
                 
                 # Get response
                 response = dubai_agent.get_response(full_prompt, context)
+                
+                # Add hotel affiliate link if applicable
+                response = add_hotel_affiliate_link(response, prompt)
                 
                 # Debug logging for response length
                 response_length = len(response) if response else 0
