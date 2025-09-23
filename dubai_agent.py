@@ -356,29 +356,12 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
         if cache_key in self.response_cache:
             return self.response_cache[cache_key]
         
-        # Quick Dubai-related check (simplified for performance)
-        query_lower = user_query.lower()
-        dubai_keywords = [
-            'dubai', 'uae', 'emirates', 'itinerary', 'trip', 'plan', 'visit', 'travel', 
-            'attractions', 'restaurant', 'shopping', 'transport',
-            # Accommodation keywords
-            'hotel', 'hotels', 'resort', 'resorts', 'accommodation', 'stay', 'staying',
-            # Dubai area names
-            'jumeirah', 'jumeriah', 'downtown', 'marina', 'jbr', 'deira', 'bur dubai',
-            'difc', 'business bay', 'palm jumeirah', 'creek', 'souk', 'burj khalifa',
-            'burj al arab', 'mall', 'airport', 'metro', 'taxi', 'emirate',
-            # Travel requirements and services
-            'insurance', 'visa', 'passport', 'requirements', 'documents', 'entry',
-            'currency', 'exchange', 'money', 'cost', 'price', 'budget', 'weather',
-            'climate', 'season', 'temperature', 'safety', 'emergency', 'health',
-            'vaccination', 'medical', 'customs', 'duties', 'taxes'
-        ]
-        is_dubai_related = any(keyword in query_lower for keyword in dubai_keywords)
-        
-        if not is_dubai_related:
+        # Use comprehensive Dubai-related check with context awareness
+        if not self.is_dubai_related_with_context(user_query, context):
             return "I'm the Visit Dubai AI Agent, specialized in helping with Dubai Travel & Tourism related information only. How can I assist you with something about Dubai today? 🌆"
         
         # Use enhanced knowledge base for all queries
+        query_lower = user_query.lower()
         is_complex_query = any(word in query_lower for word in ['itinerary', 'plan', 'days', 'trip', 'schedule'])
         
         try:

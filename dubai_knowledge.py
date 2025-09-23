@@ -3588,7 +3588,8 @@ class DubaiKnowledge:
             "medical tourism|health tourism|healthcare|dental|dentistry|dermatology|gynecology|ivf|fertility|cosmetic surgery|medical facilities": "medical_tourism_2023",
             "business events|mice|meetings|conferences|exhibitions|conventions|corporate events|incentives|trade shows|business tourism": "business_events_mice_2025",
             "accessibility|disability|wheelchair|people of determination|special needs|accessible taxi|sanad card|hearing loops": "accessibility_services",
-            "michelin|michelin star|fine dining|tresind studio|fzn|bjorn frantzen|three star|emirati cuisine|al machboos|luqaimat": "michelin_fine_dining_2025"
+            "michelin|michelin star|fine dining|tresind studio|fzn|bjorn frantzen|three star": "michelin_fine_dining_2025",
+            "emirati cuisine|traditional emirati|local dishes|emirati dishes|al machboos|luqaimat|thareed|balaleet|harees|traditional food|local food|emirati food": "michelin_fine_dining_2025"
         }
         
         # Find matching sections
