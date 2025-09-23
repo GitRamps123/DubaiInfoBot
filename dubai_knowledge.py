@@ -11,6 +11,112 @@ class DubaiKnowledge:
                     "european": ["La Petite Maison", "Ossiano", "Nathan Outlaw"],
                     "international": ["Atmosphere", "Burj Al Arab restaurants", "DIFC restaurants"]
                 },
+                "detailed_restaurants": {
+                    "indian_pakistani": {
+                        "al_ibrahimi_restaurant": {
+                            "name": "Al Ibrahimi Restaurant",
+                            "location": "Deira, near Gold Souk",
+                            "address": "Al Sabkha Road, Deira, Dubai",
+                            "cuisine": "Pakistani/Indian",
+                            "specialties": ["Flavorful biryani", "Traditional curries", "Tandoor dishes"],
+                            "price_range": "Affordable (AED 25-60 per person)",
+                            "contact": "+971 4 226 1119",
+                            "website": "www.alibrahimirestaurant.ae",
+                            "hours": "Daily 12:00 PM - 12:00 AM",
+                            "highlights": "Known for authentic flavors and generous portions"
+                        },
+                        "biryani_pot": {
+                            "name": "Biryani Pot",
+                            "location": "Multiple locations (Dubai Marina, Jumeirah)",
+                            "address": "Marina Walk, Dubai Marina & Beach Road, Jumeirah",
+                            "cuisine": "Indian",
+                            "specialties": ["Hyderabadi biryani", "Dum biryani", "Lucknowi biryani"],
+                            "price_range": "Moderate (AED 45-85 per person)",
+                            "contact": "+971 4 425 7373",
+                            "website": "www.biryanipot.com",
+                            "hours": "Daily 12:00 PM - 1:00 AM",
+                            "highlights": "Specializes in various types of authentic Indian biryani"
+                        },
+                        "gazebo_restaurant": {
+                            "name": "Gazebo Restaurant",
+                            "location": "Multiple locations (JLT, Karama, Sharjah)",
+                            "address": "Cluster R, JLT & Al Karama Shopping Complex",
+                            "cuisine": "Pakistani/North Indian",
+                            "specialties": ["Seekh kebabs", "Karahi dishes", "Fresh naan"],
+                            "price_range": "Affordable (AED 30-70 per person)",
+                            "contact": "+971 4 427 4224",
+                            "website": "www.gazebogroup.com",
+                            "hours": "Daily 12:00 PM - 2:00 AM",
+                            "highlights": "Famous for authentic Pakistani flavors and live cooking"
+                        },
+                        "kamat_restaurant": {
+                            "name": "Kamat Restaurant",
+                            "location": "Multiple locations (Karama, Bur Dubai)",
+                            "address": "Al Karama Shopping Complex, Street 18A",
+                            "cuisine": "South Indian",
+                            "specialties": ["Dosas", "Idli", "Vegetarian thalis"],
+                            "price_range": "Budget (AED 15-40 per person)",
+                            "contact": "+971 4 396 4647",
+                            "website": "www.kamathotels.com",
+                            "hours": "Daily 6:00 AM - 11:00 PM",
+                            "highlights": "Popular for authentic South Indian breakfast and vegetarian meals"
+                        }
+                    },
+                    "arabic_emirati": {
+                        "al_fanar": {
+                            "name": "Al Fanar Restaurant & Cafe",
+                            "location": "Multiple locations (Dubai Festival City, JBR)",
+                            "address": "Dubai Festival City Mall & JBR The Walk",
+                            "cuisine": "Traditional Emirati",
+                            "specialties": ["Al Machboos", "Luqaimat", "Traditional Arabic coffee"],
+                            "price_range": "Moderate (AED 60-120 per person)",
+                            "contact": "+971 4 232 8884",
+                            "website": "www.alfanarrestaurant.com",
+                            "hours": "Daily 8:00 AM - 12:00 AM",
+                            "highlights": "Authentic Emirati cuisine in traditional setting"
+                        },
+                        "al_khayma_heritage_restaurant": {
+                            "name": "Al Khayma Heritage Restaurant",
+                            "location": "Al Seef, Dubai Creek",
+                            "address": "Al Seef Heritage District, Bur Dubai",
+                            "cuisine": "Traditional Emirati & Arabic",
+                            "specialties": ["Traditional majlis dining", "Emirati breakfast", "Arabic mezze"],
+                            "price_range": "Moderate (AED 80-150 per person)",
+                            "contact": "+971 4 359 9292",
+                            "website": "www.alkhaymarestaurant.ae",
+                            "hours": "Daily 7:00 AM - 11:00 PM",
+                            "highlights": "Michelin Bib Gourmand, authentic heritage atmosphere"
+                        }
+                    },
+                    "fine_dining": {
+                        "tresind_studio": {
+                            "name": "Trèsind Studio",
+                            "location": "St. Regis Gardens, The Palm Jumeirah",
+                            "address": "The St. Regis Gardens, Palm Jumeirah",
+                            "cuisine": "Modern Indian",
+                            "specialties": ["Progressive Indian cuisine", "Tasting menu", "60% vegetarian options"],
+                            "price_range": "Ultra-luxury (AED 800+ per person)",
+                            "contact": "+971 4 571 8888",
+                            "website": "www.tresind.com",
+                            "reservations": "reservations@tresind.com",
+                            "hours": "Tuesday-Sunday 7:00 PM - 12:00 AM (Closed Mondays)",
+                            "highlights": "3 Michelin stars, #11 World's 50 Best Restaurants 2024"
+                        },
+                        "fzn_restaurant": {
+                            "name": "FZN by Björn Frantzén",
+                            "location": "Atlantis The Palm",
+                            "address": "Atlantis The Palm, Crescent Road, Palm Jumeirah",
+                            "cuisine": "Modern European with Scandinavian influences",
+                            "specialties": ["Multi-stage dining experience", "Innovative Nordic cuisine"],
+                            "price_range": "Ultra-luxury (AED 2000+ tasting menu)",
+                            "contact": "+971 4 426 1000",
+                            "website": "www.atlantis.com/dubai/dining/fzn",
+                            "reservations": "dining.reservations@atlantis.com",
+                            "hours": "Tuesday-Saturday 6:30 PM - 11:00 PM (Closed Sunday-Monday)",
+                            "highlights": "3 Michelin stars, intimate 27-seat restaurant"
+                        }
+                    }
+                },
                 "price_ranges": {
                     "street_food": "AED 15-30 (shawarma, falafel, local snacks)",
                     "casual_dining": "AED 50-100 (mall restaurants, cafes)",
