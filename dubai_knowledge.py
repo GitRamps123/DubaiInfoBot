@@ -115,6 +115,73 @@ class DubaiKnowledge:
                             "hours": "Tuesday-Saturday 6:30 PM - 11:00 PM (Closed Sunday-Monday)",
                             "highlights": "3 Michelin stars, intimate 27-seat restaurant"
                         }
+                    },
+                    "nightlife_venues": {
+                        "soho_garden": {
+                            "name": "Soho Garden",
+                            "location": "Near the Meydan Racecourse",
+                            "address": "Meydan Road, Nad Al Sheba, Dubai",
+                            "vibe": "A blend of indoor and outdoor spaces with a lively atmosphere",
+                            "highlights": "Offers a variety of music genres and a vibrant crowd, perfect for couples looking to dance and socialize",
+                            "contact": "+971 4 317 3999",
+                            "website": "www.sohogardendubai.com",
+                            "hours": "Thursday-Saturday 9:00 PM - 3:00 AM",
+                            "reservations": "Suggested for weekends",
+                            "dress_code": "Smart casual to elegant",
+                            "age_requirement": "21+"
+                        },
+                        "ce_la_vie": {
+                            "name": "CÉ LA VIE",
+                            "location": "Address Sky View Hotel",
+                            "address": "54th Floor, Address Sky View, Dubai",
+                            "vibe": "Chic rooftop venue with a stunning view of the Burj Khalifa",
+                            "highlights": "Great for cocktails and enjoying the city skyline, sophisticated atmosphere",
+                            "contact": "+971 4 873 8998",
+                            "website": "www.cellavierooftop.com",
+                            "hours": "Daily 5:00 PM - 2:00 AM",
+                            "reservations": "Highly recommended due to its popularity",
+                            "dress_code": "Smart casual, no shorts or flip-flops",
+                            "age_requirement": "21+"
+                        },
+                        "zero_gravity": {
+                            "name": "Zero Gravity",
+                            "location": "Dubai Marina",
+                            "address": "Dubai Marina Beach, Dubai",
+                            "vibe": "Beach club and nightclub with pool and sea views",
+                            "highlights": "Beach parties, pool events, international DJs, sunset views",
+                            "contact": "+971 4 399 0009",
+                            "website": "www.0-gravity.ae",
+                            "hours": "Daily 10:00 AM - 2:00 AM",
+                            "reservations": "Required for VIP areas and events",
+                            "dress_code": "Beach casual during day, smart casual at night",
+                            "age_requirement": "21+"
+                        },
+                        "white_dubai": {
+                            "name": "White Dubai",
+                            "location": "Meydan Racecourse",
+                            "address": "Meydan Hotel, Nad Al Sheba, Dubai",
+                            "vibe": "Premium rooftop nightclub with panoramic city views",
+                            "highlights": "World-class DJs, exclusive parties, stunning rooftop setting",
+                            "contact": "+971 4 381 4555",
+                            "website": "www.whitedubai.com",
+                            "hours": "Thursday-Saturday 10:00 PM - 4:00 AM",
+                            "reservations": "Essential, especially for VIP tables",
+                            "dress_code": "Upscale dress code strictly enforced",
+                            "age_requirement": "21+"
+                        },
+                        "skybar": {
+                            "name": "SkyBar",
+                            "location": "Four Points by Sheraton Downtown Dubai",
+                            "address": "Sheikh Zayed Road, Downtown Dubai",
+                            "vibe": "Casual rooftop bar with Burj Khalifa views",
+                            "highlights": "Affordable drinks, great views, relaxed atmosphere",
+                            "contact": "+971 4 438 0000",
+                            "website": "www.marriott.com",
+                            "hours": "Daily 5:00 PM - 2:00 AM",
+                            "reservations": "Recommended for weekends",
+                            "dress_code": "Smart casual",
+                            "age_requirement": "21+"
+                        }
                     }
                 },
                 "price_ranges": {
@@ -3661,7 +3728,7 @@ class DubaiKnowledge:
         
         # Map query keywords to knowledge sections
         keyword_mapping = {
-            "food|dining|restaurant|eat|restaurants|indian food|pakistani food|biryani|al ibrahimi|biryani pot|gazebo|kamat|indian restaurant|pakistani restaurant|deira restaurant|curry|tandoor": "dining",
+            "food|dining|restaurant|eat|restaurants|indian food|pakistani food|biryani|al ibrahimi|biryani pot|gazebo|kamat|indian restaurant|pakistani restaurant|deira restaurant|curry|tandoor|nightlife|club|bar|soho garden|soho|ce la vie|cé la vie|skybar|zero gravity|white dubai|rooftop|lounge|party|dance": "dining",
             "shop|mall|buy|souk": "shopping", 
             "transport|metro|taxi|bus|drive": "transportation",
             "hospital|doctor|health|medical": "healthcare",
