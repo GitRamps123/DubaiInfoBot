@@ -179,6 +179,9 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
             'rooftop', 'lounge', 'pub', 'disco', 'events', 'alcohol', 'drink',
             'drinks', 'cocktail', 'cocktails', 'wine', 'beer', 'spirits',
             'brunch', 'brunches', 'friday brunch', 'weekend brunch',
+            'soho garden', 'soho', 'ce la vie', 'cé la vie', 'skybar', 'zero gravity',
+            'white dubai', 'atmosphere bar', 'buddha bar', 'penthouse', 'cavalli lounge',
+            'mint leaf', 'observatory bar', 'eve', 'drai\'s', 'aer', 'blu sky',
             
             # Celebrations and festivals
             'new year', 'celebration', 'fireworks', 'festival', 'holidays',
@@ -330,6 +333,11 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
                         'the first', 'the second', 'the third', 'number 1', 'number 2', 'number 3',
                         '1', '2', '3', 'first one', 'second one', 'third one',
                         'option 1', 'option 2', 'option 3',
+                        # Venue-specific follow-ups
+                        'more on', 'more about', 'tell me about', 'info on', 'details about',
+                        'soho garden', 'soho', 'ce la vie', 'cé la vie', 'skybar', 'zero gravity',
+                        'white dubai', 'atmosphere', 'buddha bar', 'penthouse', 'observatory',
+                        'eve', 'aer', 'blu sky', 'mint leaf', 'cavalli', 'drai\'s',
                         # Naming and terminology questions
                         'what is called', 'what are called', 'what is it called', 'what are they called',
                         'called what', 'names of', 'name of', 'what name', 'whats the name',
