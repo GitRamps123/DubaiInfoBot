@@ -132,36 +132,33 @@ with tab1:
         
         if enable_affiliates:
             st.markdown("Find the best deals for your Dubai trip!")
+            st.markdown("")
             
-            # Hotels CTA block
+            # Hotels section
             hotels_affiliate_url = os.environ.get("HOTELS_AFFILIATE_URL", "").strip()
             if hotels_affiliate_url and hotels_affiliate_url.startswith("http"):
-                st.markdown("### 🏨 Hotels")
+                st.markdown("**🏨 Hotels**")
                 st.markdown(f"[Find Dubai Hotels on Hotels.com]({hotels_affiliate_url})")
                 st.markdown("*Compare prices and book your perfect stay*")
-                st.caption("*Booking supports our Dubai AI Visitor Agent, at no cost to you.*")
-                st.markdown("---")
+                st.markdown("")
             
-            # Orbitz CTA block
+            # Travel Packages section
             orbitz_affiliate_url = "https://www.anrdoezrs.net/click-101545352-12839417"
-            st.markdown("### 🗺️ Travel Packages")
+            st.markdown("**🗺️ Travel Packages**")
             st.markdown(f"[Book Dubai Travel on Orbitz]({orbitz_affiliate_url})")
             st.markdown("*Complete travel packages with flights + hotels*")
+            st.markdown("")
+            
+            # Flights section
+            flight_network_url = "https://www.kqzyfj.com/click-101545352-17112385"
+            st.markdown("**✈️ Flights**")
+            st.markdown(f"[Save up to 60% on flights]({flight_network_url})")
+            st.markdown("*Search and compare flight deals*")
+            st.markdown("")
+            
+            # Consolidated disclosure
             st.caption("*Booking supports our Dubai AI Visitor Agent, at no cost to you.*")
             st.markdown("---")
-            
-            # Flights CTA block - placeholder for future implementation
-            flights_affiliate_url = os.environ.get("FLIGHTS_AFFILIATE_URL", "").strip()
-            if flights_affiliate_url and flights_affiliate_url.startswith("http"):
-                st.markdown("### ✈️ Flights")
-                st.markdown(f"[Find Flights to Dubai]({flights_affiliate_url})")
-                st.markdown("*Search and compare flight deals*")
-                st.caption("*Booking supports our Dubai AI Visitor Agent, at no cost to you.*")
-                st.markdown("---")
-            else:
-                st.markdown("### ✈️ Flights")
-                st.markdown("Flight booking links coming soon!")
-                st.markdown("---")
                 
         else:
             st.info("Affiliate recommendations are currently disabled.")
