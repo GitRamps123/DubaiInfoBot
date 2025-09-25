@@ -122,141 +122,66 @@ tab1 = st.tabs(["💬 Chat Assistant"])[0]
 
 with tab1:
     # Main chat interface
-    # Sidebar for location input
+    # Sidebar for affiliate links
     with st.sidebar:
-        st.header("📍 Location Settings")
-        st.markdown("Share your location for personalized recommendations!")
+        st.header("🔗 Helpful Travel Links")
         
-        # Location input options
-        location_option = st.radio(
-            "How would you like to share your location?",
-            ["Use My Current Location", "Manual Entry", "Popular Areas", "No Location"]
-        )
+        # Check if affiliates are enabled
+        enable_affiliates_raw = os.environ.get("ENABLE_AFFILIATES", "false")
+        enable_affiliates = enable_affiliates_raw.lower() in {"true", "1", "yes", "on"}
         
-        if location_option == "Use My Current Location":
-            st.info("📱 **GPS Location Detection**")
-            st.markdown("Share your coordinates to get location-aware recommendations!")
+        if enable_affiliates:
+            st.markdown("Find the best deals for your Dubai trip!")
             
-            # Manual coordinate input with smart detection
-            st.markdown("**Enter your GPS coordinates:**")
-            col1, col2 = st.columns(2)
-            with col1:
-                user_lat = st.number_input(
-                    "Latitude", 
-                    value=None,
-                    placeholder="25.2048",
-                    format="%.6f", 
-                    key="user_lat",
-                    help="Your current latitude"
-                )
-            with col2:
-                user_lng = st.number_input(
-                    "Longitude", 
-                    value=None,
-                    placeholder="55.2708",
-                    format="%.6f", 
-                    key="user_lng",
-                    help="Your current longitude"
-                )
+            # Hotels CTA block
+            hotels_affiliate_url = os.environ.get("HOTELS_AFFILIATE_URL", "").strip()
+            if hotels_affiliate_url and hotels_affiliate_url.startswith("http"):
+                st.markdown("### 🏨 Hotels")
+                st.markdown(f"[Find Dubai Hotels on Hotels.com]({hotels_affiliate_url})")
+                st.markdown("*Compare prices and book your perfect stay*")
+                st.caption("*Booking supports our Dubai AI Visitor Agent, at no cost to you.*")
+                st.markdown("---")
             
-            if st.button("📍 Set My Location", type="primary") and user_lat and user_lng:
-                location_service = get_location_service()
-                result = location_service.process_gps_location(user_lat, user_lng)
+            # Flights CTA block - placeholder for future implementation
+            flights_affiliate_url = os.environ.get("FLIGHTS_AFFILIATE_URL", "").strip()
+            if flights_affiliate_url and flights_affiliate_url.startswith("http"):
+                st.markdown("### ✈️ Flights")
+                st.markdown(f"[Find Flights to Dubai]({flights_affiliate_url})")
+                st.markdown("*Search and compare flight deals*")
+                st.caption("*Booking supports our Dubai AI Visitor Agent, at no cost to you.*")
+                st.markdown("---")
+            else:
+                st.markdown("### ✈️ Flights")
+                st.markdown("Flight booking links coming soon!")
+                st.markdown("---")
                 
-                if result["success"]:
-                    area_name = result["area"].replace('_', ' ').title()
-                    st.session_state.user_location = area_name
-                    st.session_state.location_context = f"near {area_name}"
-                    distance = result.get("distance_to_center", 0)
-                    st.success(f"📍 Location detected: {area_name} (≈{distance:.1f}km from Dubai center)")
-                    st.rerun()
-                else:
-                    st.error(f"⚠️ {result['error']}")
-                    if result["status"] == "outside_uae":
-                        st.info("💡 You can still use this assistant to plan your Dubai trip!")
-                    elif result["status"] == "outside_dubai":
-                        st.info("💡 Providing general Dubai information for your visit!")
-            
-            # Browser geolocation instructions
-            with st.expander("🔍 How to get your GPS coordinates"):
-                st.markdown("""
-                **On Mobile:**
-                - iPhone: Settings → Privacy & Security → Location Services → Enable
-                - Android: Settings → Location → Turn on location
-                - Open Google Maps, tap blue dot, coordinates shown at bottom
-                
-                **On Desktop:**
-                - Open Google Maps at maps.google.com
-                - Right-click your location → "What's here?"
-                - Coordinates appear at bottom of screen
-                
-                **Browser Location:**
-                - Allow location access when prompted
-                - Most browsers show coordinates in developer tools (F12)
-                """)
-            
-            st.markdown("---")
-            
-        elif location_option == "Manual Entry":
-            user_input_location = st.text_input(
-                "Enter your location in Dubai:",
-                placeholder="e.g., Downtown Dubai, Dubai Marina, JBR..."
-            )
-            if user_input_location:
-                st.session_state.user_location = user_input_location
-                st.session_state.location_context = f"near {user_input_location}"
-        
-        elif location_option == "Popular Areas":
-            popular_areas = [
-                "Select an area...",
-                "Downtown Dubai", "Dubai Marina", "Jumeirah Beach Residence (JBR)",
-                "Business Bay", "DIFC", "Dubai Mall Area", "Burj Khalifa Area",
-                "Palm Jumeirah", "Jumeirah", "Deira", "Bur Dubai", "Dubai Creek",
-                "Al Barsha", "Dubai Investment Park", "Jumeirah Lake Towers",
-                "Motor City", "Dubai Sports City", "Arabian Ranches",
-                "Dubai Silicon Oasis", "International City", "Dubai Festival City"
-            ]
-            selected_area = st.selectbox("Choose a popular area:", popular_areas)
-            if selected_area != "Select an area...":
-                st.session_state.user_location = selected_area
-                st.session_state.location_context = f"near {selected_area}"
-        
-        else:  # No Location
-            st.session_state.user_location = None
-            st.session_state.location_context = ""
-        
-        # Display current location
-        if st.session_state.user_location:
-            st.success(f"📍 Current location: {st.session_state.user_location}")
         else:
-            st.info("🌍 No specific location set")
+            st.info("Affiliate recommendations are currently disabled.")
+            st.markdown("---")
         
-        st.markdown("---")
-        
-        # Quick action buttons
+        # Quick action buttons (keeping these as they're useful for users)
         st.markdown("**🚀 Quick Actions:**")
         
         if st.button("🍽️ Find Restaurants"):
-            query = f"Show me restaurants {st.session_state.location_context or 'in Dubai'}"
+            query = "Show me restaurants in Dubai"
             st.session_state.messages.append({"role": "user", "content": query})
-            # Set a flag to process this query
             st.session_state.quick_action_query = query
             st.rerun()
         
         if st.button("🛍️ Shopping Areas"):
-            query = f"Where can I go shopping {st.session_state.location_context or 'in Dubai'}?"
+            query = "Where can I go shopping in Dubai?"
             st.session_state.messages.append({"role": "user", "content": query})
             st.session_state.quick_action_query = query
             st.rerun()
         
         if st.button("🎯 Top Attractions"):
-            query = f"What are the must-see attractions {st.session_state.location_context or 'in Dubai'}?"
+            query = "What are the must-see attractions in Dubai?"
             st.session_state.messages.append({"role": "user", "content": query})
             st.session_state.quick_action_query = query
             st.rerun()
         
         if st.button("🚇 Transport Info"):
-            query = f"How do I get around Dubai from {st.session_state.user_location or 'my location'}?"
+            query = "How do I get around Dubai?"
             st.session_state.messages.append({"role": "user", "content": query})
             st.session_state.quick_action_query = query
             st.rerun()
