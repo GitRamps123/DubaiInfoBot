@@ -58,7 +58,7 @@ def add_hotel_affiliate_link(response, user_query, message_id=None):
     
     if intent_detected:
         # Append affiliate link with proper formatting
-        affiliate_cta = f"\n\n🏨 Need a place to stay? [See Dubai hotel deals on Hotels.com]({hotels_affiliate_url})\n*Your booking supports our Dubai AI Visitor Agent, at no cost to you.*"
+        affiliate_cta = f"\n\n🏨 Need a place to stay? [See Dubai hotel deals on Hotels.com]({hotels_affiliate_url})\n*Your booking supports our Dubai Visitor AI Agent, at no cost to you.*"
         response += affiliate_cta
         print(f"DEBUG-AFFILIATE: Added affiliate link to response for query hash {query_hash}", flush=True)
     
@@ -157,7 +157,7 @@ with tab1:
             st.markdown("")
             
             # Consolidated disclosure
-            st.caption("*Booking supports our Dubai AI Visitor Agent, at no cost to you.*")
+            st.caption("*Booking supports our Dubai Visitor AI Agent, at no cost to you.*")
             st.markdown("---")
                 
         else:
