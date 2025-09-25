@@ -142,6 +142,14 @@ with tab1:
                 st.caption("*Booking supports our Dubai AI Visitor Agent, at no cost to you.*")
                 st.markdown("---")
             
+            # Orbitz CTA block
+            orbitz_affiliate_url = "https://www.anrdoezrs.net/click-101545352-12839417"
+            st.markdown("### 🗺️ Travel Packages")
+            st.markdown(f"[Book Dubai Travel on Orbitz]({orbitz_affiliate_url})")
+            st.markdown("*Complete travel packages with flights + hotels*")
+            st.caption("*Booking supports our Dubai AI Visitor Agent, at no cost to you.*")
+            st.markdown("---")
+            
             # Flights CTA block - placeholder for future implementation
             flights_affiliate_url = os.environ.get("FLIGHTS_AFFILIATE_URL", "").strip()
             if flights_affiliate_url and flights_affiliate_url.startswith("http"):
