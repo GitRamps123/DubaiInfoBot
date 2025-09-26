@@ -68,13 +68,27 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
             r'\b(travel|travell|tavel|trip|visit|flight|flights|plane|plane?\s*tickets?)\s+.*(dubai|uae|emirates)\b',
             # Additional flexible patterns for travel queries
             r'\bhow.*?(travel|travell|tavel|get|go|come|fly).*?dubai\b',
-            r'\bdubai.*?(travel|travell|tavel|trip|flight|flights|plane|visit)\b'
+            r'\bdubai.*?(travel|travell|tavel|trip|flight|flights|plane|visit)\b',
+            
+            # UAE REGIONAL ATTRACTIONS - Common Dubai visitor destinations
+            r'\b(can|could|may|might|would|should|how).*?(visit|see|go to|get to|travel to|trip to)\s*.*(louvre|louvr|louvre abu dhabi|abu dhabi louvre)\b',
+            r'\blouvre\b(?!.*paris)',  # Louvre without Paris context = Abu Dhabi Louvre  
+            r'\b(can|could|may|might|would|should|how).*?(visit|see|go to|get to|travel to|trip to)\s*.*yas island\b',
+            r'\byas island\b',
+            r'\b(ferrari world|yas waterworld|warner bros|warner brothers|yas marina|yas mall)\b',
+            r'\b(can|could|may|might|would|should|how).*?(visit|see|go to|get to|travel to|trip to)\s*.*(sheikh zayed mosque|grand mosque|white mosque)\b',
+            r'\bsheikh zayed mosque\b',
+            r'\b(can|could|may|might|would|should|how).*?(visit|see|go to|get to|travel to|trip to)\s*.*(theme park|theme parks|water park|amusement park)\b',
+            r'\b(saadiyat island|cultural district|emirates palace|qasr al hosn|al ain|hatta)\b'
         ]
         
         # Check for negative geolocation (other cities/countries explicitly mentioned)
+        # Note: Abu Dhabi is excluded from this list as it's relevant to Dubai visitors  
         negative_locations = [
-            r'\bin\s+(abu dhabi|sharjah|ajman|ras al khaimah|fujairah|umm al quwain|doha|qatar|riyadh|jeddah|saudi|london|paris|new york|mumbai|delhi|cairo|istanbul|beirut|amman|kuwait|bahrain|muscat|oman)\b',
-            r'\b(abu dhabi|sharjah|ajman|ras al khaimah|fujairah|umm al quwain|doha|qatar|riyadh|jeddah|saudi|london|paris|new york|mumbai|delhi|cairo|istanbul|beirut|amman|kuwait|bahrain|muscat|oman)\s+(taxi|airport|hotel|restaurant)\b'
+            r'\bin\s+(doha|qatar|riyadh|jeddah|saudi|london|paris|new york|mumbai|delhi|cairo|istanbul|beirut|amman|kuwait|bahrain|muscat|oman)\b',
+            r'\b(doha|qatar|riyadh|jeddah|saudi|london|paris|new york|mumbai|delhi|cairo|istanbul|beirut|amman|kuwait|bahrain|muscat|oman)\s+(taxi|airport|hotel|restaurant)\b',
+            # Specific exclusions for non-UAE regional queries  
+            r'\bin\s+(sharjah|ajman|ras al khaimah|fujairah|umm al quwain)\s+(only|specifically|not dubai|instead of dubai)\b'
         ]
         
         import re
@@ -87,7 +101,7 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
         # If query contains essential visitor patterns without other locations, treat as Dubai
         for essential_pattern in essential_patterns:
             if re.search(essential_pattern, query_lower):
-                print(f"DEBUG-DUBAI-RELATED: Pattern matched: '{essential_pattern}' for query: '{query_lower}'")
+                # Pattern matched for Dubai-related query
                 return True
         
         dubai_keywords = [
@@ -315,7 +329,6 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
         """Check if query is Dubai-related, considering conversation context"""
         # First check if the query itself is Dubai-related
         is_related = self.is_dubai_related(query)
-        print(f"DEBUG-CONTEXT: Query '{query}' is_dubai_related result: {is_related}")
         if is_related:
             return True
         
