@@ -60,8 +60,15 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
             r'\b(taxi|cab|uber|careem|bus|metro|tram|nol|rta|fare|ticket|pass|transport|rideshare|ride)\b',
             # Visitor utilities and essentials
             r'\b(sim|esim|e-sim|mobile data|wifi|currency exchange|atm|dirham|aed|tipping|dress code|ramadan|alcohol|emergency|999|998|hospital|clinic|pharmacy|visa|immigration|customs|weather|heat|plug|adapter|voltage)\b',
-            # Common visitor services
-            r'\b(airport|arrival|departure|luggage|baggage|hotel|accommodation|restaurant|food|eat|dining|shopping|buy|currency|money|exchange)\b'
+            # Common visitor services and travel queries
+            r'\b(airport|arrival|departure|luggage|baggage|hotel|accommodation|restaurant|food|eat|dining|shopping|buy|currency|money|exchange)\b',
+            # Travel to Dubai patterns (including common misspellings and flexible matching)
+            r'\b(travel|travell|tavel|travelling|traveling|travling|trip|visit|visiting|go|going|come|coming|fly|flying|flight|flights)\s+to\s+dubai\b',
+            r'\bhow\s+(do|can)\s+(i|we)\s+(travel|travell|tavel|get|go|come|fly)\s+.*?dubai\b',
+            r'\b(travel|travell|tavel|trip|visit|flight|flights|plane|plane?\s*tickets?)\s+.*(dubai|uae|emirates)\b',
+            # Additional flexible patterns for travel queries
+            r'\bhow.*?(travel|travell|tavel|get|go|come|fly).*?dubai\b',
+            r'\bdubai.*?(travel|travell|tavel|trip|flight|flights|plane|visit)\b'
         ]
         
         # Check for negative geolocation (other cities/countries explicitly mentioned)
@@ -80,6 +87,7 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
         # If query contains essential visitor patterns without other locations, treat as Dubai
         for essential_pattern in essential_patterns:
             if re.search(essential_pattern, query_lower):
+                print(f"DEBUG-DUBAI-RELATED: Pattern matched: '{essential_pattern}' for query: '{query_lower}'")
                 return True
         
         dubai_keywords = [
@@ -126,6 +134,8 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
             
             # Transportation and airport
             'rta', 'nol card', 'abra', 'water taxi', 'dubai taxi', 'taxi', 'cab', 'uber', 'careem', 'airport transfer', 'rideshare', 'ride', 'fare', 'meter',
+            # Travel and trip planning
+            'travel', 'trip', 'visit', 'journey', 'traveling', 'travelling', 'vacation', 'holiday', 'tour', 'touring', 'explore', 'exploring',
             'dxb', 'atdxb', 'at dxb', 'luggage', 'baggage', 'storage',
             'lockers', 'left luggage', 'terminal', 'departure', 'arrival',
             'flight', 'airline', 'check-in', 'boarding', 'layover',
@@ -304,16 +314,20 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
     def is_dubai_related_with_context(self, query, context=None):
         """Check if query is Dubai-related, considering conversation context"""
         # First check if the query itself is Dubai-related
-        if self.is_dubai_related(query):
+        is_related = self.is_dubai_related(query)
+        print(f"DEBUG-CONTEXT: Query '{query}' is_dubai_related result: {is_related}")
+        if is_related:
             return True
         
         # If not, check if this might be a follow-up question
         if context and context.get('chat_history'):
             recent_messages = context['chat_history'][-3:]  # Last 3 messages
+            print(f"DEBUG-CONTEXT: Checking follow-up patterns. Recent messages: {len(recent_messages)}")
             
             # Check if any recent message was Dubai-related
             for msg in recent_messages:
                 if msg.get('content') and self.is_dubai_related(msg['content']):
+                    print(f"DEBUG-CONTEXT: Found Dubai-related recent message: '{msg.get('content')}'")
                     # This appears to be a follow-up to a Dubai conversation
                     # Check if the current query is a typical follow-up pattern
                     follow_up_patterns = [
@@ -357,8 +371,10 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
                     
                     query_lower = query.lower()
                     if any(pattern in query_lower for pattern in follow_up_patterns):
+                        print(f"DEBUG-CONTEXT: Found follow-up pattern match for: '{query}'")
                         return True
         
+        print(f"DEBUG-CONTEXT: Query '{query}' determined to be NOT Dubai-related")
         return False
 
     def get_response(self, user_query, context=None):

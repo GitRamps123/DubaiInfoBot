@@ -65,7 +65,7 @@ def add_hotel_affiliate_link(response, user_query, message_id=None):
     return response
 
 def add_flight_affiliate_link(response, user_query, message_id=None):
-    """Add Gotogate affiliate link for flight-related queries - only once per response"""
+    """Add flight affiliate links (Gotogate + Flight Network) for flight-related queries"""
     query_hash = str(hash(user_query))[:8]
     print(f"DEBUG-FLIGHT-AFFILIATE: ENTRY for query hash {query_hash}: '{user_query[:50]}...'", flush=True)
     
@@ -78,24 +78,25 @@ def add_flight_affiliate_link(response, user_query, message_id=None):
         print(f"DEBUG-FLIGHT-AFFILIATE: Affiliates disabled, skipping for query hash {query_hash}", flush=True)
         return response
     
-    # Gotogate affiliate URL
+    # Flight affiliate URLs
     gotogate_url = "https://www.kqzyfj.com/click-101545352-17065814"
+    flight_network_url = "https://www.kqzyfj.com/click-101545352-17112385"
     
-    # Check if response already contains the Gotogate URL to avoid duplication
-    if gotogate_url in response:
-        print(f"DEBUG-FLIGHT-AFFILIATE: Gotogate URL already present in response, skipping for query hash {query_hash}", flush=True)
+    # Check if response already contains affiliate URLs to avoid duplication
+    if gotogate_url in response or flight_network_url in response:
+        print(f"DEBUG-FLIGHT-AFFILIATE: Flight affiliate URLs already present in response, skipping for query hash {query_hash}", flush=True)
         return response
     
     # Flight intent detection - case insensitive regex
-    flight_pattern = r'\b(flights?|plane tickets?|airfare|book a flight|cheap flights?|travel to dubai|airline tickets?|fly to dubai|ticket prices?|booking flights?)\b'
+    flight_pattern = r'\b(flights?|plane tickets?|airfare|book a flight|cheap flights?|travel to dubai|airline tickets?|fly to dubai|ticket prices?|booking flights?|travel|tavel|travell)\b'
     intent_detected = bool(re.search(flight_pattern, user_query, re.IGNORECASE))
     print(f"DEBUG-FLIGHT-AFFILIATE: Flight intent detected: {intent_detected} for query hash {query_hash}", flush=True)
     
     if intent_detected:
-        # Append affiliate link with proper formatting
-        affiliate_cta = f"\n\n✈️ Find the best flight deals here: [Buy Flight Tickets on Gotogate]({gotogate_url})\n*Your booking supports our Dubai Visitor AI Agent, at no cost to you.*"
+        # Append both affiliate links with proper formatting
+        affiliate_cta = f"\n\n✈️ **Find the best flight deals:**\n[Buy Flight Tickets on Gotogate]({gotogate_url}) | [Save up to 60% on flights]({flight_network_url})\n*Your booking supports our Dubai Visitor AI Agent, at no cost to you.*"
         response += affiliate_cta
-        print(f"DEBUG-FLIGHT-AFFILIATE: Added Gotogate link to response for query hash {query_hash}", flush=True)
+        print(f"DEBUG-FLIGHT-AFFILIATE: Added both flight affiliate links to response for query hash {query_hash}", flush=True)
     
     return response
 
@@ -186,9 +187,11 @@ with tab1:
             
             # Flights section
             gotogate_url = "https://www.kqzyfj.com/click-101545352-17065814"
+            flight_network_url = "https://www.kqzyfj.com/click-101545352-17112385"
             st.markdown("**✈️ Flights**")
             st.markdown(f"[Buy Flight Tickets on Gotogate]({gotogate_url})")
-            st.markdown("*Best prices and a wide selection of airlines*")
+            st.markdown(f"[Save up to 60% on flights]({flight_network_url})")
+            st.markdown("*Best prices and wide selection of airlines*")
             st.markdown("")
             
             # Consolidated disclosure
