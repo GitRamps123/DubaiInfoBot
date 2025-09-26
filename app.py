@@ -93,7 +93,7 @@ if 'messages' not in st.session_state:
     # Add welcome message
     welcome_msg = {
         "role": "assistant",
-        "content": "🌟 Visit Dubai AI Agent is a digital assistant built to help tourists and visitors get clear, reliable answers about Dubai. From planning your trip to navigating the city and discovering attractions, it provides quick, friendly support whenever you need it.\n\n💬 Start by asking me anything about Dubai!"
+        "content": "🌟 From must-see attractions to hotel deals, transport tips, and hidden gems — I'll guide you through Dubai with quick, clear answers.\n\n💬 Just ask me anything about Dubai and start exploring stress-free!"
     }
     st.session_state.messages.append(welcome_msg)
 
@@ -115,7 +115,7 @@ if 'startup_logged' not in st.session_state:
 
 # Header
 st.title("🌆 Visit Dubai AI Agent")
-st.markdown("*Your AI assistant for every Dubai visitor question.*")
+st.markdown("*Your smart AI travel buddy for everything Dubai!*")
 
 # Navigation tabs
 tab1 = st.tabs(["💬 Chat Assistant"])[0]
