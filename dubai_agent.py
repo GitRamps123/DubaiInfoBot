@@ -1,10 +1,153 @@
 import os
 import json
-from datetime import datetime
+import re
+import time
+from datetime import datetime, timedelta
 from openai import OpenAI
 from dubai_knowledge import DubaiKnowledge
 from web_enhancement import DubaiWebEnhancer
 from traveler_personas import TravelerPersonas
+
+class ResourceProtection:
+    """Protects the agent from resource-intensive requests"""
+    
+    def __init__(self):
+        # Rate limiting storage
+        self.request_history = {}
+        
+        # Resource limits
+        self.MAX_REQUEST_LENGTH = 1000  # characters
+        self.MAX_RESPONSE_LENGTH = 2000  # characters  
+        self.MAX_REQUESTS_PER_MINUTE = 15
+        self.MAX_REQUESTS_PER_HOUR = 100
+        
+        # Complexity thresholds
+        self.COMPLEXITY_SCORE_LIMIT = 10
+        
+    def estimate_tokens(self, text):
+        """Rough token estimation: ~4 characters per token"""
+        return len(text) // 4
+    
+    def calculate_complexity_score(self, query):
+        """Calculate complexity score for resource-intensive patterns"""
+        query_lower = query.lower()
+        score = 0
+        
+        # Long itinerary patterns
+        itinerary_patterns = [
+            r'\b(\d+)\s*(day|days|week|weeks)\b',  # Multi-day requests
+            r'\bitinerary\b.*\b(\d+)\s*(day|days)\b',
+            r'\bplan.*\b(\d+)\s*(day|days|week|weeks)\b',
+            r'\bschedule.*\b(\d+)\s*(day|days)\b'
+        ]
+        
+        for pattern in itinerary_patterns:
+            matches = re.findall(pattern, query_lower)
+            for match in matches:
+                days = int(match[0]) if match[0].isdigit() else 1
+                score += min(days * 0.5, 3)  # Cap at 3 points per pattern
+        
+        # Group size patterns  
+        group_patterns = [
+            r'\b(\d+)\s*(people|person|persons|travelers|guests|adults|kids|children)\b',
+            r'\bgroup\s*of\s*(\d+)\b',
+            r'\bfamily\s*of\s*(\d+)\b',
+            r'\b(\d+)\s*member\b'
+        ]
+        
+        for pattern in group_patterns:
+            matches = re.findall(pattern, query_lower)
+            for match in matches:
+                size = int(match[0]) if isinstance(match, tuple) and match[0].isdigit() else int(match) if match.isdigit() else 1
+                if size > 10:
+                    score += 2
+                elif size > 5:
+                    score += 1
+        
+        # Multi-step generation patterns
+        multi_step_keywords = [
+            'detailed', 'comprehensive', 'complete', 'full list', 'everything about',
+            'all options', 'every', 'extensive', 'thorough', 'in-depth',
+            'step by step', 'breakdown', 'analysis', 'comparison'
+        ]
+        
+        for keyword in multi_step_keywords:
+            if keyword in query_lower:
+                score += 0.5
+        
+        # Length-based scoring
+        if len(query) > 500:
+            score += 2
+        elif len(query) > 200:
+            score += 1
+            
+        return score
+    
+    def check_rate_limit(self, session_id="default"):
+        """Check if request is within rate limits"""
+        now = datetime.now()
+        
+        if session_id not in self.request_history:
+            self.request_history[session_id] = []
+        
+        # Clean old requests (older than 1 hour)
+        cutoff_time = now - timedelta(hours=1)
+        self.request_history[session_id] = [
+            req_time for req_time in self.request_history[session_id] 
+            if req_time > cutoff_time
+        ]
+        
+        # Check hourly limit
+        if len(self.request_history[session_id]) >= self.MAX_REQUESTS_PER_HOUR:
+            return False, "Rate limit exceeded: too many requests this hour. Please try again later."
+        
+        # Check per-minute limit
+        minute_ago = now - timedelta(minutes=1)
+        recent_requests = [
+            req_time for req_time in self.request_history[session_id] 
+            if req_time > minute_ago
+        ]
+        
+        if len(recent_requests) >= self.MAX_REQUESTS_PER_MINUTE:
+            return False, "Rate limit exceeded: too many requests per minute. Please wait a moment."
+        
+        # Add current request
+        self.request_history[session_id].append(now)
+        return True, None
+    
+    def validate_request(self, query, session_id="default"):
+        """Validate request against all protection rules"""
+        
+        # Check rate limits
+        rate_ok, rate_msg = self.check_rate_limit(session_id)
+        if not rate_ok:
+            return False, rate_msg
+        
+        # Check request length
+        if len(query) > self.MAX_REQUEST_LENGTH:
+            return False, f"Request too long ({len(query)} characters). Please keep requests under {self.MAX_REQUEST_LENGTH} characters for optimal performance."
+        
+        # Check complexity
+        complexity = self.calculate_complexity_score(query)
+        if complexity > self.COMPLEXITY_SCORE_LIMIT:
+            return False, "Request appears very complex. For large itineraries or group planning, please break your request into smaller, specific questions for better assistance."
+        
+        return True, None
+    
+    def limit_response_length(self, response):
+        """Limit response length to prevent excessive token usage"""
+        if len(response) <= self.MAX_RESPONSE_LENGTH:
+            return response
+        
+        # Truncate and add notice
+        truncated = response[:self.MAX_RESPONSE_LENGTH - 100]
+        # Find last complete sentence
+        last_period = truncated.rfind('.')
+        if last_period > self.MAX_RESPONSE_LENGTH // 2:
+            truncated = truncated[:last_period + 1]
+        
+        truncated += "\n\n*Response truncated for performance. Please ask more specific questions for detailed information.*"
+        return truncated
 
 class DubaiAgent:
     def __init__(self):
@@ -15,6 +158,9 @@ class DubaiAgent:
         self.dubai_knowledge = DubaiKnowledge()
         self.web_enhancer = DubaiWebEnhancer()
         self.persona_detector = TravelerPersonas()
+        
+        # Resource protection for cost-effectiveness and reliability
+        self.resource_protection = ResourceProtection()
         
         # Response caching for performance
         self.response_cache = {}
@@ -393,11 +539,19 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
     def get_response(self, user_query, context=None):
         """Generate response for user query with context"""
         
+        # RESOURCE PROTECTION: Validate request before processing
+        session_id = context.get('session_id', 'default') if context else 'default'
+        is_valid, protection_msg = self.resource_protection.validate_request(user_query, session_id)
+        if not is_valid:
+            return protection_msg
+        
         # Check cache first for performance
         import hashlib
         cache_key = hashlib.md5(user_query.lower().encode()).hexdigest()
         if cache_key in self.response_cache:
-            return self.response_cache[cache_key]
+            cached_response = self.response_cache[cache_key]
+            # Apply length limit to cached responses too
+            return self.resource_protection.limit_response_length(cached_response)
         
         # Use comprehensive Dubai-related check with context awareness
         if not self.is_dubai_related_with_context(user_query, context):
@@ -546,7 +700,8 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
             response_text = content.strip()
             self.response_cache[cache_key] = response_text
             
-            return response_text
+            # Apply resource protection length limit before returning
+            return self.resource_protection.limit_response_length(response_text)
             
         except Exception as e:
             error_msg = str(e)
