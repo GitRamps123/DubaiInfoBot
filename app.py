@@ -157,7 +157,7 @@ Explore curated travel packages on CheapTickets:
     }
 
 def add_flight_affiliate_link(response, user_query, message_id=None):
-    """Add flight affiliate links (Gotogate + Flight Network) for flight-related queries"""
+    """Add flight affiliate link (Flight Network) for flight-related queries"""
     query_hash = str(hash(user_query))[:8]
     print(f"DEBUG-FLIGHT-AFFILIATE: ENTRY for query hash {query_hash}: '{user_query[:50]}...'", flush=True)
     
@@ -170,13 +170,12 @@ def add_flight_affiliate_link(response, user_query, message_id=None):
         print(f"DEBUG-FLIGHT-AFFILIATE: Affiliates disabled, skipping for query hash {query_hash}", flush=True)
         return response
     
-    # Flight affiliate URLs
-    gotogate_url = "https://www.kqzyfj.com/click-101545352-17065814"
+    # Flight affiliate URL (removed Gotogate)
     flight_network_url = "https://www.kqzyfj.com/click-101545352-17112385"
     
-    # Check if response already contains affiliate URLs to avoid duplication
-    if gotogate_url in response or flight_network_url in response:
-        print(f"DEBUG-FLIGHT-AFFILIATE: Flight affiliate URLs already present in response, skipping for query hash {query_hash}", flush=True)
+    # Check if response already contains affiliate URL to avoid duplication
+    if flight_network_url in response:
+        print(f"DEBUG-FLIGHT-AFFILIATE: Flight affiliate URL already present in response, skipping for query hash {query_hash}", flush=True)
         return response
     
     # Flight intent detection - case insensitive regex
@@ -185,10 +184,10 @@ def add_flight_affiliate_link(response, user_query, message_id=None):
     print(f"DEBUG-FLIGHT-AFFILIATE: Flight intent detected: {intent_detected} for query hash {query_hash}", flush=True)
     
     if intent_detected:
-        # Append both affiliate links with proper formatting
-        affiliate_cta = f"\n\n✈️ **Find the best flight deals:**\n[Buy Flight Tickets on Gotogate]({gotogate_url}) | [Save up to 60% on flights]({flight_network_url})\n*Your booking supports our Dubai Visitor AI Agent, at no cost to you.*"
+        # Append flight affiliate link with proper formatting (removed Gotogate)
+        affiliate_cta = f"\n\n✈️ **Find the best flight deals:**\n[Save up to 60% on flights]({flight_network_url})\n*Your booking supports our Dubai Visitor AI Agent, at no cost to you.*"
         response += affiliate_cta
-        print(f"DEBUG-FLIGHT-AFFILIATE: Added both flight affiliate links to response for query hash {query_hash}", flush=True)
+        print(f"DEBUG-FLIGHT-AFFILIATE: Added flight affiliate link to response for query hash {query_hash}", flush=True)
     
     return response
 
@@ -271,17 +270,16 @@ with tab1:
                 st.markdown("")
             
             # Travel Packages section
-            orbitz_affiliate_url = "https://www.anrdoezrs.net/click-101545352-12839417"
-            st.markdown("**🗺️ Travel Packages**")
-            st.markdown(f"[Book Dubai Travel on Orbitz]({orbitz_affiliate_url})")
-            st.markdown("*Complete travel packages with flights + hotels*")
-            st.markdown("")
+            cheaptickets_affiliate_url = os.environ.get("CHEAPTICKETS_AFFILIATE_URL", "").strip()
+            if cheaptickets_affiliate_url and cheaptickets_affiliate_url.startswith("http"):
+                st.markdown("**🗺️ Travel Packages**")
+                st.markdown(f"[Explore Travel Packages on CheapTickets]({cheaptickets_affiliate_url})")
+                st.markdown("*Curated vacation packages and all-in-one deals*")
+                st.markdown("")
             
             # Flights section
-            gotogate_url = "https://www.kqzyfj.com/click-101545352-17065814"
             flight_network_url = "https://www.kqzyfj.com/click-101545352-17112385"
             st.markdown("**✈️ Flights**")
-            st.markdown(f"[Buy Flight Tickets on Gotogate]({gotogate_url})")
             st.markdown(f"[Save up to 60% on flights]({flight_network_url})")
             st.markdown("*Best prices and wide selection of airlines*")
             st.markdown("")
