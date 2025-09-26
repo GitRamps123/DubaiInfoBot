@@ -22,7 +22,7 @@ class ResourceProtection:
         self.MAX_REQUESTS_PER_HOUR = 100
         
         # Complexity thresholds
-        self.COMPLEXITY_SCORE_LIMIT = 10
+        self.COMPLEXITY_SCORE_LIMIT = 5  # More sensitive threshold
         
     def estimate_tokens(self, text):
         """Rough token estimation: ~4 characters per token"""
@@ -215,6 +215,13 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
             # Additional flexible patterns for travel queries
             r'\bhow.*?(travel|travell|tavel|get|go|come|fly).*?dubai\b',
             r'\bdubai.*?(travel|travell|tavel|trip|flight|flights|plane|visit)\b',
+            
+            # PLANNING AND ITINERARY PATTERNS - Resource-intensive but Dubai-related
+            r'\b(plan|planning|create|make|design|build)\s*.*?\b(itinerary|schedule|trip|tour|visit)\s*.*?dubai\b',
+            r'\b(comprehensive|detailed|complete)\s*.*?\bdubai\b',
+            r'\b.*?dubai.*?\b(itinerary|schedule|plan|guide|breakdown)\b',
+            r'\b(group|family|people|person|travelers).*?dubai\b',
+            r'\bdubai.*?(group|family|people|person|travelers)\b',
             
             # UAE REGIONAL ATTRACTIONS - Common Dubai visitor destinations
             r'\b(can|could|may|might|would|should|how).*?(visit|see|go to|get to|travel to|trip to)\s*.*(louvre|louvr|louvre abu dhabi|abu dhabi louvre)\b',
