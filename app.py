@@ -156,6 +156,41 @@ Explore curated travel packages on CheapTickets:
         "timestamp": time.time()
     }
 
+def add_orbitz_affiliate_link(response, user_query, message_id=None):
+    """Add Orbitz affiliate link for travel package related queries"""
+    query_hash = str(hash(user_query))[:8]
+    print(f"DEBUG-ORBITZ-AFFILIATE: ENTRY for query hash {query_hash}: '{user_query[:50]}...'", flush=True)
+    
+    # Check if affiliates are enabled
+    enable_affiliates_raw = os.environ.get("ENABLE_AFFILIATES", "false")
+    enable_affiliates = enable_affiliates_raw.lower() in {"true", "1", "yes", "on"}
+    print(f"DEBUG-ORBITZ-AFFILIATE: ENABLE_AFFILIATES='{enable_affiliates_raw}' -> {enable_affiliates}", flush=True)
+    
+    if not enable_affiliates:
+        print(f"DEBUG-ORBITZ-AFFILIATE: Affiliates disabled, skipping for query hash {query_hash}", flush=True)
+        return response
+    
+    # Orbitz affiliate URL
+    orbitz_url = "https://www.anrdoezrs.net/click-101545352-12839417"
+    
+    # Check if response already contains the affiliate URL to avoid duplication
+    if orbitz_url in response:
+        print(f"DEBUG-ORBITZ-AFFILIATE: Affiliate URL already present in response, skipping for query hash {query_hash}", flush=True)
+        return response
+    
+    # Travel package intent detection - case insensitive regex
+    package_pattern = r'\b(travel package|vacation package|holiday package|package deal|travel deal|bundle|all-in-one|complete package|trip package|travel bundle|vacation bundle)\b'
+    intent_detected = bool(re.search(package_pattern, user_query, re.IGNORECASE))
+    print(f"DEBUG-ORBITZ-AFFILIATE: Package intent detected: {intent_detected} for query hash {query_hash}", flush=True)
+    
+    if intent_detected:
+        # Append affiliate link with proper formatting
+        affiliate_cta = f"\n\n🗺️ **Complete travel packages with flights + hotels:**\n[Book Dubai Travel on Orbitz]({orbitz_url})\n*Your booking supports our Dubai Visitor AI Agent, at no cost to you.*"
+        response += affiliate_cta
+        print(f"DEBUG-ORBITZ-AFFILIATE: Added affiliate link to response for query hash {query_hash}", flush=True)
+    
+    return response
+
 def add_flight_affiliate_link(response, user_query, message_id=None):
     """Add flight affiliate link (Flight Network) for flight-related queries"""
     query_hash = str(hash(user_query))[:8]
@@ -271,11 +306,13 @@ with tab1:
             
             # Travel Packages section
             cheaptickets_affiliate_url = os.environ.get("CHEAPTICKETS_AFFILIATE_URL", "").strip()
+            orbitz_affiliate_url = "https://www.anrdoezrs.net/click-101545352-12839417"
+            st.markdown("**🗺️ Travel Packages**")
             if cheaptickets_affiliate_url and cheaptickets_affiliate_url.startswith("http"):
-                st.markdown("**🗺️ Travel Packages**")
                 st.markdown(f"[Explore Travel Packages on CheapTickets]({cheaptickets_affiliate_url})")
-                st.markdown("*Curated vacation packages and all-in-one deals*")
-                st.markdown("")
+            st.markdown(f"[Book Dubai Travel on Orbitz]({orbitz_affiliate_url})")
+            st.markdown("*Complete travel packages with flights + hotels*")
+            st.markdown("")
             
             # Flights section
             flight_network_url = "https://www.kqzyfj.com/click-101545352-17112385"
@@ -344,6 +381,7 @@ with tab1:
                 
                 # Add affiliate links if applicable
                 response = add_hotel_affiliate_link(response, query)
+                response = add_orbitz_affiliate_link(response, query)
                 response = add_flight_affiliate_link(response, query)
                 
                 # Debug logging for response length
@@ -402,6 +440,7 @@ with tab1:
                 
                 # Add affiliate links if applicable
                 response = add_hotel_affiliate_link(response, prompt)
+                response = add_orbitz_affiliate_link(response, prompt)
                 response = add_flight_affiliate_link(response, prompt)
                 
                 # Debug logging for response length
