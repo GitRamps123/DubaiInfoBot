@@ -64,6 +64,41 @@ def add_hotel_affiliate_link(response, user_query, message_id=None):
     
     return response
 
+def add_flight_affiliate_link(response, user_query, message_id=None):
+    """Add Gotogate affiliate link for flight-related queries - only once per response"""
+    query_hash = str(hash(user_query))[:8]
+    print(f"DEBUG-FLIGHT-AFFILIATE: ENTRY for query hash {query_hash}: '{user_query[:50]}...'", flush=True)
+    
+    # Check if affiliates are enabled
+    enable_affiliates_raw = os.environ.get("ENABLE_AFFILIATES", "false")
+    enable_affiliates = enable_affiliates_raw.lower() in {"true", "1", "yes", "on"}
+    print(f"DEBUG-FLIGHT-AFFILIATE: ENABLE_AFFILIATES='{enable_affiliates_raw}' -> {enable_affiliates}", flush=True)
+    
+    if not enable_affiliates:
+        print(f"DEBUG-FLIGHT-AFFILIATE: Affiliates disabled, skipping for query hash {query_hash}", flush=True)
+        return response
+    
+    # Gotogate affiliate URL
+    gotogate_url = "https://www.kqzyfj.com/click-101545352-17065814"
+    
+    # Check if response already contains the Gotogate URL to avoid duplication
+    if gotogate_url in response:
+        print(f"DEBUG-FLIGHT-AFFILIATE: Gotogate URL already present in response, skipping for query hash {query_hash}", flush=True)
+        return response
+    
+    # Flight intent detection - case insensitive regex
+    flight_pattern = r'\b(flights?|plane tickets?|airfare|book a flight|cheap flights?|travel to dubai|airline tickets?|fly to dubai|ticket prices?|booking flights?)\b'
+    intent_detected = bool(re.search(flight_pattern, user_query, re.IGNORECASE))
+    print(f"DEBUG-FLIGHT-AFFILIATE: Flight intent detected: {intent_detected} for query hash {query_hash}", flush=True)
+    
+    if intent_detected:
+        # Append affiliate link with proper formatting
+        affiliate_cta = f"\n\n✈️ Find the best flight deals here: [Buy Flight Tickets on Gotogate]({gotogate_url})\n*Your booking supports our Dubai Visitor AI Agent, at no cost to you.*"
+        response += affiliate_cta
+        print(f"DEBUG-FLIGHT-AFFILIATE: Added Gotogate link to response for query hash {query_hash}", flush=True)
+    
+    return response
+
 def display_long_response(content, max_chunk_size=100):
     """BULLETPROOF single-display solution for custom domain compatibility"""
     print(f"DEBUG: BULLETPROOF-SINGLE - Input response length: {len(content)} characters")
@@ -150,10 +185,10 @@ with tab1:
             st.markdown("")
             
             # Flights section
-            flight_network_url = "https://www.kqzyfj.com/click-101545352-17112385"
+            gotogate_url = "https://www.kqzyfj.com/click-101545352-17065814"
             st.markdown("**✈️ Flights**")
-            st.markdown(f"[Save up to 60% on flights]({flight_network_url})")
-            st.markdown("*Search and compare flight deals*")
+            st.markdown(f"[Buy Flight Tickets on Gotogate]({gotogate_url})")
+            st.markdown("*Best prices and a wide selection of airlines*")
             st.markdown("")
             
             # Consolidated disclosure
@@ -214,8 +249,9 @@ with tab1:
                 }
                 response = dubai_agent.get_response(query, context)
                 
-                # Add hotel affiliate link if applicable
+                # Add affiliate links if applicable
                 response = add_hotel_affiliate_link(response, query)
+                response = add_flight_affiliate_link(response, query)
                 
                 # Debug logging for response length
                 response_length = len(response) if response else 0
@@ -263,8 +299,9 @@ with tab1:
                 # Get response
                 response = dubai_agent.get_response(full_prompt, context)
                 
-                # Add hotel affiliate link if applicable
+                # Add affiliate links if applicable
                 response = add_hotel_affiliate_link(response, prompt)
+                response = add_flight_affiliate_link(response, prompt)
                 
                 # Debug logging for response length
                 response_length = len(response) if response else 0
