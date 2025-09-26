@@ -64,6 +64,98 @@ def add_hotel_affiliate_link(response, user_query, message_id=None):
     
     return response
 
+def detect_package_intent(user_query):
+    """Detect if user query is related to travel packages"""
+    query_lower = user_query.lower()
+    
+    # Package keywords
+    package_keywords = [
+        "package", "travel package", "vacation package", "holiday package", 
+        "bundle", "bundle deal", "itinerary package", "vacation deal", 
+        "package deal", "all-in-one trip", "package holidays", "package tours"
+    ]
+    
+    # Package phrases
+    package_phrases = [
+        "plan a package", "book a package", "travel packages for", 
+        "package to dubai", "family package", "multi-day package", 
+        "itinerary package", "full trip package"
+    ]
+    
+    # Check keywords
+    for keyword in package_keywords:
+        if keyword in query_lower:
+            return True
+    
+    # Check phrases
+    for phrase in package_phrases:
+        if phrase in query_lower:
+            return True
+    
+    return False
+
+def should_send_cheaptickets_cta(user_query, session_messages):
+    """Determine if CheapTickets CTA should be sent based on intent and rate limiting"""
+    import os
+    import time
+    
+    # Check if affiliates are enabled
+    enable_affiliates_raw = os.environ.get("ENABLE_AFFILIATES", "false")
+    enable_affiliates = enable_affiliates_raw.lower() in {"true", "1", "yes", "on"}
+    
+    if not enable_affiliates:
+        return False
+    
+    # Check if CHEAPTICKETS_AFFILIATE_URL is configured
+    cheaptickets_url = os.environ.get("CHEAPTICKETS_AFFILIATE_URL", "").strip()
+    if not cheaptickets_url or not cheaptickets_url.startswith("http"):
+        return False
+    
+    # Check package intent
+    if not detect_package_intent(user_query):
+        return False
+    
+    # Rate limiting: max 3 CTAs per hour per session
+    current_time = time.time()
+    one_hour_ago = current_time - 3600
+    
+    # Count CheapTickets CTAs sent in the last hour
+    cta_count = 0
+    for message in session_messages:
+        if (message.get("role") == "assistant" and 
+            message.get("content", "").find("CheapTickets") != -1 and
+            message.get("timestamp", 0) > one_hour_ago):
+            cta_count += 1
+    
+    if cta_count >= 3:
+        return False
+    
+    # Check for duplication in recent messages
+    cheaptickets_url = os.environ.get("CHEAPTICKETS_AFFILIATE_URL", "")
+    for message in session_messages[-5:]:  # Check last 5 messages
+        if cheaptickets_url in message.get("content", ""):
+            return False
+    
+    return True
+
+def create_cheaptickets_cta_message():
+    """Create the CheapTickets CTA message"""
+    import os
+    import time
+    
+    cheaptickets_url = os.environ.get("CHEAPTICKETS_AFFILIATE_URL", "")
+    
+    cta_content = f"""✈️ Looking for travel packages or all-in-one deals?
+Explore curated travel packages on CheapTickets:
+[Explore Travel Packages on CheapTickets]({cheaptickets_url})
+*Your booking supports our Dubai AI Visitor Agent, at no cost to you.*"""
+    
+    return {
+        "role": "assistant",
+        "content": cta_content,
+        "timestamp": time.time()
+    }
+
 def add_flight_affiliate_link(response, user_query, message_id=None):
     """Add flight affiliate links (Gotogate + Flight Network) for flight-related queries"""
     query_hash = str(hash(user_query))[:8]
@@ -260,7 +352,15 @@ with tab1:
                 response_length = len(response) if response else 0
                 print(f"DEBUG: Quick Action Response length: {response_length} characters")
                 
+                # Add main response to session state
                 st.session_state.messages.append({"role": "assistant", "content": response})
+                
+                # Check if we should send CheapTickets CTA as separate message for quick actions
+                if should_send_cheaptickets_cta(query, st.session_state.messages):
+                    cta_message = create_cheaptickets_cta_message()
+                    st.session_state.messages.append(cta_message)
+                    print(f"DEBUG-CHEAPTICKETS: Added CTA message for quick action package query")
+                
                 st.rerun()
             except Exception as e:
                 error_message = "I apologize, but I'm having trouble processing your request right now. Please try again in a moment."
@@ -316,8 +416,15 @@ with tab1:
                 if not response or response.strip() == "":
                     response = "I apologize, but I received an empty response. Please try asking your question again."
                 
-                # CRITICAL FIX: Add to session state FIRST, then rerun for proper display
+                # Add main response to session state
                 st.session_state.messages.append({"role": "assistant", "content": response})
+                
+                # Check if we should send CheapTickets CTA as separate message
+                if should_send_cheaptickets_cta(prompt, st.session_state.messages):
+                    cta_message = create_cheaptickets_cta_message()
+                    st.session_state.messages.append(cta_message)
+                    print(f"DEBUG-CHEAPTICKETS: Added CTA message for package-related query")
+                
                 print(f"DEBUG: Added response to session state, forcing rerun for complete display")
                 st.rerun()
                 
