@@ -6,8 +6,6 @@ import json
 import os
 import re
 
-# Static verification file is available at: /fo-verify_1759006979064.html
-
 # Configure page
 st.set_page_config(
     page_title="Visit Dubai AI Agent",
@@ -15,6 +13,11 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+# Add verification meta tag to page head
+st.markdown("""
+<meta name="fo-verify" content="99cb66ec-da5e-4002-aa35-da7d789c5c43" />
+""", unsafe_allow_html=True)
 
 # Initialize services
 @st.cache_resource
