@@ -286,39 +286,48 @@ with tab1:
     # Main chat interface
     # Sidebar for affiliate links
     with st.sidebar:
-        st.header("🔗 Helpful Travel Links")
+        st.header("✈️ Helpful Dubai Travel Links")
         
         # Check if affiliates are enabled
         enable_affiliates_raw = os.environ.get("ENABLE_AFFILIATES", "false")
         enable_affiliates = enable_affiliates_raw.lower() in {"true", "1", "yes", "on"}
         
         if enable_affiliates:
-            st.markdown("Find the best deals for your Dubai trip!")
-            st.markdown("")
-            
             # Hotels section
             hotels_affiliate_url = os.environ.get("HOTELS_AFFILIATE_URL", "").strip()
             if hotels_affiliate_url and hotels_affiliate_url.startswith("http"):
-                st.markdown("**🏨 Hotels**")
-                st.markdown(f"[Find Dubai Hotels on Hotels.com]({hotels_affiliate_url})")
-                st.markdown("*Compare prices and book your perfect stay*")
+                st.markdown("**🏨 Dubai Hotels – Compare & Book**")
+                st.markdown("Find the best Dubai hotels for every budget, from luxury resorts on Palm Jumeirah to affordable city stays.")
+                st.markdown(f"👉 [Find Dubai Hotels on Hotels.com]({hotels_affiliate_url})")
                 st.markdown("")
             
             # Travel Packages section
             cheaptickets_affiliate_url = os.environ.get("CHEAPTICKETS_AFFILIATE_URL", "").strip()
             orbitz_affiliate_url = "https://www.anrdoezrs.net/click-101545352-12839417"
-            st.markdown("**🗺️ Travel Packages**")
+            st.markdown("**🌍 Dubai Travel Packages – Flights + Hotels**")
+            st.markdown("Save money with all-in-one Dubai vacation packages that include flights and hotels. Perfect for families and couples.")
             if cheaptickets_affiliate_url and cheaptickets_affiliate_url.startswith("http"):
-                st.markdown(f"[Explore Travel Packages on CheapTickets]({cheaptickets_affiliate_url})")
-            st.markdown(f"[Book Dubai Travel on Orbitz]({orbitz_affiliate_url})")
-            st.markdown("*Complete travel packages with flights + hotels*")
+                st.markdown(f"👉 [Explore Travel Packages on CheapTickets]({cheaptickets_affiliate_url})")
+            st.markdown(f"👉 [Book Dubai Travel on Orbitz]({orbitz_affiliate_url})")
             st.markdown("")
             
             # Flights section
             flight_network_url = "https://www.kqzyfj.com/click-101545352-17112385"
-            st.markdown("**✈️ Flights**")
-            st.markdown(f"[Save up to 60% on flights]({flight_network_url})")
-            st.markdown("*Best prices and wide selection of airlines*")
+            st.markdown("**🛫 Cheap Flights to Dubai**")
+            st.markdown("Search and compare cheap flights to Dubai from top international airlines.")
+            st.markdown(f"👉 [Find Flights to Dubai]({flight_network_url})")
+            st.markdown("")
+            
+            # Attractions & Tours section
+            st.markdown("**🎢 Dubai Attractions & Tours**")
+            st.markdown("Book tickets for Burj Khalifa, Dubai Frame, theme parks, desert safaris, and more with trusted partners.")
+            st.markdown("👉 Explore Dubai Tours & Tickets")
+            st.markdown("")
+            
+            # Transport & Car Rentals section
+            st.markdown("**🚖 Transport & Car Rentals in Dubai**")
+            st.markdown("Get the best deals on car rentals, airport transfers, and taxis to move around Dubai easily.")
+            st.markdown("👉 Book Car Rentals in Dubai")
             st.markdown("")
             
             # Consolidated disclosure
