@@ -276,7 +276,12 @@ if 'startup_logged' not in st.session_state:
     st.session_state.startup_logged = True
 
 # Header
-st.title("✨ Dubai Visitor AI Agent – Your Smart Travel Guide to Dubai")
+st.markdown("""
+<h1 style='text-align: left; margin-bottom: 0;'>
+✨ Dubai Visitor AI Agent – Your Smart Travel Guide<br>
+<span style='display: block; text-align: center; margin-top: 0;'>to Dubai</span>
+</h1>
+""", unsafe_allow_html=True)
 st.markdown("*Your AI-powered assistant for hotels, flights, attractions, and everything Dubai!*")
 
 # Navigation tabs
