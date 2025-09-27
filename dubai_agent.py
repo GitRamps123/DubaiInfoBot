@@ -116,38 +116,14 @@ class ResourceProtection:
         return True, None
     
     def validate_request(self, query, session_id="default"):
-        """Validate request against all protection rules"""
-        
-        # Check rate limits
-        rate_ok, rate_msg = self.check_rate_limit(session_id)
-        if not rate_ok:
-            return False, rate_msg
-        
-        # Check request length
-        if len(query) > self.MAX_REQUEST_LENGTH:
-            return False, f"Request too long ({len(query)} characters). Please keep requests under {self.MAX_REQUEST_LENGTH} characters for optimal performance."
-        
-        # Check complexity
-        complexity = self.calculate_complexity_score(query)
-        if complexity > self.COMPLEXITY_SCORE_LIMIT:
-            return False, "Request appears very complex. For large itineraries or group planning, please break your request into smaller, specific questions for better assistance."
-        
+        """Validate request against all protection rules - DISABLED"""
+        # Resource protection disabled - allow all requests
         return True, None
     
     def limit_response_length(self, response):
-        """Limit response length to prevent excessive token usage"""
-        if len(response) <= self.MAX_RESPONSE_LENGTH:
-            return response
-        
-        # Truncate and add notice
-        truncated = response[:self.MAX_RESPONSE_LENGTH - 100]
-        # Find last complete sentence
-        last_period = truncated.rfind('.')
-        if last_period > self.MAX_RESPONSE_LENGTH // 2:
-            truncated = truncated[:last_period + 1]
-        
-        truncated += "\n\n*Response truncated for performance. Please ask more specific questions for detailed information.*"
-        return truncated
+        """Limit response length to prevent excessive token usage - DISABLED"""
+        # Response length limiting disabled - return full response
+        return response
 
 class DubaiAgent:
     def __init__(self):
@@ -191,7 +167,7 @@ PERSONA ADAPTATION:
 - First-time visitors: Must-see attractions, basic orientation
 - Repeat visitors: Hidden gems, new developments
 
-RESPONSE FORMAT: Brief direct answer, organized details, practical information, helpful suggestions, complete contact information."""
+RESPONSE FORMAT: Comprehensive and detailed responses with organized information, practical details, helpful suggestions, and complete contact information. For complex queries like itineraries or extensive planning, provide thorough, step-by-step guidance with all requested details."""
 
     def is_dubai_related(self, query):
         """Check if the query is related to Dubai or UAE"""
@@ -650,7 +626,7 @@ RESPONSE FORMAT: Brief direct answer, organized details, practical information, 
                     messages=current_messages,
                     max_tokens=2000,  # Increased for longer responses
                     temperature=0.1,
-                    timeout=30  # Increased timeout for longer responses
+                    timeout=120  # Extended timeout for complex itinerary requests
                 )
                 
                 if not response or not response.choices:
