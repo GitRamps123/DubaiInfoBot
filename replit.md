@@ -45,4 +45,8 @@ A structured knowledge base covers key Dubai domains including dining, shopping,
 - **Python Runtime**: Core application runtime
 - **Environment Variables**: Secure API key storage and configuration management
 
+### Verification Status
+- **Website Verification**: Resolved using DNS verification approach (recommended for Streamlit applications)
+- **Affiliate Integration**: Fully operational with Hotels.com, CheapTickets, and other partner links
+
 The application is designed to be lightweight and easily deployable, with minimal external dependencies and a focus on providing accurate, location-aware information about Dubai.

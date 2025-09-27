@@ -14,10 +14,6 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Add verification meta tag to page head
-st.markdown("""
-<meta name="fo-verify" content="99cb66ec-da5e-4002-aa35-da7d789c5c43" />
-""", unsafe_allow_html=True)
 
 # Initialize services
 @st.cache_resource
