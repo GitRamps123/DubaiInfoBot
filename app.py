@@ -6,6 +6,36 @@ import json
 import os
 import re
 
+# Add meta tag to HTML head
+components.html("""
+<script>
+    // Wait for DOM to be ready and add meta tag to head
+    function addMetaTag() {
+        // Check if meta tag already exists
+        if (!document.querySelector('meta[name="fo-verify"]')) {
+            const meta = document.createElement('meta');
+            meta.setAttribute('name', 'fo-verify');
+            meta.setAttribute('content', '99cb66ec-da5e-4002-aa35-da7d789c5c43');
+            document.head.appendChild(meta);
+            console.log('Meta tag fo-verify added to head');
+        } else {
+            console.log('Meta tag fo-verify already exists');
+        }
+    }
+    
+    // Try to add immediately
+    addMetaTag();
+    
+    // Also try after a short delay to ensure DOM is ready
+    setTimeout(addMetaTag, 100);
+    
+    // And on DOMContentLoaded if not already fired
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', addMetaTag);
+    }
+</script>
+""", height=0)
+
 # Configure page
 st.set_page_config(
     page_title="Visit Dubai AI Agent",
