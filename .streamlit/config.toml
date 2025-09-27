@@ -2,3 +2,9 @@
 headless = true
 address = "0.0.0.0"
 port = 5000
+
+[global]
+# Custom HTML head injection for meta tags
+customHTMLHead = """
+<meta name="fo-verify" content="99cb66ec-da5e-4002-aa35-da7d789c5c43">
+"""
