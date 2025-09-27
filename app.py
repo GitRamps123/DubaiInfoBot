@@ -6,59 +6,7 @@ import json
 import os
 import re
 
-# Handle verification using URL fragments and improved query params
-try:
-    # Check query parameters for verification
-    query_params = st.query_params
-    
-    # Debug: Show query params (remove after testing)
-    # st.write(f"Debug: Query params = {dict(query_params)}")
-    
-    # Check for verification request via multiple methods
-    is_verification_request = (
-        query_params.get("verify") == "fo-verify_1759006979064" or
-        query_params.get("fo-verify") == "1759006979064" or
-        "verify" in query_params
-    )
-    
-    if is_verification_request:
-        # Clear the page and show only verification content
-        st.markdown("""
-        <style>
-        .main > div {
-            padding: 0 !important;
-        }
-        .stApp > header {
-            display: none !important;
-        }
-        .stApp > div[data-testid="stDecoration"] {
-            display: none !important;
-        }
-        </style>
-        """, unsafe_allow_html=True)
-        
-        st.markdown("""
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <meta name="fo-verify" content="99cb66ec-da5e-4002-aa35-da7d789c5c43">
-            <title>Verification</title>
-        </head>
-        <body>
-            <p>Website verification file for fo-verify.</p>
-        </body>
-        </html>
-        """, unsafe_allow_html=True)
-        st.stop()
-        
-except Exception as e:
-    # Silently continue if there's an error
-    pass
-
-# Add meta tag to main page for verification crawlers
-st.markdown("""
-<meta name="fo-verify" content="99cb66ec-da5e-4002-aa35-da7d789c5c43">
-""", unsafe_allow_html=True)
+# Static verification file is available at: /fo-verify_1759006979064.html
 
 # Configure page
 st.set_page_config(
