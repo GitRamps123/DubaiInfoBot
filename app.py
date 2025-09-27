@@ -276,9 +276,7 @@ if 'startup_logged' not in st.session_state:
     st.session_state.startup_logged = True
 
 # Header
-st.markdown("""
-<h1 style='margin-bottom: 0;'>✨ Dubai Visitor AI Agent – <span style='font-size: 0.7em;'>Your Smart Travel Guide to Dubai</span></h1>
-""", unsafe_allow_html=True)
+st.title("✨ Dubai Visitor AI Agent – Your Smart Travel Guide to Dubai")
 st.markdown("*Your AI-powered assistant for hotels, flights, attractions, and everything Dubai!*")
 
 # Navigation tabs
@@ -488,7 +486,7 @@ st.markdown("---")
 st.markdown(
     """
     <div style='text-align: center; color: #666;'>
-        <p>Powered by AI • Your trusted Dubai companion</p>
+        <p>🇦🇪 Powered by AI • Your trusted Dubai companion</p>
         <p><em>For emergency services, dial 999 • Tourist helpline: 800 DUBAI (38224)</em></p>
     </div>
     """, 
