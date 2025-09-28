@@ -276,10 +276,6 @@ if 'startup_logged' not in st.session_state:
     print(f"DEBUG-STARTUP: ENABLE_AFFILIATES='{enable_affiliates_raw}', HOTELS_URL_EXISTS={hotels_url_exists}", flush=True)
     st.session_state.startup_logged = True
 
-# Add Admitad verification meta tag
-st.markdown("""
-<meta name="verify-admitad" content="52cfc8907e" />
-""", unsafe_allow_html=True)
 
 # Header
 st.markdown("""
