@@ -192,6 +192,41 @@ def add_orbitz_affiliate_link(response, user_query, message_id=None):
     
     return response
 
+def add_luxury_hotel_affiliate_link(response, user_query, message_id=None):
+    """Add luxury hotel affiliate link for luxury hotel-related queries"""
+    query_hash = str(hash(user_query))[:8]
+    print(f"DEBUG-LUXURY-AFFILIATE: ENTRY for query hash {query_hash}: '{user_query[:50]}...'", flush=True)
+    
+    # Check if affiliates are enabled
+    enable_affiliates_raw = os.environ.get("ENABLE_AFFILIATES", "false")
+    enable_affiliates = enable_affiliates_raw.lower() in {"true", "1", "yes", "on"}
+    print(f"DEBUG-LUXURY-AFFILIATE: ENABLE_AFFILIATES='{enable_affiliates_raw}' -> {enable_affiliates}", flush=True)
+    
+    if not enable_affiliates:
+        print(f"DEBUG-LUXURY-AFFILIATE: Affiliates disabled, skipping for query hash {query_hash}", flush=True)
+        return response
+    
+    # Palazzo Versace Dubai Hotel affiliate URL
+    luxury_hotel_url = "https://xmknb.com/g/6z621dqopy52cfc8907e080b20079f/"
+    
+    # Check if response already contains affiliate URL to avoid duplication
+    if luxury_hotel_url in response:
+        print(f"DEBUG-LUXURY-AFFILIATE: Luxury hotel URL already present in response, skipping for query hash {query_hash}", flush=True)
+        return response
+    
+    # Luxury hotel intent detection - case insensitive regex
+    luxury_pattern = r'\b(luxury hotel|luxury hotels|luxury accommodation|5 star hotel|palazzo versace|versace hotel|high end hotel|premium hotel|luxury resort|upscale hotel|deluxe hotel|luxury stay)\b'
+    intent_detected = bool(re.search(luxury_pattern, user_query, re.IGNORECASE))
+    print(f"DEBUG-LUXURY-AFFILIATE: Luxury hotel intent detected: {intent_detected} for query hash {query_hash}", flush=True)
+    
+    if intent_detected:
+        # Append luxury hotel affiliate link with proper formatting
+        affiliate_cta = f"\n\n💎 **Experience Dubai luxury at its finest:**\n[Book Palazzo Versace Dubai Hotel - Ultra-luxury resort]({luxury_hotel_url})\n*Your booking supports our Dubai Visitor AI Agent, at no cost to you.*"
+        response += affiliate_cta
+        print(f"DEBUG-LUXURY-AFFILIATE: Added luxury hotel affiliate link to response for query hash {query_hash}", flush=True)
+    
+    return response
+
 def add_flight_affiliate_link(response, user_query, message_id=None):
     """Add flight affiliate link (Flight Network) for flight-related queries"""
     query_hash = str(hash(user_query))[:8]
@@ -307,6 +342,13 @@ with tab1:
                 st.markdown(f"👉 [Find Dubai Hotels on Hotels.com]({hotels_affiliate_url})")
                 st.markdown("")
             
+            # Dubai Luxury Hotels section
+            luxury_hotel_url = "https://xmknb.com/g/6z621dqopy52cfc8907e080b20079f/"
+            st.markdown("**💎 Dubai Luxury Hotels – Ultra-Premium Experience**")
+            st.markdown("Experience the ultimate in luxury accommodation at Dubai's most exclusive hotels and resorts.")
+            st.markdown(f"👉 [Book Palazzo Versace Dubai Hotel]({luxury_hotel_url})")
+            st.markdown("")
+            
             # Travel Packages section
             cheaptickets_affiliate_url = os.environ.get("CHEAPTICKETS_AFFILIATE_URL", "").strip()
             orbitz_affiliate_url = "https://www.anrdoezrs.net/click-101545352-12839417"
@@ -396,6 +438,7 @@ with tab1:
                 
                 # Add affiliate links if applicable
                 response = add_hotel_affiliate_link(response, query)
+                response = add_luxury_hotel_affiliate_link(response, query)
                 response = add_orbitz_affiliate_link(response, query)
                 response = add_flight_affiliate_link(response, query)
                 
