@@ -6,6 +6,10 @@ import json
 import os
 import re
 
+# Import authentication components
+from auth_ui import get_auth_ui, get_current_user, is_user_authenticated
+from database import init_database
+
 # Configure page
 st.set_page_config(
     page_title="Visit Dubai AI Agent",
@@ -13,6 +17,20 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+# Initialize database and authentication
+@st.cache_resource
+def initialize_auth_system():
+    """Initialize authentication system and database."""
+    try:
+        init_database()
+        return True
+    except Exception as e:
+        st.error(f"Failed to initialize authentication system: {e}")
+        return False
+
+# Initialize auth system
+auth_initialized = initialize_auth_system()
 
 
 # Initialize services
@@ -325,8 +343,15 @@ tab1 = st.tabs(["💬 Chat Assistant"])[0]
 
 with tab1:
     # Main chat interface
-    # Sidebar for affiliate links
+    # Sidebar for authentication and other links
     with st.sidebar:
+        # Authentication section
+        if auth_initialized:
+            auth_ui = get_auth_ui()
+            st.header("🔐 Account")
+            auth_ui.render_auth_section()
+            st.markdown("---")
+        
         st.header("✈️ Helpful Dubai Travel Links")
         
         # Check if affiliates are enabled
