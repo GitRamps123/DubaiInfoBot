@@ -143,7 +143,13 @@ class DubaiAgent:
         
         self.system_prompt = """You are the Visit Dubai AI Agent, specialized in Dubai & UAE travel information.
 
-SCOPE: Only respond to Dubai/UAE questions. For other topics: "I'm the Visit Dubai AI Agent, specialized in helping with Dubai Travel & Tourism related information only. How can I assist you with something about Dubai today?"
+SCOPE: Assume ALL user queries are about Dubai unless they explicitly mention another destination. 
+
+CONTEXT INTERPRETATION:
+- For ambiguous or brief questions (e.g., "plan a 30 day trip", "best hotels", "things to do"), assume they mean Dubai
+- When making this assumption, start your response with: "Assuming you mean Dubai — [your response]. Say 'Not Dubai' to change."
+- Only treat other destinations when explicitly mentioned (e.g., "plan a trip to Bali", "hotels in London")
+- For clearly non-Dubai destinations: "I'm the Visit Dubai AI Agent, specialized in helping with Dubai Travel & Tourism related information only. How can I assist you with something about Dubai today?"
 
 ACCURACY RULES:
 - Never provide embassy contact details unless in knowledge base
@@ -455,7 +461,30 @@ RESPONSE FORMAT: Comprehensive and detailed responses with organized information
         return False
 
     def is_dubai_related_with_context(self, query, context=None):
-        """Check if query is Dubai-related, considering conversation context"""
+        """Check if query is Dubai-related, using new assumption-based approach"""
+        # NEW APPROACH: Assume ALL queries are Dubai-related unless they explicitly mention another destination
+        
+        query_lower = query.lower()
+        
+        # Check for explicit non-Dubai destinations
+        explicit_non_dubai_patterns = [
+            r'\b(plan|planning|visit|visiting|go to|going to|travel to|trip to|book|booking)\s+.*?\b(london|paris|new york|tokyo|bangkok|bali|singapore|mumbai|delhi|cairo|istanbul|madrid|rome|barcelona|amsterdam|berlin|moscow|sydney|melbourne|toronto|vancouver|los angeles|san francisco|chicago|miami|las vegas)\b',
+            r'\bin\s+(london|paris|new york|tokyo|bangkok|bali|singapore|mumbai|delhi|cairo|istanbul|madrid|rome|barcelona|amsterdam|berlin|moscow|sydney|melbourne|toronto|vancouver|los angeles|san francisco|chicago|miami|las vegas)\b',
+            r'\b(london|paris|new york|tokyo|bangkok|bali|singapore|mumbai|delhi|cairo|istanbul|madrid|rome|barcelona|amsterdam|berlin|moscow|sydney|melbourne|toronto|vancouver|los angeles|san francisco|chicago|miami|las vegas)\s+(hotel|hotels|restaurant|restaurants|flight|flights|attraction|attractions|tour|tours)\b'
+        ]
+        
+        # Only reject if explicitly mentioning non-Dubai destinations
+        for pattern in explicit_non_dubai_patterns:
+            if re.search(pattern, query_lower):
+                print(f"DEBUG-CONTEXT: Explicit non-Dubai destination detected: {query}")
+                return False
+        
+        # For all other queries, assume Dubai context
+        print(f"DEBUG-CONTEXT: Assuming Dubai context for query: {query}")
+        return True
+        
+        # OLD CODE BELOW - kept for reference but not executed
+        """
         # First check if the query itself is Dubai-related
         is_related = self.is_dubai_related(query)
         if is_related:
@@ -518,6 +547,7 @@ RESPONSE FORMAT: Comprehensive and detailed responses with organized information
         
         print(f"DEBUG-CONTEXT: Query '{query}' determined to be NOT Dubai-related")
         return False
+        """
 
     def get_response(self, user_query, context=None):
         """Generate response for user query with context"""
