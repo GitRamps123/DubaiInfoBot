@@ -224,7 +224,8 @@ class AuthService:
             del self.failed_attempts[email]
     
     def register_user(self, email: str, password: str, first_name: str = None, last_name: str = None, 
-                     require_verification: bool = False) -> Tuple[bool, str, Optional[int]]:
+                     require_verification: bool = False, terms_accepted: bool = False, 
+                     privacy_accepted: bool = False) -> Tuple[bool, str, Optional[int]]:
         """
         Register a new user.
         
@@ -276,6 +277,28 @@ class AuthService:
             success_message = "Account created successfully"
             if require_verification:
                 success_message += ". Please check your email for verification instructions."
+            
+            # Record legal acceptances if provided
+            if terms_accepted or privacy_accepted:
+                try:
+                    from gdpr_compliance import get_gdpr_service
+                    gdpr_service = get_gdpr_service()
+                    
+                    if terms_accepted:
+                        gdpr_service.record_legal_acceptance(
+                            user_id, 'terms_of_service', '1.0', 'registration'
+                        )
+                    
+                    if privacy_accepted:
+                        gdpr_service.record_legal_acceptance(
+                            user_id, 'privacy_policy', '1.0', 'registration'
+                        )
+                        
+                    logger.info(f"Legal acceptances recorded for user {user_id}")
+                except ImportError:
+                    logger.warning("GDPR compliance service not available for legal acceptance tracking")
+                except Exception as e:
+                    logger.error(f"Failed to record legal acceptances: {e}")
             
             logger.info(f"User registered successfully: {normalized_email} (ID: {user_id})")
             return True, success_message, user_id

@@ -10,6 +10,10 @@ import re
 from auth_ui import get_auth_ui, get_current_user, is_user_authenticated
 from database import init_database
 
+# Import legal compliance components
+from legal_footer import render_legal_footer_with_modals
+from cookie_consent import show_cookie_banner
+
 # Import payment components
 from payment_ui import (
     get_payment_ui, 
@@ -688,14 +692,28 @@ else:
             st.rerun()
 
 
-# Footer
-st.markdown("---")
-st.markdown(
-    """
-    <div style='text-align: center; color: #666;'>
-        <p>🇦🇪 Powered by AI • Your trusted Dubai companion</p>
-        <p><em>For emergency services, dial 999 • Tourist helpline: 800 DUBAI (38224)</em></p>
-    </div>
-    """, 
-    unsafe_allow_html=True
-)
+# Cookie consent banner and legal footer integration
+try:
+    # Get current user for consent tracking
+    current_user = get_current_user()
+    user_id = current_user['user_id'] if current_user else None
+    
+    # Show cookie consent banner if needed
+    consent_given = show_cookie_banner(user_id)
+    
+    # Legal footer with comprehensive links and modals
+    render_legal_footer_with_modals()
+    
+except Exception as e:
+    logger.error(f"Error with legal compliance features: {e}")
+    # Fallback to simple footer if legal compliance fails
+    st.markdown("---")
+    st.markdown(
+        """
+        <div style='text-align: center; color: #666;'>
+            <p>🇦🇪 Powered by AI • Your trusted Dubai companion</p>
+            <p><em>For emergency services, dial 999 • Tourist helpline: 800 DUBAI (38224)</em></p>
+        </div>
+        """, 
+        unsafe_allow_html=True
+    )

@@ -55,12 +55,12 @@ class AuthUI:
             True if user is authenticated, False otherwise
         """
         try:
-            # Ensure session state is initialized
+            # Ensure session state is initialized FIRST
             self._init_session_state()
             
-            # Safely check if user is authenticated and has a session token
-            authenticated = getattr(st.session_state, 'authenticated', False)
-            session_token = getattr(st.session_state, 'session_token', None)
+            # Use safe access to session state variables
+            authenticated = st.session_state.get('authenticated', False)
+            session_token = st.session_state.get('session_token', None)
             
             if authenticated and session_token:
                 user_data = self.auth_service.get_current_user(session_token)
@@ -118,7 +118,8 @@ class AuthUI:
             return False, "Login failed. Please try again."
     
     def register(self, email: str, password: str, confirm_password: str, 
-                first_name: str = "", last_name: str = "") -> tuple[bool, str]:
+                first_name: str = "", last_name: str = "",
+                terms_accepted: bool = False, privacy_accepted: bool = False) -> tuple[bool, str]:
         """
         Handle user registration.
         
@@ -149,7 +150,9 @@ class AuthUI:
                 password=password,
                 first_name=first_name,
                 last_name=last_name,
-                require_verification=False  # For simplicity, not requiring email verification
+                require_verification=False,  # For simplicity, not requiring email verification
+                terms_accepted=terms_accepted,
+                privacy_accepted=privacy_accepted
             )
             
             if success:
@@ -249,8 +252,34 @@ class AuthUI:
                                    help="At least 8 characters with uppercase, lowercase, digit, and special character")
             confirm_password = st.text_input("Confirm Password", type="password")
             
-            # Terms acceptance
-            terms_accepted = st.checkbox("I agree to the Terms of Service and Privacy Policy")
+            # Legal acceptance section
+            st.markdown("### 📋 Legal Agreement")
+            st.markdown("""
+            By creating an account, you agree to our legal terms and policies. 
+            Please review and accept the following:
+            """)
+            
+            # Individual acceptance checkboxes for better compliance
+            terms_accepted = st.checkbox(
+                "I have read and agree to the [Terms of Service](#terms-of-service)", 
+                help="Review our Terms of Service that govern use of Dubai AI Agent"
+            )
+            privacy_accepted = st.checkbox(
+                "I have read and agree to the [Privacy Policy](#privacy-policy)", 
+                help="Review our Privacy Policy explaining how we handle your personal data"
+            )
+            
+            # Quick links to legal documents
+            col1, col2, col3 = st.columns(3)
+            with col1:
+                if st.button("📋 View Terms", help="Opens Terms of Service", key="view_terms_reg"):
+                    st.session_state.show_legal_page = "terms"
+            with col2:
+                if st.button("🔒 View Privacy Policy", help="Opens Privacy Policy", key="view_privacy_reg"):
+                    st.session_state.show_legal_page = "privacy"
+            with col3:
+                if st.button("🍪 Cookie Policy", help="Opens Cookie Policy", key="view_cookies_reg"):
+                    st.session_state.show_legal_page = "cookies"
             
             col1, col2 = st.columns(2)
             with col1:
@@ -268,12 +297,15 @@ class AuthUI:
                     st.error("Please fill in all required fields")
                     return False
                 
-                if not terms_accepted:
-                    st.error("Please accept the Terms of Service and Privacy Policy")
+                if not terms_accepted or not privacy_accepted:
+                    st.error("Please accept both the Terms of Service and Privacy Policy to continue")
                     return False
                 
                 with st.spinner("Creating account..."):
-                    success, message = self.register(email, password, confirm_password, first_name, last_name)
+                    success, message = self.register(
+                        email, password, confirm_password, first_name, last_name,
+                        terms_accepted=terms_accepted, privacy_accepted=privacy_accepted
+                    )
                 
                 if success:
                     st.success(message)
@@ -283,7 +315,66 @@ class AuthUI:
                     st.error(message)
                     return False
         
+        # Handle legal page display if requested
+        if hasattr(st.session_state, 'show_legal_page') and st.session_state.show_legal_page:
+            self._show_legal_page_modal()
+        
         return False
+    
+    def _show_legal_page_modal(self):
+        """Display legal page in modal format."""
+        try:
+            from legal_pages import get_legal_pages
+            
+            legal_pages = get_legal_pages()
+            page_type = st.session_state.show_legal_page
+            
+            with st.container():
+                if page_type == 'terms':
+                    legal_pages.show_terms_of_service()
+                elif page_type == 'privacy':
+                    legal_pages.show_privacy_policy()
+                elif page_type == 'cookies':
+                    legal_pages.show_cookie_policy()
+                
+                if st.button("✖️ Close", key="close_legal_modal"):
+                    if 'show_legal_page' in st.session_state:
+                        del st.session_state.show_legal_page
+                    st.rerun()
+                    
+        except ImportError:
+            st.error("Legal pages module not available")
+            if 'show_legal_page' in st.session_state:
+                del st.session_state.show_legal_page
+    
+    def _show_privacy_dashboard(self):
+        """Display privacy dashboard with data management features."""
+        try:
+            from gdpr_compliance import show_privacy_dashboard
+            
+            # Create a modal-like container
+            with st.container():
+                st.markdown("---")
+                
+                # Header with close button
+                col1, col2 = st.columns([4, 1])
+                with col1:
+                    st.title("🔒 Privacy Dashboard")
+                with col2:
+                    if st.button("✖️ Close", key="close_privacy_dashboard"):
+                        if 'show_privacy_dashboard' in st.session_state:
+                            del st.session_state.show_privacy_dashboard
+                        if 'privacy_tab' in st.session_state:
+                            del st.session_state.privacy_tab
+                        st.rerun()
+                
+                # Show the privacy dashboard
+                show_privacy_dashboard()
+                
+        except ImportError:
+            st.error("Privacy dashboard not available")
+            if 'show_privacy_dashboard' in st.session_state:
+                del st.session_state.show_privacy_dashboard
     
     def render_user_dashboard(self):
         """Render user dashboard/profile section."""
@@ -330,6 +421,39 @@ class AuthUI:
         # Account settings
         with st.expander("⚙️ Account Settings"):
             st.write("**Change Password**")
+            st.info("Password change functionality coming soon...")
+            
+        # Privacy and data management
+        with st.expander("🔒 Privacy & Data Management"):
+            st.markdown("**Manage your personal data and privacy settings:**")
+            
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                if st.button("📥 Export My Data", help="Download all your personal data", use_container_width=True):
+                    st.session_state.show_privacy_dashboard = True
+                    st.session_state.privacy_tab = "export"
+                    st.rerun()
+                    
+                if st.button("🍪 Cookie Preferences", help="Manage cookie consent", use_container_width=True):
+                    st.session_state.show_privacy_dashboard = True
+                    st.session_state.privacy_tab = "cookies"
+                    st.rerun()
+            
+            with col2:
+                if st.button("📋 Legal Documents", help="View legal policies", use_container_width=True):
+                    st.session_state.show_privacy_dashboard = True
+                    st.session_state.privacy_tab = "legal"
+                    st.rerun()
+                    
+                if st.button("🗑️ Delete Account", help="Permanently delete your account", type="secondary", use_container_width=True):
+                    st.session_state.show_privacy_dashboard = True
+                    st.session_state.privacy_tab = "delete"
+                    st.rerun()
+        
+        # Show privacy dashboard if requested
+        if getattr(st.session_state, 'show_privacy_dashboard', False):
+            self._show_privacy_dashboard()
             
             with st.form("change_password_form"):
                 current_password = st.text_input("Current Password", type="password")
