@@ -20,6 +20,11 @@ from database import (
     cleanup_expired_sessions
 )
 
+# Import security components
+from security_monitor import get_security_monitor
+from activity_tracker import get_activity_tracker, log_user_login, log_user_logout
+from security_utils import get_input_sanitizer
+
 # Configure logging
 logger = logging.getLogger(__name__)
 
@@ -47,27 +52,35 @@ class AuthService:
         self.min_password_length = 8
         self.max_password_length = 128
         
-        # Rate limiting
-        self.failed_attempts = {}
+        # Security components integration
+        self.security_monitor = get_security_monitor()
+        self.activity_tracker = get_activity_tracker()
+        self.input_sanitizer = get_input_sanitizer()
+        
+        # Legacy rate limiting (now handled by security_monitor)
         self.max_failed_attempts = 5
         self.lockout_duration_minutes = 15
     
     def validate_email_format(self, email: str) -> Tuple[bool, str]:
         """
-        Validate email format and deliverability.
+        Validate email format and deliverability with security checks.
         
         Args:
             email: Email address to validate
             
         Returns:
-            Tuple of (is_valid, error_message)
+            Tuple of (is_valid, sanitized_email_or_error)
         """
         try:
-            # Basic validation and normalization
-            validated_email = validate_email(email)
-            return True, validated_email.email
-        except EmailNotValidError as e:
-            return False, f"Invalid email format: {str(e)}"
+            # Security validation and sanitization
+            is_valid, sanitized_email, error = self.input_sanitizer.validate_email(email)
+            if not is_valid:
+                return False, error
+            
+            return True, sanitized_email
+        except Exception as e:
+            logger.error(f"Email validation error: {e}")
+            return False, "Email validation failed"
     
     def validate_password(self, password: str) -> Tuple[bool, str]:
         """
@@ -179,49 +192,80 @@ class AuthService:
             logger.warning(f"Invalid JWT token: {e}")
             return None
     
-    def check_rate_limit(self, email: str) -> Tuple[bool, str]:
+    def check_rate_limit(self, email: str, source_ip: str = None) -> Tuple[bool, str]:
         """
-        Check if user is rate limited due to failed login attempts.
+        Check if user is rate limited due to failed login attempts using security monitor.
         
         Args:
             email: User's email
+            source_ip: Source IP address
             
         Returns:
             Tuple of (is_allowed, error_message)
         """
-        if email not in self.failed_attempts:
+        try:
+            # Check account lockout status
+            is_locked, locked_until = self.security_monitor.is_account_locked(email, source_ip)
+            if is_locked:
+                remaining_time = locked_until - datetime.utcnow()
+                minutes_remaining = int(remaining_time.total_seconds() / 60)
+                return False, f"Account temporarily locked. Please try again in {minutes_remaining} minutes."
+            
+            # Check IP blocking
+            if source_ip and self.security_monitor.is_ip_blocked(source_ip):
+                return False, "Access temporarily restricted from this location."
+            
+            # Check rate limiting for login endpoint
+            if source_ip:
+                allowed, rate_info = self.security_monitor.check_rate_limit(
+                    source_ip, 'ip', 'auth/login'
+                )
+                if not allowed:
+                    return False, "Too many login attempts. Please try again later."
+            
             return True, ""
-        
-        attempts_data = self.failed_attempts[email]
-        current_time = datetime.now()
-        
-        # Check if lockout period has expired
-        if current_time > attempts_data['locked_until']:
-            del self.failed_attempts[email]
+            
+        except Exception as e:
+            logger.error(f"Rate limit check failed: {e}")
+            # Fail open for availability
             return True, ""
-        
-        # Check if max attempts exceeded
-        if attempts_data['count'] >= self.max_failed_attempts:
-            remaining_time = attempts_data['locked_until'] - current_time
-            minutes_remaining = int(remaining_time.total_seconds() / 60)
-            return False, f"Too many failed attempts. Please try again in {minutes_remaining} minutes."
-        
-        return True, ""
     
-    def record_failed_attempt(self, email: str):
-        """Record a failed login attempt for rate limiting."""
-        current_time = datetime.now()
-        
-        if email not in self.failed_attempts:
-            self.failed_attempts[email] = {'count': 0, 'locked_until': current_time}
-        
-        self.failed_attempts[email]['count'] += 1
-        self.failed_attempts[email]['locked_until'] = current_time + timedelta(minutes=self.lockout_duration_minutes)
+    def record_failed_attempt(self, email: str, source_ip: str = None, user_agent: str = None):
+        """Record a failed login attempt using security monitor."""
+        try:
+            # Track failed login attempt
+            attempt_info = self.security_monitor.track_failed_login(
+                email=email, 
+                source_ip=source_ip or 'unknown',
+                user_agent=user_agent
+            )
+            
+            # Log authentication failure
+            self.activity_tracker.log_authentication_activity(
+                user_id=None,  # Unknown user for failed attempt
+                action_type='login_failure',
+                result='failure',
+                source_ip=source_ip,
+                user_agent=user_agent,
+                additional_data={
+                    'email': email,
+                    'attempt_count': attempt_info.get('attempt_count', 1),
+                    'locked': attempt_info.get('locked', False)
+                }
+            )
+            
+            logger.warning(f"Failed login attempt recorded for {email} from {source_ip}")
+            
+        except Exception as e:
+            logger.error(f"Failed to record login attempt: {e}")
     
-    def clear_failed_attempts(self, email: str):
+    def clear_failed_attempts(self, email: str, source_ip: str = None):
         """Clear failed attempts for successful login."""
-        if email in self.failed_attempts:
-            del self.failed_attempts[email]
+        try:
+            self.security_monitor.clear_failed_login_attempts(email, source_ip)
+            logger.info(f"Cleared failed login attempts for {email}")
+        except Exception as e:
+            logger.error(f"Failed to clear login attempts: {e}")
     
     def register_user(self, email: str, password: str, first_name: str = None, last_name: str = None, 
                      require_verification: bool = False, terms_accepted: bool = False, 
@@ -307,34 +351,42 @@ class AuthService:
             logger.error(f"User registration failed: {e}")
             return False, "Registration failed. Please try again.", None
     
-    def login_user(self, email: str, password: str) -> Tuple[bool, str, Optional[Dict[str, Any]]]:
+    def login_user(self, email: str, password: str, source_ip: str = None, 
+                  user_agent: str = None) -> Tuple[bool, str, Optional[Dict[str, Any]]]:
         """
-        Authenticate user login.
+        Authenticate user login with comprehensive security monitoring.
         
         Args:
             email: User's email
             password: User's password
+            source_ip: Source IP address
+            user_agent: User agent string
             
         Returns:
             Tuple of (success, message, user_data_with_token)
         """
         try:
-            normalized_email = email.lower()
+            # Validate and sanitize email input
+            is_valid_email, email_result = self.validate_email_format(email)
+            if not is_valid_email:
+                return False, email_result, None
             
-            # Check rate limiting
-            is_allowed, rate_limit_message = self.check_rate_limit(normalized_email)
+            normalized_email = email_result.lower()
+            
+            # Check rate limiting and security restrictions
+            is_allowed, security_message = self.check_rate_limit(normalized_email, source_ip)
             if not is_allowed:
-                return False, rate_limit_message, None
+                return False, security_message, None
             
             # Get user from database
             user = get_user_by_email(normalized_email)
             if not user:
-                self.record_failed_attempt(normalized_email)
+                self.record_failed_attempt(normalized_email, source_ip, user_agent)
                 return False, "Invalid email or password", None
             
             # Verify password
             if not self.verify_password(password, user['password_hash']):
-                self.record_failed_attempt(normalized_email)
+                self.record_failed_attempt(normalized_email, source_ip, user_agent)
                 return False, "Invalid email or password", None
             
             # Check if user is verified (if verification was required)
@@ -342,7 +394,7 @@ class AuthService:
                 return False, "Please verify your email address before logging in", None
             
             # Clear failed attempts on successful login
-            self.clear_failed_attempts(normalized_email)
+            self.clear_failed_attempts(normalized_email, source_ip)
             
             # Generate session token
             session_token = self.generate_session_token(user['id'], user['email'])
@@ -350,6 +402,20 @@ class AuthService:
             # Store session in database
             expires_at = datetime.utcnow() + timedelta(hours=self.session_duration_hours)
             create_user_session(user['id'], session_token, expires_at)
+            
+            # Log successful authentication
+            self.activity_tracker.log_authentication_activity(
+                user_id=user['id'],
+                action_type='login_success',
+                result='success',
+                source_ip=source_ip,
+                user_agent=user_agent,
+                session_token=session_token,
+                additional_data={
+                    'email': normalized_email,
+                    'session_duration_hours': self.session_duration_hours
+                }
+            )
             
             # Prepare user data for return (excluding sensitive info)
             user_data = {
@@ -362,26 +428,47 @@ class AuthService:
                 'created_at': user.get('created_at')
             }
             
-            logger.info(f"User logged in successfully: {normalized_email}")
+            logger.info(f"User logged in successfully: {normalized_email} from {source_ip}")
             return True, "Login successful", user_data
             
         except Exception as e:
             logger.error(f"Login failed: {e}")
             return False, "Login failed. Please try again.", None
     
-    def logout_user(self, session_token: str) -> Tuple[bool, str]:
+    def logout_user(self, session_token: str, user_id: int = None, 
+                   source_ip: str = None) -> Tuple[bool, str]:
         """
-        Logout user by invalidating session.
+        Logout user by invalidating session with activity tracking.
         
         Args:
             session_token: User's session token
+            user_id: User ID (if known)
+            source_ip: Source IP address
             
         Returns:
             Tuple of (success, message)
         """
         try:
+            # Get user info from session if not provided
+            if not user_id:
+                session_data = get_session_by_token(session_token)
+                if session_data:
+                    user_id = session_data.get('user_id')
+            
+            # Delete session
             if delete_session(session_token):
-                logger.info("User logged out successfully")
+                # Log logout activity
+                if user_id:
+                    self.activity_tracker.log_authentication_activity(
+                        user_id=user_id,
+                        action_type='logout',
+                        result='success',
+                        source_ip=source_ip,
+                        session_token=session_token,
+                        additional_data={'logout_method': 'explicit'}
+                    )
+                
+                logger.info(f"User {user_id} logged out successfully from {source_ip}")
                 return True, "Logged out successfully"
             else:
                 return False, "Session not found"

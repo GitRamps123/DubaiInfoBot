@@ -6,6 +6,9 @@ from typing import Optional, Dict, Any, List, Tuple
 from decimal import Decimal
 
 from database import get_db_manager
+from activity_tracker import get_activity_tracker
+from security_monitor import get_security_monitor
+from security_utils import get_input_sanitizer
 
 # Configure logging
 logger = logging.getLogger(__name__)
@@ -21,7 +24,7 @@ class PaymentService:
     """
     
     def __init__(self):
-        """Initialize the payment service with Stripe configuration."""
+        """Initialize the payment service with Stripe configuration and security monitoring."""
         # Get Stripe API keys from environment variables
         self.stripe_secret_key = os.getenv("STRIPE_SECRET_KEY")
         self.stripe_publishable_key = os.getenv("STRIPE_PUBLISHABLE_KEY")
@@ -46,7 +49,12 @@ class PaymentService:
         # Database manager
         self.db = get_db_manager()
         
-        logger.info("Payment service initialized successfully")
+        # Security components
+        self.activity_tracker = get_activity_tracker()
+        self.security_monitor = get_security_monitor()
+        self.input_sanitizer = get_input_sanitizer()
+        
+        logger.info("Payment service initialized successfully with security monitoring")
     
     def get_publishable_key(self) -> str:
         """Get Stripe publishable key for frontend use."""
@@ -119,20 +127,50 @@ class PaymentService:
             logger.error(f"Database error creating customer: {e}")
             raise StripeError(f"Failed to save customer data: {str(e)}")
     
-    def create_checkout_session(self, user_id: int, customer_id: str, success_url: str, cancel_url: str) -> Dict[str, Any]:
+    def create_checkout_session(self, user_id: int, customer_id: str, success_url: str, 
+                               cancel_url: str, source_ip: str = None) -> Dict[str, Any]:
         """
-        Create a Stripe checkout session for Trip Planning subscription.
+        Create a Stripe checkout session for Trip Planning subscription with security monitoring.
         
         Args:
             user_id: Database user ID
             customer_id: Stripe customer ID
             success_url: URL to redirect after successful payment
             cancel_url: URL to redirect after cancelled payment
+            source_ip: Source IP address for security monitoring
             
         Returns:
             Dict containing checkout session details
         """
         try:
+            # Security check: Detect payment anomalies
+            payment_amount = self.trip_planning_price / 100  # Convert to dollars
+            self.security_monitor.detect_suspicious_activity(
+                user_id=user_id,
+                source_ip=source_ip or 'unknown',
+                activity_type='payment',
+                additional_data={
+                    'amount': payment_amount,
+                    'currency': self.currency,
+                    'plan_type': 'trip_planning'
+                }
+            )
+            
+            # Log payment attempt
+            self.activity_tracker.log_payment_activity(
+                user_id=user_id,
+                action_type='payment_attempt',
+                result='pending',
+                amount=payment_amount,
+                currency=self.currency,
+                payment_method='stripe_checkout',
+                source_ip=source_ip,
+                additional_data={
+                    'plan_type': 'trip_planning',
+                    'customer_id': customer_id
+                }
+            )
+            
             # Create checkout session for subscription
             session = stripe.checkout.Session.create(
                 customer=customer_id,
@@ -157,7 +195,8 @@ class PaymentService:
                 cancel_url=cancel_url,
                 metadata={
                     'user_id': str(user_id),
-                    'plan_type': 'trip_planning'
+                    'plan_type': 'trip_planning',
+                    'source_ip': source_ip or 'unknown'
                 },
                 subscription_data={
                     'metadata': {
@@ -167,7 +206,7 @@ class PaymentService:
                 }
             )
             
-            logger.info(f"Created checkout session: {session.id} for user: {user_id}")
+            logger.info(f"Created checkout session: {session.id} for user: {user_id} from {source_ip}")
             
             return {
                 'session_id': session.id,
@@ -176,12 +215,22 @@ class PaymentService:
             }
             
         except stripe.error.StripeError as e:
+            # Log payment failure
+            self.activity_tracker.log_payment_activity(
+                user_id=user_id,
+                action_type='payment_failure',
+                result='failure',
+                amount=payment_amount,
+                currency=self.currency,
+                source_ip=source_ip,
+                additional_data={'error': str(e)}
+            )
             logger.error(f"Stripe error creating checkout session: {e}")
             raise StripeError(f"Failed to create checkout session: {str(e)}")
     
     def handle_successful_payment(self, session_id: str) -> bool:
         """
-        Handle successful payment by updating subscription status.
+        Handle successful payment by updating subscription status with security logging.
         
         Args:
             session_id: Stripe checkout session ID
@@ -200,10 +249,12 @@ class PaymentService:
             # Get subscription details
             subscription = stripe.Subscription.retrieve(session.subscription)
             user_id = int(session.metadata.get('user_id'))
+            source_ip = session.metadata.get('source_ip', 'unknown')
             
             # Calculate subscription period
             current_period_start = datetime.fromtimestamp(subscription.current_period_start)
             current_period_end = datetime.fromtimestamp(subscription.current_period_end)
+            payment_amount = self.trip_planning_price / 100  # Convert to dollars
             
             # Update subscription in database
             result = self.db.execute_update(
@@ -228,9 +279,52 @@ class PaymentService:
             )
             
             if result > 0:
-                logger.info(f"Successfully activated subscription for user: {user_id}")
+                # Log successful payment
+                self.activity_tracker.log_payment_activity(
+                    user_id=user_id,
+                    action_type='payment_success',
+                    result='success',
+                    amount=payment_amount,
+                    currency=self.currency,
+                    payment_method='stripe_checkout',
+                    transaction_id=session_id,
+                    source_ip=source_ip,
+                    additional_data={
+                        'subscription_id': subscription.id,
+                        'plan_type': 'trip_planning',
+                        'period_start': current_period_start.isoformat(),
+                        'period_end': current_period_end.isoformat()
+                    }
+                )
+                
+                # Log subscription activity
+                self.activity_tracker.log_subscription_activity(
+                    user_id=user_id,
+                    action_type='subscription_create',
+                    result='success',
+                    subscription_id=subscription.id,
+                    plan_type='trip_planning',
+                    amount=payment_amount,
+                    source_ip=source_ip,
+                    additional_data={
+                        'stripe_session_id': session_id,
+                        'payment_status': session.payment_status
+                    }
+                )
+                
+                logger.info(f"Successfully activated subscription for user: {user_id} from {source_ip}")
                 return True
             else:
+                # Log failure
+                self.activity_tracker.log_payment_activity(
+                    user_id=user_id,
+                    action_type='payment_failure',
+                    result='failure',
+                    amount=payment_amount,
+                    currency=self.currency,
+                    source_ip=source_ip,
+                    additional_data={'error': 'Database update failed'}
+                )
                 logger.error(f"Failed to update subscription for user: {user_id}")
                 return False
                 

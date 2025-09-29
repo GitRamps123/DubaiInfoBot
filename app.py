@@ -25,6 +25,12 @@ from payment_ui import (
 )
 from trip_planner import TripPlanner
 
+# Import security components
+from security_middleware import get_security_middleware, inject_security_headers, secure_request_context
+from security_monitor import get_security_monitor
+from activity_tracker import get_activity_tracker
+from security_dashboard import render_security_dashboard
+
 # Configure page
 st.set_page_config(
     page_title="Visit Dubai AI Agent",
@@ -33,19 +39,29 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Initialize database and authentication
+# Initialize database, authentication, and security systems
 @st.cache_resource
-def initialize_auth_system():
-    """Initialize authentication system and database."""
+def initialize_systems():
+    """Initialize authentication system, database, and security monitoring."""
     try:
+        # Initialize database
         init_database()
+        
+        # Initialize security components
+        security_monitor = get_security_monitor()
+        activity_tracker = get_activity_tracker()
+        security_middleware = get_security_middleware()
+        
+        # Inject security headers early
+        inject_security_headers()
+        
         return True
     except Exception as e:
-        st.error(f"Failed to initialize authentication system: {e}")
+        st.error(f"Failed to initialize systems: {e}")
         return False
 
-# Initialize auth system
-auth_initialized = initialize_auth_system()
+# Initialize all systems
+systems_initialized = initialize_systems()
 
 
 # Initialize services
@@ -390,7 +406,7 @@ with tab1:
     # Sidebar for authentication and other links
     with st.sidebar:
         # Authentication section
-        if auth_initialized:
+        if systems_initialized:
             auth_ui = get_auth_ui()
             st.header("🔐 Account")
             auth_ui.render_auth_section()
