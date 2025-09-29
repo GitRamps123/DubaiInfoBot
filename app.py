@@ -10,6 +10,17 @@ import re
 from auth_ui import get_auth_ui, get_current_user, is_user_authenticated
 from database import init_database
 
+# Import payment components
+from payment_ui import (
+    get_payment_ui, 
+    handle_payment_callbacks, 
+    is_user_premium, 
+    show_pricing_page,
+    show_subscription_management,
+    get_subscription_badge
+)
+from trip_planner import TripPlanner
+
 # Configure page
 st.set_page_config(
     page_title="Visit Dubai AI Agent",
@@ -41,6 +52,10 @@ def get_dubai_agent():
 @st.cache_resource
 def get_location_service():
     return LocationService()
+
+@st.cache_resource  
+def get_trip_planner():
+    return TripPlanner()
 
 def add_hotel_affiliate_link(response, user_query, message_id=None):
     """Add affiliate link for hotel-related queries - only once per response"""
@@ -338,9 +353,34 @@ st.markdown("""
 """, unsafe_allow_html=True)
 st.markdown("*Your AI-powered assistant for hotels, flights, attractions, and everything Dubai!*")
 
-# Navigation tabs
-tab1 = st.tabs(["💬 Chat Assistant"])[0]
+# Handle payment callbacks first
+if handle_payment_callbacks():
+    st.stop()
 
+# Navigation tabs - add Trip Planning tab
+current_user = get_current_user()
+
+if current_user:
+    # Show subscription badge
+    subscription_badge = get_subscription_badge(current_user['user_id'])
+    
+    # Create tabs based on user status
+    if is_user_premium(current_user['user_id']):
+        tab1, tab2, tab3 = st.tabs([
+            "💬 Chat Assistant", 
+            "🗓️ Trip Planning", 
+            "⚙️ Account"
+        ])
+    else:
+        tab1, tab2, tab3 = st.tabs([
+            "💬 Chat Assistant", 
+            "🌟 Get Premium", 
+            "⚙️ Account"
+        ])
+else:
+    tab1, tab2 = st.tabs(["💬 Chat Assistant", "👤 Login"])
+
+# Chat Assistant Tab
 with tab1:
     # Main chat interface
     # Sidebar for authentication and other links
@@ -553,6 +593,99 @@ with tab1:
                 st.session_state.messages.append({"role": "assistant", "content": error_message})
                 print(f"DEBUG: Added error message to session state, forcing rerun")
                 st.rerun()
+
+# Handle additional tabs if user is logged in
+if current_user:
+    # Tab 2: Trip Planning (Premium) or Get Premium
+    with tab2:
+        if is_user_premium(current_user['user_id']):
+            # Premium Trip Planning Interface
+            st.header("🗓️ AI-Powered Trip Planning")
+            st.markdown(f"Welcome back, {current_user.get('first_name', 'Traveler')}! ✨ **PREMIUM**")
+            
+            trip_planner = get_trip_planner()
+            trip_planner.show_trip_questionnaire()
+        else:
+            # Show pricing page for non-premium users
+            show_pricing_page()
+    
+    # Tab 3: Account Management
+    with tab3:
+        st.header("⚙️ Account Settings")
+        
+        col1, col2 = st.columns([2, 1])
+        
+        with col1:
+            st.subheader("👤 Profile Information")
+            st.markdown(f"**Email:** {current_user['email']}")
+            
+            if current_user.get('first_name') or current_user.get('last_name'):
+                name = f"{current_user.get('first_name', '')} {current_user.get('last_name', '')}".strip()
+                st.markdown(f"**Name:** {name}")
+            
+            # Account created date
+            if current_user.get('created_at'):
+                st.markdown(f"**Member since:** {current_user['created_at'].strftime('%B %Y')}")
+            
+            # Subscription status
+            st.markdown("---")
+            st.subheader("🎯 Subscription Status")
+            
+            if is_user_premium(current_user['user_id']):
+                subscription_status = "✅ **Trip Planning Premium** - Active"
+                st.success(subscription_status)
+                
+                if st.button("🎛️ Manage Subscription", type="secondary"):
+                    show_subscription_management()
+            else:
+                subscription_status = "🆓 **Free Plan** - Limited features"
+                st.info(subscription_status)
+                
+                st.markdown("""
+                **Free Plan includes:**
+                - ✅ General Dubai advice and recommendations
+                - ✅ Location-based suggestions
+                - ✅ Q&A about attractions, dining, and activities
+                
+                **Upgrade to Premium for:**
+                - 🌟 Personalized trip itineraries
+                - 📅 Day-by-day planning
+                - 💰 Budget optimization
+                - 🎯 Interactive customization
+                """)
+                
+                if st.button("🌟 Upgrade to Premium", type="primary"):
+                    show_pricing_page()
+        
+        with col2:
+            st.subheader("🚪 Account Actions")
+            
+            # Logout button
+            if st.button("🚪 Logout", type="secondary", use_container_width=True):
+                auth_ui = get_auth_ui()
+                auth_ui.logout()
+                st.success("Logged out successfully!")
+                st.rerun()
+            
+            # Premium status indicator
+            st.markdown("---")
+            subscription_badge_html = get_subscription_badge(current_user['user_id'])
+            if subscription_badge_html:
+                st.markdown(subscription_badge_html, unsafe_allow_html=True)
+
+else:
+    # Tab 2: Login/Register for non-authenticated users
+    with tab2:
+        st.header("👤 Account Access")
+        
+        auth_ui = get_auth_ui()
+        
+        # Show authentication form
+        if not auth_ui.check_authentication():
+            auth_ui.render_auth_section()
+        else:
+            st.success("You are now logged in!")
+            st.rerun()
 
 
 # Footer
