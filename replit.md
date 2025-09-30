@@ -68,3 +68,40 @@ A structured knowledge base covers key Dubai domains including dining, shopping,
 - **Payment System**: Stripe integration complete (requires API keys for activation)
 
 The application combines enterprise-grade security with SEO-optimized marketing, offering both free Chat Assistant and premium Trip Planning ($9.99/month) tiers.
+
+## Cost Optimization (September 2025)
+
+### Implemented Cost Controls
+To manage autoscale deployment costs, the following optimizations have been implemented:
+
+1. **Response Caching System**:
+   - 24-hour TTL cache for OpenAI API responses
+   - MD5 hash-based cache keys (query + location context)
+   - Automatic cleanup every 50 entries to prevent memory bloat
+   - Persists across Streamlit reruns via @st.cache_resource
+   - Expected impact: 40-60% reduction in duplicate OpenAI calls
+
+2. **Resource Protection Re-enabled**:
+   - Rate limiting: 15 requests/minute, 100 requests/hour per session
+   - Query length limit: 1000 characters maximum
+   - Complexity scoring blocks resource-intensive requests (multi-day itineraries, large groups)
+   - Response truncation at 2000 characters with premium upsell
+   - Expected impact: 30-40% reduction in compute-intensive queries
+
+3. **Database Query Optimization**:
+   - Added index on users.verification_token (filtered, non-null)
+   - Added index on subscriptions.user_id
+   - Added index on subscriptions.stripe_subscription_id (filtered, non-null)
+   - Added index on user_sessions.user_id
+   - Expected impact: 20-30% faster auth/subscription queries
+
+### Alternative Deployment Options
+- **Current**: Autoscale ($1/month + $3.20/million compute units + $1.20/million requests)
+- **Alternative**: Reserved VM Shared Small ($10/month fixed, predictable costs)
+- **Recommendation**: Monitor costs for 1 week with optimizations, then consider Reserved VM if costs remain high
+
+### Monitoring Recommendations
+- Track cache hit rate via console logs: `[CACHE HIT]` vs `[CACHE MISS]`
+- Monitor complexity blocks: look for resource protection rejection messages
+- Review autoscale compute units after 1 week to measure improvement
+- Expected compute reduction: 50-70% based on caching + rate limiting + truncation
