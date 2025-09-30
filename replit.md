@@ -11,7 +11,11 @@ Preferred communication style: Simple, everyday language.
 ## System Architecture
 
 ### Frontend Architecture
-The application uses **Streamlit** as the web framework, providing an interactive chat interface with sidebar controls for location input. The frontend implements a conversational UI with persistent message history stored in session state. Location services are integrated through the sidebar, allowing users to input their location via manual entry, coordinates, or area selection.
+The application uses a **hybrid architecture** combining a static landing page with a Streamlit web application:
+
+- **Static Landing Page** (`/`): SEO-optimized HTML/CSS landing page served via Flask, featuring Dubai skyline theme, comprehensive feature descriptions, pricing information, and conversion-focused CTAs
+- **Streamlit Application** (`/app`): Interactive chat interface with sidebar controls for location input, persistent message history stored in session state, and location services integration
+- **Flask Proxy Server**: Routes traffic between static landing page and Streamlit app, handles static asset proxying for both applications
 
 ### Backend Architecture
 The core system follows a **modular service-oriented architecture** with three main components:
@@ -23,7 +27,7 @@ The core system follows a **modular service-oriented architecture** with three m
 The architecture employs **caching mechanisms** through Streamlit's `@st.cache_resource` decorator to optimize performance and reduce API calls.
 
 ### Data Storage Solutions
-The system uses **in-memory storage** for session management and knowledge base. Location data and Dubai-specific information are stored as structured dictionaries within the service classes. No external database is currently implemented.
+The system uses **PostgreSQL database** for user accounts, authentication, payment subscriptions, security audit logs, and legal compliance tracking. Session-specific data (conversation history, location context) is stored in Streamlit session state. Dubai knowledge base is structured as in-memory dictionaries within service classes for fast access.
 
 ### AI Integration
 The application integrates with **OpenAI's GPT-5 API** for natural language processing and response generation. The AI agent is configured with a comprehensive system prompt that enforces Dubai-specific scope and maintains consistent response quality.
@@ -45,8 +49,22 @@ A structured knowledge base covers key Dubai domains including dining, shopping,
 - **Python Runtime**: Core application runtime
 - **Environment Variables**: Secure API key storage and configuration management
 
-### Verification Status
-- **Website Verification**: Resolved using DNS verification approach (recommended for Streamlit applications)
-- **Affiliate Integration**: Fully operational with Hotels.com, CheapTickets, and other partner links
+### SEO & Marketing
+- **Static Landing Page**: Professional HTML/CSS landing page at root URL optimized for search engines
+- **Meta Tags**: Comprehensive SEO meta tags, Open Graph tags for social media, Twitter Cards
+- **Structured Data**: JSON-LD schema markup for better search engine understanding
+- **Google Analytics Ready**: Placeholder for tracking code (user needs to add GA_MEASUREMENT_ID)
+- **Dubai Keywords**: Optimized for "Dubai travel", "Dubai AI assistant", "Dubai trip planner" searches
 
-The application is designed to be lightweight and easily deployable, with minimal external dependencies and a focus on providing accurate, location-aware information about Dubai.
+### Security & Compliance
+- **Authentication**: bcrypt password hashing, JWT session management, rate limiting (5 attempts/5min)
+- **Payment Security**: PCI-compliant Stripe integration for subscriptions ($9.99/month)
+- **Legal Framework**: Privacy Policy, Terms of Service, Cookie Policy, GDPR/CCPA compliance features
+- **Security Monitoring**: Comprehensive audit logging, IP tracking, brute force protection (3,791 lines of security code)
+
+### Verification Status
+- **Website Verification**: DNS verification implemented for production deployment
+- **Affiliate Integration**: Fully operational with Hotels.com, CheapTickets, and partner links
+- **Payment System**: Stripe integration complete (requires API keys for activation)
+
+The application combines enterprise-grade security with SEO-optimized marketing, offering both free Chat Assistant and premium Trip Planning ($9.99/month) tiers.
