@@ -409,7 +409,7 @@ with tab1:
         if systems_initialized:
             auth_ui = get_auth_ui()
             st.header("🔐 Account")
-            auth_ui.render_auth_section()
+            auth_ui.render_auth_section(context="sidebar")
             st.markdown("---")
         
         st.header("✈️ Helpful Dubai Travel Links")
@@ -702,7 +702,7 @@ else:
         
         # Show authentication form
         if not auth_ui.check_authentication():
-            auth_ui.render_auth_section()
+            auth_ui.render_auth_section(context="main")
         else:
             st.success("You are now logged in!")
             st.rerun()

@@ -52,7 +52,7 @@ class InputSanitizer:
         r'(\bINTO\s+DUMPFILE\b)',
         r'(\bSCRIPT\s*>)',
         r'(xp_cmdshell|sp_executesql)',
-        r'(\\\x[0-9a-fA-F]{2})',  # Hex encoding
+        r'(\\x[0-9a-fA-F]{2})',  # Hex encoding (fixed escape sequence)
         r'(%[0-9a-fA-F]{2})',     # URL encoding of suspicious chars
     ]
     

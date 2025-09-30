@@ -189,16 +189,20 @@ class AuthUI:
         except Exception as e:
             logger.error(f"Logout error in UI: {e}")
     
-    def render_login_form(self) -> bool:
+    def render_login_form(self, form_key_suffix: str = "") -> bool:
         """
         Render login form and handle submission.
+        
+        Args:
+            form_key_suffix: Optional suffix to make form key unique
         
         Returns:
             True if login was successful, False otherwise
         """
         st.subheader("🔐 Login to Your Account")
         
-        with st.form("login_form"):
+        form_key = f"login_form{form_key_suffix}"
+        with st.form(form_key):
             email = st.text_input("Email Address", placeholder="your.email@example.com")
             password = st.text_input("Password", type="password")
             
@@ -231,16 +235,20 @@ class AuthUI:
         
         return False
     
-    def render_registration_form(self) -> bool:
+    def render_registration_form(self, form_key_suffix: str = "") -> bool:
         """
         Render registration form and handle submission.
+        
+        Args:
+            form_key_suffix: Optional suffix to make form key unique
         
         Returns:
             True if registration was successful, False otherwise
         """
         st.subheader("📝 Create Your Account")
         
-        with st.form("registration_form"):
+        form_key = f"registration_form{form_key_suffix}"
+        with st.form(form_key):
             col1, col2 = st.columns(2)
             with col1:
                 first_name = st.text_input("First Name (Optional)")
@@ -261,25 +269,16 @@ class AuthUI:
             
             # Individual acceptance checkboxes for better compliance
             terms_accepted = st.checkbox(
-                "I have read and agree to the [Terms of Service](#terms-of-service)", 
+                "I have read and agree to the Terms of Service", 
                 help="Review our Terms of Service that govern use of Dubai AI Agent"
             )
             privacy_accepted = st.checkbox(
-                "I have read and agree to the [Privacy Policy](#privacy-policy)", 
+                "I have read and agree to the Privacy Policy", 
                 help="Review our Privacy Policy explaining how we handle your personal data"
             )
             
-            # Quick links to legal documents
-            col1, col2, col3 = st.columns(3)
-            with col1:
-                if st.button("📋 View Terms", help="Opens Terms of Service", key="view_terms_reg"):
-                    st.session_state.show_legal_page = "terms"
-            with col2:
-                if st.button("🔒 View Privacy Policy", help="Opens Privacy Policy", key="view_privacy_reg"):
-                    st.session_state.show_legal_page = "privacy"
-            with col3:
-                if st.button("🍪 Cookie Policy", help="Opens Cookie Policy", key="view_cookies_reg"):
-                    st.session_state.show_legal_page = "cookies"
+            # Note about legal documents (links removed from form to fix Streamlit error)
+            st.caption("💡 Legal documents are available in the footer below")
             
             col1, col2 = st.columns(2)
             with col1:
@@ -421,7 +420,27 @@ class AuthUI:
         # Account settings
         with st.expander("⚙️ Account Settings"):
             st.write("**Change Password**")
-            st.info("Password change functionality coming soon...")
+            
+            with st.form("change_password_form"):
+                current_password = st.text_input("Current Password", type="password")
+                new_password = st.text_input("New Password", type="password")
+                confirm_new_password = st.text_input("Confirm New Password", type="password")
+                
+                if st.form_submit_button("Change Password"):
+                    if not current_password or not new_password or not confirm_new_password:
+                        st.error("Please fill in all password fields")
+                    elif new_password != confirm_new_password:
+                        st.error("New passwords do not match")
+                    else:
+                        with st.spinner("Changing password..."):
+                            success, message = self.auth_service.change_password(
+                                user['id'], current_password, new_password
+                            )
+                        
+                        if success:
+                            st.success(message)
+                        else:
+                            st.error(message)
             
         # Privacy and data management
         with st.expander("🔒 Privacy & Data Management"):
@@ -454,32 +473,14 @@ class AuthUI:
         # Show privacy dashboard if requested
         if getattr(st.session_state, 'show_privacy_dashboard', False):
             self._show_privacy_dashboard()
-            
-            with st.form("change_password_form"):
-                current_password = st.text_input("Current Password", type="password")
-                new_password = st.text_input("New Password", type="password")
-                confirm_new_password = st.text_input("Confirm New Password", type="password")
-                
-                if st.form_submit_button("Change Password"):
-                    if not current_password or not new_password or not confirm_new_password:
-                        st.error("Please fill in all password fields")
-                    elif new_password != confirm_new_password:
-                        st.error("New passwords do not match")
-                    else:
-                        with st.spinner("Changing password..."):
-                            success, message = self.auth_service.change_password(
-                                user['id'], current_password, new_password
-                            )
-                        
-                        if success:
-                            st.success(message)
-                        else:
-                            st.error(message)
     
-    def render_auth_section(self):
+    def render_auth_section(self, context: str = ""):
         """
         Render the complete authentication section.
         This is the main method to call in the sidebar or main app.
+        
+        Args:
+            context: Optional context string to ensure unique form keys (e.g., "sidebar", "main")
         """
         # Ensure session state is initialized first
         self._init_session_state()
@@ -491,11 +492,14 @@ class AuthUI:
             # Show user dashboard
             self.render_user_dashboard()
         else:
+            # Create form key suffix based on context
+            form_suffix = f"_{context}" if context else ""
+            
             # Show login or registration form based on mode
             if st.session_state.auth_mode == 'login':
-                self.render_login_form()
+                self.render_login_form(form_key_suffix=form_suffix)
             else:
-                self.render_registration_form()
+                self.render_registration_form(form_key_suffix=form_suffix)
     
     def get_current_user(self) -> Optional[Dict[str, Any]]:
         """
