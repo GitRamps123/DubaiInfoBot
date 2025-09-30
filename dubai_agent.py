@@ -191,7 +191,18 @@ class ResourceProtection:
         # Allow reasonable response lengths
         if len(response) <= self.MAX_RESPONSE_LENGTH:
             return response
-        return response
+        
+        # Truncate and add notice
+        truncated = response[:self.MAX_RESPONSE_LENGTH]
+        # Find last complete sentence
+        last_period = truncated.rfind('.')
+        last_newline = truncated.rfind('\n')
+        cutoff = max(last_period, last_newline)
+        
+        if cutoff > self.MAX_RESPONSE_LENGTH * 0.8:  # If we can cut at a good point
+            truncated = truncated[:cutoff + 1]
+        
+        return truncated + "\n\n[Response truncated for efficiency. For detailed trip planning, please use the Trip Planner premium feature.]"
 
 class DubaiAgent:
     def __init__(self):
@@ -778,8 +789,10 @@ RESPONSE FORMAT: Comprehensive and detailed responses with organized information
             response_text = content.strip()
             self.response_cache.set(user_query, location_str, response_text)
             
-            # Periodic cache cleanup to prevent memory bloat
-            if len(self.response_cache.cache) % 50 == 0:
+            # Periodic cache cleanup to prevent memory bloat (every 50 entries)
+            cache_size = len(self.response_cache.cache)
+            if cache_size >= 50 and cache_size % 50 == 0:
+                print(f"[CACHE CLEANUP] Triggering cleanup at {cache_size} entries")
                 self.response_cache.clear_old_entries()
             
             # Apply resource protection length limit before returning
