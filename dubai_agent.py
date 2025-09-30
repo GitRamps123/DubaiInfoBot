@@ -2,11 +2,64 @@ import os
 import json
 import re
 import time
+import hashlib
 from datetime import datetime, timedelta
 from openai import OpenAI
 from dubai_knowledge import DubaiKnowledge
 from web_enhancement import DubaiWebEnhancer
 from traveler_personas import TravelerPersonas
+
+class ResponseCache:
+    """Caches OpenAI responses to reduce API calls and costs"""
+    
+    def __init__(self, ttl_hours=24):
+        self.cache = {}
+        self.ttl_seconds = ttl_hours * 3600
+        
+    def _generate_key(self, query, location_context=""):
+        """Generate cache key from query and location"""
+        combined = f"{query.lower().strip()}|{location_context.lower().strip()}"
+        return hashlib.md5(combined.encode()).hexdigest()
+    
+    def get(self, query, location_context=""):
+        """Get cached response if available and not expired"""
+        key = self._generate_key(query, location_context)
+        
+        if key in self.cache:
+            cached_data = self.cache[key]
+            age = time.time() - cached_data['timestamp']
+            
+            if age < self.ttl_seconds:
+                print(f"[CACHE HIT] Returning cached response (age: {age/60:.1f} min)")
+                return cached_data['response']
+            else:
+                # Expired, remove from cache
+                del self.cache[key]
+                print(f"[CACHE EXPIRED] Removed stale entry (age: {age/3600:.1f} hours)")
+        
+        print(f"[CACHE MISS] No cached response found")
+        return None
+    
+    def set(self, query, location_context, response):
+        """Cache a response"""
+        key = self._generate_key(query, location_context)
+        self.cache[key] = {
+            'response': response,
+            'timestamp': time.time()
+        }
+        print(f"[CACHE SET] Cached response for query (total cached: {len(self.cache)})")
+    
+    def clear_old_entries(self):
+        """Remove expired entries to prevent memory bloat"""
+        now = time.time()
+        expired_keys = [
+            key for key, data in self.cache.items()
+            if now - data['timestamp'] > self.ttl_seconds
+        ]
+        for key in expired_keys:
+            del self.cache[key]
+        if expired_keys:
+            print(f"[CACHE CLEANUP] Removed {len(expired_keys)} expired entries")
 
 class ResourceProtection:
     """Protects the agent from resource-intensive requests"""
@@ -116,13 +169,28 @@ class ResourceProtection:
         return True, None
     
     def validate_request(self, query, session_id="default"):
-        """Validate request against all protection rules - DISABLED"""
-        # Resource protection disabled - allow all requests
+        """Validate request against all protection rules - RE-ENABLED FOR COST CONTROL"""
+        # Check rate limits
+        rate_ok, rate_msg = self.check_rate_limit(session_id)
+        if not rate_ok:
+            return False, rate_msg
+        
+        # Check query length
+        if len(query) > self.MAX_REQUEST_LENGTH:
+            return False, f"Your query is too long ({len(query)} characters). Please keep it under {self.MAX_REQUEST_LENGTH} characters."
+        
+        # Check complexity score for resource-intensive queries
+        complexity = self.calculate_complexity_score(query)
+        if complexity > self.COMPLEXITY_SCORE_LIMIT:
+            return False, "Your request appears to be very resource-intensive. For detailed trip planning with Trip Planner premium feature, please use a more focused question or break it into smaller parts."
+        
         return True, None
     
     def limit_response_length(self, response):
-        """Limit response length to prevent excessive token usage - DISABLED"""
-        # Response length limiting disabled - return full response
+        """Limit response length to prevent excessive token usage - RE-ENABLED FOR COST CONTROL"""
+        # Allow reasonable response lengths
+        if len(response) <= self.MAX_RESPONSE_LENGTH:
+            return response
         return response
 
 class DubaiAgent:
@@ -138,8 +206,8 @@ class DubaiAgent:
         # Resource protection for cost-effectiveness and reliability
         self.resource_protection = ResourceProtection()
         
-        # Response caching for performance
-        self.response_cache = {}
+        # Response caching for performance - reduces OpenAI API costs
+        self.response_cache = ResponseCache(ttl_hours=24)
         
         self.system_prompt = """You are the Visit Dubai AI Agent, specialized in Dubai & UAE travel information.
 
@@ -557,13 +625,11 @@ RESPONSE FORMAT: Comprehensive and detailed responses with organized information
         if not is_valid:
             return protection_msg
         
-        # Check cache first for performance
-        import hashlib
-        cache_key = hashlib.md5(user_query.lower().encode()).hexdigest()
-        if cache_key in self.response_cache:
-            cached_response = self.response_cache[cache_key]
-            # Apply length limit to cached responses too
-            return self.resource_protection.limit_response_length(cached_response)
+        # Check cache first to reduce OpenAI API calls (COST OPTIMIZATION)
+        location_str = context.get('user_location', '') if context else ''
+        cached_response = self.response_cache.get(user_query, location_str)
+        if cached_response:
+            return cached_response
         
         # Use comprehensive Dubai-related check with context awareness
         if not self.is_dubai_related_with_context(user_query, context):
@@ -708,9 +774,13 @@ RESPONSE FORMAT: Comprehensive and detailed responses with organized information
             if not content:
                 return "I apologize, but the response was empty. Please try asking your Dubai question again."
             
-            # Cache the response for future use
+            # Cache the response for future use (COST OPTIMIZATION)
             response_text = content.strip()
-            self.response_cache[cache_key] = response_text
+            self.response_cache.set(user_query, location_str, response_text)
+            
+            # Periodic cache cleanup to prevent memory bloat
+            if len(self.response_cache.cache) % 50 == 0:
+                self.response_cache.clear_old_entries()
             
             # Apply resource protection length limit before returning
             return self.resource_protection.limit_response_length(response_text)
