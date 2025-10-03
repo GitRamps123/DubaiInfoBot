@@ -81,36 +81,42 @@ class PaymentUI:
             # Pricing card
             st.markdown("""
             <div style="border: 2px solid #1f77b4; border-radius: 10px; padding: 20px; background-color: #f0f8ff; margin: 20px 0;">
-                <h3 style="text-align: center; color: #1f77b4; margin-top: 0;">Trip Planning Premium</h3>
+                <h3 style="text-align: center; color: #1f77b4; margin-top: 0;">30-Day Access Pass</h3>
                 <div style="text-align: center;">
                     <div style="font-size: 48px; font-weight: bold; color: #1f77b4;">$9.99</div>
-                    <div style="font-size: 16px; color: #666; margin-bottom: 20px;">per month</div>
+                    <div style="font-size: 16px; color: #666; margin-bottom: 20px;">one-time for 30 days</div>
                     <div style="background-color: #e8f4fd; padding: 10px; border-radius: 5px; margin-bottom: 20px;">
-                        <strong>🎉 Limited Time Offer</strong><br>
-                        First month only $4.99!
+                        <strong>✨ Tourist-Friendly</strong><br>
+                        No subscription • No auto-renewal
                     </div>
                 </div>
             </div>
             """, unsafe_allow_html=True)
             
-            # Check authentication and subscription status
+            # Check authentication and access pass status
             current_user = get_current_user()
             if current_user:
                 if self.service_available:
-                    subscription = self.payment_service.get_user_subscription(current_user['user_id'])
-                    is_active = self.payment_service.is_subscription_active(current_user['user_id'])
+                    active_pass = self.payment_service.get_active_access_pass(current_user['user_id'])
                     
-                    if is_active:
-                        st.success("✅ You have an active subscription!")
-                        if st.button("Manage Subscription", type="secondary"):
+                    if active_pass:
+                        days_left = active_pass.get('days_remaining', 0)
+                        is_expiring_soon = active_pass.get('is_expiring_soon', False)
+                        
+                        if is_expiring_soon and days_left > 0:
+                            st.warning(f"⏰ Your 30-day pass expires in {days_left} day(s)!")
+                        elif days_left > 0:
+                            st.success(f"✅ You have an active 30-day pass! ({days_left} days remaining)")
+                        
+                        if st.button("View Pass Details", type="secondary"):
                             self.show_subscription_management()
                     else:
-                        if st.button("🚀 Start Premium Trip Planning", type="primary", use_container_width=True):
+                        if st.button("🚀 Get 30-Day Access Pass", type="primary", use_container_width=True):
                             self.initiate_checkout(current_user)
                 else:
                     st.error("Payment system is currently unavailable. Please try again later.")
             else:
-                st.info("👆 Please log in to subscribe to Trip Planning Premium")
+                st.info("👆 Please log in to get your 30-day access pass")
                 if st.button("Log In", type="secondary", use_container_width=True):
                     st.session_state.auth_mode = 'login'
                     st.rerun()
@@ -146,17 +152,17 @@ class PaymentUI:
         st.markdown("---")
         st.subheader("❓ Frequently Asked Questions")
         
-        with st.expander("Can I cancel my subscription anytime?"):
-            st.write("Yes! You can cancel your subscription at any time. You'll continue to have access until the end of your current billing period.")
+        with st.expander("Will my access auto-renew?"):
+            st.write("No! This is a one-time payment for 30 days of access. There's no auto-renewal or recurring charges. Perfect for tourists and visitors!")
         
-        with st.expander("What if I'm not satisfied with the trip planning?"):
-            st.write("We offer a 7-day money-back guarantee. If you're not completely satisfied, contact us for a full refund.")
+        with st.expander("What happens after 30 days?"):
+            st.write("After 30 days, your access to premium trip planning features expires. You can purchase another 30-day pass anytime if you need more detailed planning.")
         
         with st.expander("How is this different from free trip advice?"):
             st.write("Premium trip planning provides detailed, personalized itineraries with specific recommendations, timing, and budget breakdowns. The free version offers general advice and suggestions.")
         
-        with st.expander("Can I use this for multiple trips?"):
-            st.write("Absolutely! Your subscription gives you unlimited access to create as many trip plans as you want for Dubai and the UAE.")
+        with st.expander("Can I use this for multiple trips within 30 days?"):
+            st.write("Absolutely! Your 30-day pass gives you unlimited access to create as many trip plans as you want for Dubai and the UAE during the access period.")
         
         with st.expander("Is my payment information secure?"):
             st.write("Yes! We use Stripe for payment processing, which meets the highest security standards. We never store your credit card information.")
@@ -213,12 +219,12 @@ class PaymentUI:
             logger.error(f"Unexpected checkout error: {e}")
     
     def show_subscription_management(self):
-        """Display subscription management interface."""
-        st.header("🎛️ Manage Your Subscription")
+        """Display access pass management interface."""
+        st.header("🎟️ Your Access Pass")
         
         current_user = get_current_user()
         if not current_user:
-            st.error("Please log in to manage your subscription.")
+            st.error("Please log in to view your access pass.")
             return
         
         if not self.service_available:
@@ -226,85 +232,66 @@ class PaymentUI:
             return
         
         try:
-            # Get subscription details
-            subscription = self.payment_service.get_user_subscription(current_user['user_id'])
-            is_active = self.payment_service.is_subscription_active(current_user['user_id'])
+            # Get active access pass
+            active_pass = self.payment_service.get_active_access_pass(current_user['user_id'])
+            all_passes = self.payment_service.get_user_access_passes(current_user['user_id'])
             
-            if not subscription:
-                st.info("You don't have a subscription yet.")
-                if st.button("Subscribe to Trip Planning Premium"):
+            if not active_pass and not all_passes:
+                st.info("You don't have an access pass yet.")
+                if st.button("Get 30-Day Access Pass"):
                     self.show_pricing_page()
                 return
             
-            # Display subscription status
-            col1, col2 = st.columns([2, 1])
-            
-            with col1:
-                st.subheader("Current Subscription")
+            # Display active pass if exists
+            if active_pass:
+                col1, col2 = st.columns([2, 1])
                 
-                status_color = {
-                    'active': 'green',
-                    'cancelled': 'orange',
-                    'expired': 'red',
-                    'payment_failed': 'red',
-                    'inactive': 'gray'
-                }.get(subscription['status'], 'gray')
-                
-                st.markdown(f"""
-                **Plan:** Trip Planning Premium  
-                **Status:** <span style="color: {status_color};">●</span> {subscription['status'].title()}  
-                **Price:** ${subscription.get('amount_cents', 999) / 100:.2f}/month  
-                """, unsafe_allow_html=True)
-                
-                if subscription.get('current_period_end'):
-                    if is_active:
-                        st.success(f"✅ Active until: {subscription['current_period_end'].strftime('%B %d, %Y')}")
-                    else:
-                        st.warning(f"⚠️ Expired on: {subscription['current_period_end'].strftime('%B %d, %Y')}")
-                
-                # Show what's included
-                st.markdown("""
-                **Included in your plan:**
-                - ✅ Unlimited personalized trip itineraries
-                - ✅ Smart budget optimization
-                - ✅ Transportation planning
-                - ✅ Accommodation suggestions
-                - ✅ Interactive planning tools
-                """)
-            
-            with col2:
-                st.subheader("Quick Actions")
-                
-                if is_active:
-                    # Billing portal button
-                    if subscription.get('stripe_customer_id'):
-                        if st.button("💳 Billing & Payment Methods", use_container_width=True):
-                            billing_url = self.payment_service.create_billing_portal_session(
-                                customer_id=subscription['stripe_customer_id'],
-                                return_url="http://0.0.0.0:5000/"
-                            )
-                            if billing_url:
-                                components.html(f"""
-                                <script>
-                                    window.open("{billing_url}", "_blank");
-                                </script>
-                                <p><a href="{billing_url}" target="_blank">Open Billing Portal</a></p>
-                                """, height=50)
+                with col1:
+                    st.subheader("Current Access Pass")
                     
-                    # Cancel subscription
-                    if subscription['status'] == 'active':
-                        if st.button("❌ Cancel Subscription", use_container_width=True, type="secondary"):
-                            if st.checkbox("I understand I'll lose access to premium features"):
-                                success, message = self.payment_service.cancel_subscription(current_user['user_id'])
-                                if success:
-                                    st.success(message)
-                                    st.rerun()
-                                else:
-                                    st.error(message)
-                else:
-                    # Reactivate subscription
-                    if st.button("🚀 Reactivate Premium", use_container_width=True, type="primary"):
+                    days_left = active_pass.get('days_remaining', 0)
+                    expiry_date = active_pass.get('expiry_date')
+                    purchase_date = active_pass.get('purchase_date')
+                    is_expiring_soon = active_pass.get('is_expiring_soon', False)
+                    
+                    status_color = 'orange' if is_expiring_soon else 'green'
+                    
+                    st.markdown(f"""
+                    **Pass #:** {active_pass.get('pass_number', 1)}  
+                    **Status:** <span style="color: {status_color};">●</span> Active  
+                    **Days Remaining:** {days_left} days  
+                    **Purchased:** {purchase_date.strftime('%B %d, %Y') if purchase_date else 'N/A'}  
+                    **Expires:** {expiry_date.strftime('%B %d, %Y at %I:%M %p') if expiry_date else 'N/A'}  
+                    """, unsafe_allow_html=True)
+                    
+                    if is_expiring_soon:
+                        st.warning(f"⏰ Your pass expires in {days_left} day(s)!")
+                    else:
+                        st.success(f"✅ Active for {days_left} more day(s)")
+                    
+                    # Show what's included
+                    st.markdown("""
+                    **Included with your pass:**
+                    - ✅ Unlimited personalized trip itineraries
+                    - ✅ Smart budget optimization
+                    - ✅ Transportation planning
+                    - ✅ Accommodation suggestions
+                    - ✅ Interactive planning tools
+                    """)
+                
+                with col2:
+                    st.subheader("Quick Actions")
+                    
+                    # Purchase another pass
+                    if st.button("🔄 Buy Another 30-Day Pass", use_container_width=True, type="primary"):
                         self.initiate_checkout(current_user)
+                    
+                    st.info("💡 **Tip:** Purchase another pass anytime to extend your access!")
+            else:
+                # No active pass, but has history
+                st.warning("⚠️ You don't currently have an active access pass.")
+                if st.button("🚀 Get New 30-Day Pass", use_container_width=True, type="primary"):
+                    self.initiate_checkout(current_user)
             
             # Payment history
             st.markdown("---")
