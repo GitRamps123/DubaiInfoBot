@@ -67,21 +67,25 @@ systems_initialized = initialize_systems()
 def show_landing_page():
     """Display the static landing page content within Streamlit"""
     
-    # Custom CSS for landing page styling
+    # Custom CSS for landing page styling - Gold & Black theme
     st.markdown("""
     <style>
     .landing-hero {
         text-align: center;
         padding: 60px 20px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
         border-radius: 10px;
         color: white;
         margin-bottom: 40px;
+        border: 2px solid rgba(212, 175, 55, 0.3);
     }
     .landing-hero h1 {
         font-size: 3em;
         margin-bottom: 20px;
-        color: white;
+        background: linear-gradient(135deg, #D4AF37, #f4e5b2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
     }
     .landing-hero p {
         font-size: 1.3em;
@@ -90,25 +94,39 @@ def show_landing_page():
     }
     .feature-card {
         padding: 30px;
-        background: white;
+        background: rgba(26, 26, 46, 0.6);
+        border: 1px solid rgba(212, 175, 55, 0.2);
         border-radius: 10px;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        box-shadow: 0 2px 10px rgba(212, 175, 55, 0.1);
         margin-bottom: 20px;
         text-align: center;
+        transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+        border-color: #D4AF37;
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
     }
     .feature-card h3 {
-        color: #667eea;
+        background: linear-gradient(135deg, #D4AF37, #f4e5b2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
         margin-bottom: 15px;
     }
+    .feature-card p {
+        color: rgba(255, 255, 255, 0.8);
+    }
     .cta-button {
-        background: #667eea;
-        color: white;
+        background: linear-gradient(135deg, #D4AF37, #f4e5b2);
+        color: #1a1a2e;
         padding: 15px 40px;
         font-size: 1.2em;
         border-radius: 30px;
         text-decoration: none;
         display: inline-block;
         margin-top: 20px;
+        font-weight: bold;
     }
     </style>
     """, unsafe_allow_html=True)
@@ -183,9 +201,9 @@ def show_landing_page():
     st.markdown("<br><br>", unsafe_allow_html=True)
     st.markdown("---")
     st.markdown("""
-    <div style="text-align: center; padding: 20px; color: #666;">
-        <p><strong>Trusted by tourists, residents, and nationals</strong></p>
-        <p>Your personal guide to the best of Dubai | Powered by AI | Available 24/7</p>
+    <div style="text-align: center; padding: 20px;">
+        <p style="color: #D4AF37; font-weight: bold; font-size: 1.1em;">Trusted by tourists, residents, and nationals</p>
+        <p style="color: rgba(255, 255, 255, 0.7);">Your personal guide to the best of Dubai | Powered by AI | Available 24/7</p>
     </div>
     """, unsafe_allow_html=True)
 
