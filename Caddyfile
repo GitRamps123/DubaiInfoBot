@@ -1,0 +1,35 @@
+:5000 {
+	# Landing page routes (Flask on port 5001)
+	route / {
+		reverse_proxy localhost:5001
+	}
+	
+	route /assets/* {
+		reverse_proxy localhost:5001
+	}
+	
+	# Streamlit app routes (port 8501)
+	route /app/* {
+		reverse_proxy localhost:8501
+	}
+	
+	route /static/* {
+		reverse_proxy localhost:8501
+	}
+	
+	route /_stcore/* {
+		reverse_proxy localhost:8501
+	}
+	
+	route /healthz {
+		reverse_proxy localhost:8501
+	}
+	
+	route /vendor/* {
+		reverse_proxy localhost:8501
+	}
+	
+	route /component/* {
+		reverse_proxy localhost:8501
+	}
+}

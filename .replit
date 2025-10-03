@@ -2,7 +2,7 @@ modules = ["python-3.11", "python3", "postgresql-16"]
 
 [nix]
 channel = "stable-25_05"
-packages = ["cargo", "file", "libiconv", "rustc"]
+packages = ["cargo", "file", "glibcLocales", "libiconv", "rustc", "caddy"]
 
 [deployment]
 deploymentTarget = "autoscale"
@@ -29,7 +29,7 @@ outputType = "webview"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "python server.py"
+args = "python3 start_all.py"
 waitForPort = 5000
 
 [[ports]]
