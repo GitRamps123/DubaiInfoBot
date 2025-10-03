@@ -638,6 +638,7 @@ RESPONSE FORMAT: Comprehensive and detailed responses with organized information
         
         # Check cache first to reduce OpenAI API calls (COST OPTIMIZATION)
         location_str = context.get('user_location', '') if context else ''
+        location_str = location_str if location_str else ''  # Ensure not None
         cached_response = self.response_cache.get(user_query, location_str)
         if cached_response:
             return cached_response
