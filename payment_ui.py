@@ -467,13 +467,13 @@ def handle_payment_callbacks():
     return False
 
 def is_user_premium(user_id: int) -> bool:
-    """Check if user has premium subscription."""
+    """Check if user has active 30-day access pass."""
     if not is_payment_service_available():
         return False
     
     try:
         payment_service = get_payment_service()
-        return payment_service.is_subscription_active(user_id)
+        return payment_service.is_access_pass_active(user_id)
     except Exception as e:
         logger.error(f"Error checking premium status: {e}")
         return False

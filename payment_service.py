@@ -40,11 +40,12 @@ class PaymentService:
         # Configure Stripe
         stripe.api_key = self.stripe_secret_key
         
-        # Trip Planning pricing configuration
+        # Trip Planning pricing configuration (30-day access pass)
         self.trip_planning_price = 999  # $9.99 in cents
         self.currency = "usd"
-        self.plan_name = "Trip Planning Premium"
-        self.plan_description = "AI-powered Dubai trip planning with personalized itineraries"
+        self.plan_name = "30-Day Access Pass"
+        self.plan_description = "Unlimited Dubai trip planning for 30 days - No subscription, no auto-renewal"
+        self.pass_duration_days = 30  # Access pass valid for 30 days
         
         # Database manager
         self.db = get_db_manager()
@@ -130,7 +131,7 @@ class PaymentService:
     def create_checkout_session(self, user_id: int, customer_id: str, success_url: str, 
                                cancel_url: str, source_ip: str = None) -> Dict[str, Any]:
         """
-        Create a Stripe checkout session for Trip Planning subscription with security monitoring.
+        Create a Stripe checkout session for 30-day access pass (one-time payment).
         
         Args:
             user_id: Database user ID
@@ -152,7 +153,7 @@ class PaymentService:
                 additional_data={
                     'amount': payment_amount,
                     'currency': self.currency,
-                    'plan_type': 'trip_planning'
+                    'plan_type': '30_day_access_pass'
                 }
             )
             
@@ -166,12 +167,12 @@ class PaymentService:
                 payment_method='stripe_checkout',
                 source_ip=source_ip,
                 additional_data={
-                    'plan_type': 'trip_planning',
+                    'plan_type': '30_day_access_pass',
                     'customer_id': customer_id
                 }
             )
             
-            # Create checkout session for subscription
+            # Create checkout session for ONE-TIME payment (not subscription)
             session = stripe.checkout.Session.create(
                 customer=customer_id,
                 payment_method_types=['card'],
@@ -183,30 +184,22 @@ class PaymentService:
                             'description': self.plan_description,
                         },
                         'unit_amount': self.trip_planning_price,
-                        'recurring': {
-                            'interval': 'month',
-                            'interval_count': 1,
-                        },
+                        # NO recurring - this is one-time payment
                     },
                     'quantity': 1,
                 }],
-                mode='subscription',
+                mode='payment',  # Changed from 'subscription' to 'payment'
                 success_url=success_url,
                 cancel_url=cancel_url,
                 metadata={
                     'user_id': str(user_id),
-                    'plan_type': 'trip_planning',
-                    'source_ip': source_ip or 'unknown'
-                },
-                subscription_data={
-                    'metadata': {
-                        'user_id': str(user_id),
-                        'plan_type': 'trip_planning'
-                    }
+                    'plan_type': '30_day_access_pass',
+                    'source_ip': source_ip or 'unknown',
+                    'duration_days': str(self.pass_duration_days)
                 }
             )
             
-            logger.info(f"Created checkout session: {session.id} for user: {user_id} from {source_ip}")
+            logger.info(f"Created 30-day pass checkout session: {session.id} for user: {user_id} from {source_ip}")
             
             return {
                 'session_id': session.id,
@@ -230,7 +223,7 @@ class PaymentService:
     
     def handle_successful_payment(self, session_id: str) -> bool:
         """
-        Handle successful payment by updating subscription status with security logging.
+        Handle successful payment by creating a 30-day access pass.
         
         Args:
             session_id: Stripe checkout session ID
@@ -246,39 +239,47 @@ class PaymentService:
                 logger.warning(f"Session {session_id} payment not completed")
                 return False
             
-            # Get subscription details
-            subscription = stripe.Subscription.retrieve(session.subscription)
+            # Get payment details
             user_id = int(session.metadata.get('user_id'))
             source_ip = session.metadata.get('source_ip', 'unknown')
-            
-            # Calculate subscription period
-            current_period_start = datetime.fromtimestamp(subscription.current_period_start)
-            current_period_end = datetime.fromtimestamp(subscription.current_period_end)
+            payment_intent_id = session.payment_intent
             payment_amount = self.trip_planning_price / 100  # Convert to dollars
             
-            # Update subscription in database
-            result = self.db.execute_update(
+            # Calculate access pass period (30 days from now)
+            purchase_date = datetime.now()
+            expiry_date = purchase_date + timedelta(days=self.pass_duration_days)
+            
+            # Get current pass number for this user
+            existing_passes = self.db.execute_query(
+                "SELECT MAX(pass_number) as max_pass FROM access_passes WHERE user_id = %s;",
+                (user_id,),
+                fetch_one=True
+            )
+            pass_number = (existing_passes['max_pass'] or 0) + 1 if existing_passes else 1
+            
+            # Create access pass in database
+            pass_id = self.db.execute_insert(
                 """
-                UPDATE subscriptions 
-                SET stripe_subscription_id = %s,
-                    status = %s,
-                    amount_cents = %s,
-                    current_period_start = %s,
-                    current_period_end = %s,
-                    updated_at = CURRENT_TIMESTAMP
-                WHERE user_id = %s;
+                INSERT INTO access_passes (
+                    user_id, purchase_date, expiry_date, amount_paid, 
+                    stripe_payment_id, is_active, pass_number, created_at, updated_at
+                )
+                VALUES (%s, %s, %s, %s, %s, %s, %s, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+                RETURNING id;
                 """,
                 (
-                    subscription.id,
-                    'active',
+                    user_id,
+                    purchase_date,
+                    expiry_date,
                     self.trip_planning_price,
-                    current_period_start,
-                    current_period_end,
-                    user_id
-                )
+                    payment_intent_id,
+                    True,
+                    pass_number
+                ),
+                return_id=True
             )
             
-            if result > 0:
+            if pass_id:
                 # Log successful payment
                 self.activity_tracker.log_payment_activity(
                     user_id=user_id,
@@ -290,29 +291,16 @@ class PaymentService:
                     transaction_id=session_id,
                     source_ip=source_ip,
                     additional_data={
-                        'subscription_id': subscription.id,
-                        'plan_type': 'trip_planning',
-                        'period_start': current_period_start.isoformat(),
-                        'period_end': current_period_end.isoformat()
+                        'access_pass_id': pass_id,
+                        'plan_type': '30_day_access_pass',
+                        'purchase_date': purchase_date.isoformat(),
+                        'expiry_date': expiry_date.isoformat(),
+                        'pass_number': pass_number,
+                        'payment_intent_id': payment_intent_id
                     }
                 )
                 
-                # Log subscription activity
-                self.activity_tracker.log_subscription_activity(
-                    user_id=user_id,
-                    action_type='subscription_create',
-                    result='success',
-                    subscription_id=subscription.id,
-                    plan_type='trip_planning',
-                    amount=payment_amount,
-                    source_ip=source_ip,
-                    additional_data={
-                        'stripe_session_id': session_id,
-                        'payment_status': session.payment_status
-                    }
-                )
-                
-                logger.info(f"Successfully activated subscription for user: {user_id} from {source_ip}")
+                logger.info(f"Successfully created 30-day access pass #{pass_number} for user: {user_id} from {source_ip} (expires: {expiry_date})")
                 return True
             else:
                 # Log failure
@@ -323,9 +311,9 @@ class PaymentService:
                     amount=payment_amount,
                     currency=self.currency,
                     source_ip=source_ip,
-                    additional_data={'error': 'Database update failed'}
+                    additional_data={'error': 'Database insert failed'}
                 )
-                logger.error(f"Failed to update subscription for user: {user_id}")
+                logger.error(f"Failed to create access pass for user: {user_id}")
                 return False
                 
         except stripe.error.StripeError as e:
@@ -460,6 +448,155 @@ class PaymentService:
         except Exception as e:
             logger.error(f"Database error cancelling subscription: {e}")
             return False, "Failed to update subscription status"
+    
+    # ==================== ACCESS PASS METHODS (30-DAY SYSTEM) ====================
+    
+    def get_user_access_passes(self, user_id: int) -> List[Dict[str, Any]]:
+        """
+        Get all access passes for a user (active and expired).
+        
+        Args:
+            user_id: Database user ID
+            
+        Returns:
+            List of access pass records
+        """
+        try:
+            passes = self.db.execute_query(
+                """
+                SELECT * FROM access_passes 
+                WHERE user_id = %s 
+                ORDER BY purchase_date DESC;
+                """,
+                (user_id,),
+                fetch_all=True
+            )
+            
+            if passes:
+                return [dict(p) for p in passes]
+            return []
+            
+        except Exception as e:
+            logger.error(f"Error retrieving access passes for user {user_id}: {e}")
+            return []
+    
+    def is_access_pass_active(self, user_id: int) -> bool:
+        """
+        Check if user has an active 30-day access pass.
+        
+        Args:
+            user_id: Database user ID
+            
+        Returns:
+            True if user has active access pass, False otherwise
+        """
+        try:
+            # Deactivate expired passes first
+            self.deactivate_expired_passes(user_id)
+            
+            # Check for active pass
+            active_pass = self.db.execute_query(
+                """
+                SELECT * FROM access_passes 
+                WHERE user_id = %s 
+                AND is_active = TRUE 
+                AND expiry_date > CURRENT_TIMESTAMP 
+                ORDER BY expiry_date DESC 
+                LIMIT 1;
+                """,
+                (user_id,),
+                fetch_one=True
+            )
+            
+            return active_pass is not None
+            
+        except Exception as e:
+            logger.error(f"Error checking access pass status for user {user_id}: {e}")
+            return False
+    
+    def get_active_access_pass(self, user_id: int) -> Optional[Dict[str, Any]]:
+        """
+        Get user's active access pass with days remaining calculation.
+        
+        Args:
+            user_id: Database user ID
+            
+        Returns:
+            Access pass details with days_remaining or None
+        """
+        try:
+            # Deactivate expired passes first
+            self.deactivate_expired_passes(user_id)
+            
+            # Get active pass
+            active_pass = self.db.execute_query(
+                """
+                SELECT * FROM access_passes 
+                WHERE user_id = %s 
+                AND is_active = TRUE 
+                AND expiry_date > CURRENT_TIMESTAMP 
+                ORDER BY expiry_date DESC 
+                LIMIT 1;
+                """,
+                (user_id,),
+                fetch_one=True
+            )
+            
+            if active_pass:
+                pass_dict = dict(active_pass)
+                # Calculate days remaining
+                now = datetime.now()
+                days_remaining = (active_pass['expiry_date'] - now).days
+                hours_remaining = (active_pass['expiry_date'] - now).seconds // 3600
+                pass_dict['days_remaining'] = days_remaining
+                pass_dict['hours_remaining'] = hours_remaining
+                pass_dict['is_expiring_soon'] = days_remaining <= 3  # Expiring within 3 days
+                return pass_dict
+            
+            return None
+            
+        except Exception as e:
+            logger.error(f"Error retrieving active access pass for user {user_id}: {e}")
+            return None
+    
+    def deactivate_expired_passes(self, user_id: int = None):
+        """
+        Mark expired access passes as inactive.
+        
+        Args:
+            user_id: Database user ID (optional, if None updates all users)
+        """
+        try:
+            if user_id:
+                # Deactivate for specific user
+                result = self.db.execute_update(
+                    """
+                    UPDATE access_passes 
+                    SET is_active = FALSE, updated_at = CURRENT_TIMESTAMP 
+                    WHERE user_id = %s 
+                    AND is_active = TRUE 
+                    AND expiry_date <= CURRENT_TIMESTAMP;
+                    """,
+                    (user_id,)
+                )
+            else:
+                # Deactivate for all users (maintenance task)
+                result = self.db.execute_update(
+                    """
+                    UPDATE access_passes 
+                    SET is_active = FALSE, updated_at = CURRENT_TIMESTAMP 
+                    WHERE is_active = TRUE 
+                    AND expiry_date <= CURRENT_TIMESTAMP;
+                    """
+                )
+            
+            if result > 0:
+                logger.info(f"Deactivated {result} expired access pass(es)")
+                
+        except Exception as e:
+            logger.error(f"Error deactivating expired passes: {e}")
+    
+    # ==================== END ACCESS PASS METHODS ====================
     
     def get_payment_history(self, user_id: int, limit: int = 10) -> List[Dict[str, Any]]:
         """
