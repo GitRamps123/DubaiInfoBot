@@ -63,6 +63,136 @@ def initialize_systems():
 # Initialize all systems
 systems_initialized = initialize_systems()
 
+# Landing page functionality
+def show_landing_page():
+    """Display the static landing page content within Streamlit"""
+    
+    # Custom CSS for landing page styling
+    st.markdown("""
+    <style>
+    .landing-hero {
+        text-align: center;
+        padding: 60px 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 10px;
+        color: white;
+        margin-bottom: 40px;
+    }
+    .landing-hero h1 {
+        font-size: 3em;
+        margin-bottom: 20px;
+        color: white;
+    }
+    .landing-hero p {
+        font-size: 1.3em;
+        margin-bottom: 30px;
+        color: rgba(255,255,255,0.9);
+    }
+    .feature-card {
+        padding: 30px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    .feature-card h3 {
+        color: #667eea;
+        margin-bottom: 15px;
+    }
+    .cta-button {
+        background: #667eea;
+        color: white;
+        padding: 15px 40px;
+        font-size: 1.2em;
+        border-radius: 30px;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 20px;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+    
+    # Hero section
+    st.markdown("""
+    <div class="landing-hero">
+        <h1>🏙️ Visit Dubai AI Agent</h1>
+        <p>Your intelligent travel companion for exploring Dubai and the UAE</p>
+        <p style="font-size: 1em; opacity: 0.9;">Get personalized recommendations, plan your perfect trip, and discover hidden gems with AI-powered assistance</p>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    # Features section
+    col1, col2, col3 = st.columns(3)
+    
+    with col1:
+        st.markdown("""
+        <div class="feature-card">
+            <h3>🤖 AI-Powered Chat</h3>
+            <p>Ask anything about Dubai - from dining recommendations to cultural insights. Get instant, personalized responses tailored to your location and interests.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col2:
+        st.markdown("""
+        <div class="feature-card">
+            <h3>🗓️ Trip Planning</h3>
+            <p>Create detailed itineraries with day-by-day schedules, budget optimization, and interactive customization for the perfect Dubai experience.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col3:
+        st.markdown("""
+        <div class="feature-card">
+            <h3>📍 Location-Aware</h3>
+            <p>Get suggestions based on your current location in Dubai. Discover nearby attractions, restaurants, and activities wherever you are.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    st.markdown("### 💫 Why Choose Our Dubai AI Agent?")
+    
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.markdown("""
+        **Free Plan includes:**
+        - ✅ Unlimited Dubai information queries
+        - ✅ Location-based recommendations
+        - ✅ Dining, shopping & attraction guidance
+        - ✅ Cultural insights and tips
+        """)
+    
+    with col2:
+        st.markdown("""
+        **Premium Trip Planning ($9.99 for 30 days):**
+        - 🌟 Personalized trip itineraries
+        - 📅 Day-by-day planning
+        - 💰 Budget optimization
+        - 🎯 Interactive customization
+        - 🔄 No auto-renewal
+        """)
+    
+    # CTA Button
+    st.markdown("<br>", unsafe_allow_html=True)
+    col1, col2, col3 = st.columns([1,2,1])
+    with col2:
+        if st.button("🚀 Start Exploring Dubai", type="primary", use_container_width=True):
+            st.query_params.update(page="app")
+            st.rerun()
+    
+    st.markdown("<br><br>", unsafe_allow_html=True)
+    st.markdown("---")
+    st.markdown("""
+    <div style="text-align: center; padding: 20px; color: #666;">
+        <p><strong>Trusted by tourists, residents, and nationals</strong></p>
+        <p>Your personal guide to the best of Dubai | Powered by AI | Available 24/7</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+# Check if we should show landing page
+if "page" not in st.query_params or st.query_params.get("page") != "app":
+    show_landing_page()
+    st.stop()
 
 # Initialize services
 @st.cache_resource

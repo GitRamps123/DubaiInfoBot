@@ -11,11 +11,12 @@ Preferred communication style: Simple, everyday language.
 ## System Architecture
 
 ### Frontend Architecture
-The application uses a **hybrid architecture** combining a static landing page with a Streamlit web application:
+The application uses a **simplified single-process Streamlit architecture** for optimal performance and reliability:
 
-- **Static Landing Page** (`/`): SEO-optimized HTML/CSS landing page served via Flask, featuring Dubai skyline theme, comprehensive feature descriptions, pricing information, and conversion-focused CTAs
-- **Streamlit Application** (`/app`): Interactive chat interface with sidebar controls for location input, persistent message history stored in session state, and location services integration
-- **Flask Proxy Server**: Routes traffic between static landing page and Streamlit app, handles static asset proxying for both applications
+- **Streamlit Application** (port 5000): All-in-one application serving both landing page and interactive chat interface
+- **Landing Page**: Integrated into Streamlit via query parameters (`/` shows landing, `/?page=app` shows chat interface)
+- **Native WebSocket Support**: Built-in Streamlit WebSocket handling eliminates need for manual proxying
+- **Simplified Deployment**: Single process simplifies Replit workflow management and reduces resource overhead
 
 ### Backend Architecture
 The core system follows a **modular service-oriented architecture** with three main components:
