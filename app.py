@@ -128,6 +128,20 @@ def show_landing_page():
         margin-top: 20px;
         font-weight: bold;
     }
+    /* Override Streamlit's default button styling */
+    .stButton > button {
+        background: linear-gradient(135deg, #D4AF37, #f4e5b2) !important;
+        color: #1a1a2e !important;
+        border: none !important;
+        font-weight: bold !important;
+        font-size: 1.1em !important;
+        padding: 0.6rem 2rem !important;
+        transition: all 0.3s ease !important;
+    }
+    .stButton > button:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4) !important;
+    }
     </style>
     """, unsafe_allow_html=True)
     
