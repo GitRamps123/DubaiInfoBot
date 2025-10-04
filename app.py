@@ -236,9 +236,17 @@ def show_landing_page():
     """, unsafe_allow_html=True)
 
 # Check if we should show landing page
-if "page" not in st.query_params or st.query_params.get("page") != "app":
+page_param = st.query_params.get("page", None)
+if page_param != "app":
     show_landing_page()
     st.stop()
+
+# Add "Home" button for returning to landing page (since browser back doesn't work reliably with Streamlit)
+with st.sidebar:
+    st.markdown("---")
+    if st.button("🏠 Back to Home", use_container_width=True):
+        st.query_params.clear()
+        st.rerun()
 
 # Initialize services
 @st.cache_resource
