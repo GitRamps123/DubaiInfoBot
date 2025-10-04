@@ -76,12 +76,12 @@ def show_landing_page():
             { name: 'keywords', content: 'Dubai travel, Dubai AI assistant, Dubai trip planner, Dubai tourism, UAE travel guide, Dubai attractions, Dubai hotels, Dubai itinerary' },
             { property: 'og:title', content: 'Visit Dubai AI Agent - Your Intelligent Travel Companion' },
             { property: 'og:description', content: 'Get personalized recommendations, plan your perfect trip, and discover hidden gems with AI-powered assistance' },
-            { property: 'og:image', content: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200' },
+            { property: 'og:image', content: 'https://img.andrewprokos.com/DUBAI-CREEK-SUNSET-PANORAMA-6757-1200PX.jpg' },
             { property: 'og:type', content: 'website' },
             { name: 'twitter:card', content: 'summary_large_image' },
             { name: 'twitter:title', content: 'Visit Dubai AI Agent' },
             { name: 'twitter:description', content: 'Your intelligent travel companion for exploring Dubai and the UAE' },
-            { name: 'twitter:image', content: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200' }
+            { name: 'twitter:image', content: 'https://img.andrewprokos.com/DUBAI-CREEK-SUNSET-PANORAMA-6757-1200PX.jpg' }
         ];
         
         metaTags.forEach(tag => {
@@ -95,15 +95,27 @@ def show_landing_page():
     </script>
     """, height=0)
     
-    # Custom CSS for landing page styling - Gold & Black theme
+    # Custom CSS for landing page styling - Gold & Black theme with gap fixes
     st.markdown("""
     <style>
+    /* Remove gaps at top */
+    .main .block-container {
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+    }
+    
     .hero-image-container {
+        margin-top: 0 !important;
         margin-bottom: 30px;
         border-radius: 15px;
         overflow: hidden;
         border: 3px solid #D4AF37;
         box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    }
+    
+    .hero-image-container img {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
     }
     .landing-hero {
         text-align: center;
@@ -169,21 +181,24 @@ def show_landing_page():
         color: #1a1a2e !important;
         border: none !important;
         font-weight: bold !important;
-        font-size: 1.1em !important;
-        padding: 0.6rem 2rem !important;
+        font-size: 1.5em !important;
+        padding: 1rem 3rem !important;
+        height: 70px !important;
         transition: all 0.3s ease !important;
+        border-radius: 35px !important;
+        box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3) !important;
     }
     .stButton > button:hover {
-        transform: translateY(-2px) !important;
-        box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4) !important;
+        transform: translateY(-3px) !important;
+        box-shadow: 0 12px 25px rgba(212, 175, 55, 0.5) !important;
     }
     </style>
     """, unsafe_allow_html=True)
     
-    # Hero Image - Dubai Skyline with accessibility
-    st.markdown('<div class="hero-image-container" role="img" aria-label="Stunning Dubai skyline at sunset featuring Burj Khalifa and modern architecture">', unsafe_allow_html=True)
+    # Hero Image - Dubai Creek Sunset Panorama with accessibility
+    st.markdown('<div class="hero-image-container" role="img" aria-label="Stunning Dubai Creek sunset panorama featuring traditional architecture and modern skyline">', unsafe_allow_html=True)
     st.image(
-        "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=80",
+        "https://img.andrewprokos.com/DUBAI-CREEK-SUNSET-PANORAMA-6757-1200PX.jpg",
         caption="Explore Dubai with AI - Your Journey Begins Here",
         use_container_width=True
     )
@@ -198,7 +213,7 @@ def show_landing_page():
     </div>
     """, unsafe_allow_html=True)
     
-    # Video Section - Dubai Promo
+    # Video Section - Dubai Promo (Working URL)
     st.markdown("""
     <h3 style="text-align: center; margin: 30px 0 20px 0;">
         <span style="background: linear-gradient(135deg, #D4AF37, #f4e5b2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
@@ -206,7 +221,7 @@ def show_landing_page():
         </span>
     </h3>
     """, unsafe_allow_html=True)
-    st.video("https://www.youtube.com/watch?v=9kUVCky5r1g")
+    st.video("https://www.youtube.com/watch?v=2bLBm2ieSbU")
     st.markdown("<br>", unsafe_allow_html=True)
     
     # Features section
@@ -330,13 +345,13 @@ def show_landing_page():
     with col2:
         st.markdown("""
         <div style="background: rgba(26, 26, 46, 0.8); padding: 25px; border-radius: 10px; border: 2px solid #D4AF37; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);">
-            <h3 style="background: linear-gradient(135deg, #D4AF37, #f4e5b2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 15px;">Premium Trip Planning ($9.99 for 30 days):</h3>
+            <h3 style="background: linear-gradient(135deg, #D4AF37, #f4e5b2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 15px; font-size: 1.1em;">Premium Trip Planning ($9.99 for 30 days - No Auto-Renewal, Pay as Needed After):</h3>
             <ul style="color: rgba(255, 255, 255, 0.9); line-height: 1.8;">
                 <li>🌟 Personalized trip itineraries</li>
                 <li>📅 Day-by-day planning</li>
                 <li>💰 Budget optimization</li>
                 <li>🎯 Interactive customization</li>
-                <li>🔄 No auto-renewal</li>
+                <li>✅ Simple pay-per-use after 30 days</li>
             </ul>
         </div>
         """, unsafe_allow_html=True)
@@ -675,6 +690,12 @@ if 'startup_logged' not in st.session_state:
 # Apply gold & black theme to main app
 st.markdown("""
 <style>
+    /* Remove gaps at top of app page */
+    .main .block-container {
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+    }
+    
     /* Main app styling - Gold & Black theme */
     .main {
         background-color: #0a0a0a;
@@ -755,6 +776,25 @@ st.markdown("""
         background-color: rgba(212, 175, 55, 0.1);
         border-color: #f4e5b2;
     }
+    
+    /* Compact footer styling */
+    .legal-footer {
+        font-size: 0.85em !important;
+        padding: 10px 0 !important;
+        margin-top: 20px !important;
+    }
+    
+    .legal-footer a {
+        color: #D4AF37 !important;
+        text-decoration: none !important;
+        margin: 0 10px !important;
+        font-size: 0.9em !important;
+    }
+    
+    .legal-footer a:hover {
+        color: #f4e5b2 !important;
+        text-decoration: underline !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -796,15 +836,8 @@ else:
 # Chat Assistant Tab
 with tab1:
     # Main chat interface
-    # Sidebar for authentication and other links
+    # Sidebar for helpful links (account/login removed per user feedback)
     with st.sidebar:
-        # Authentication section
-        if systems_initialized:
-            auth_ui = get_auth_ui()
-            st.header("🔐 Account")
-            auth_ui.render_auth_section(context="sidebar")
-            st.markdown("---")
-        
         st.header("✈️ Helpful Dubai Travel Links")
         
         # Check if affiliates are enabled

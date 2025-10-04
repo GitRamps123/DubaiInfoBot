@@ -1,0 +1,157 @@
+implement changes and enhancements to the "Visit Dubai AI Agent" app hosted on Replit. The app has a landing page (app.py) and an app page (pages/app_page.py), using a dark navy theme with gold accents.
+Current Issues from User Feedback:
+
+Huge gap at the top of the website (likely from image or layout margins).
+Video unavailable (replace with a valid Dubai tourism promo video).
+Upgrade the icons (use better emojis or SVG for features).
+Box sizes not matching for free and premium plans; elaborate in the premium heading that auto renewal is not going to happen, pay as based on your usage if required after 30 days.
+On the Replit app page, there is a huge gap at the top.
+Remove create account/login panel from the side panel.
+The cookies message is not aligned and does not disappear after accepting cookies.
+Redesign the UI for Replit app to be more accessible; place the chat above the map.
+For the items at the base of the page in Replit app, redesign all policies and terms of service to use up less space and be less pronounced.
+Make the "Start Exploring Dubai" button larger, with higher font text, and more appealing to click on.
+
+Requirements:
+
+Update to Streamlit 1.39.0 for better features.
+Fix browser back button using st.switch_page and query params if needed.
+Enhance landing page: Add hero image (use https://img.andrewprokos.com/DUBAI-CREEK-SUNSET-PANORAMA-6757-1200PX.jpg), use columns for balanced layout, upgrade emojis/icons (e.g., 🤖 for AI Chat, 🗺️ for Trip Planning, 📍 for Location-Aware), replace video with https://www.youtube.com/watch?v=2bLBm2ieSbU, update "Why Choose" with sustainability, make CTA button larger/more appealing with CSS.
+Enhance app page: Remove account/login from sidebar, place chat above map, improve accessibility (better labels, contrast), redesign footer to be compact (horizontal links, smaller font).
+Implement cookie consent properly: Use st.session_state to hide message after accept; align it centered.
+Reduce gaps: Use custom CSS via st.markdown to adjust margins/padding (e.g., reduce top margin on images).
+Update premium heading: "Premium Trip Planning ($9.99 for 30 days - No Auto-Renewal, Pay as Needed After)".
+Add comments in code for clarity.
+Ensure mobile responsiveness and accessibility (alt text, semantic headers).
+Do not add new dependencies beyond basics; use existing environment.
+
+Implementation Steps:
+
+Update requirements.txt to include streamlit==1.39.0.
+Implement the provided code snippets exactly, replacing placeholders with real AI logic if available (use a simple echo placeholder otherwise).
+For gaps: Add CSS like st.markdown("<style> .stApp { margin-top: 0 !important; } </style>", unsafe_allow_html=True) at the top of both files.
+For cookie consent: Use session state to show/hide; center with CSS.
+For button: Use CSS to increase size/font.
+Run and test in Replit preview; fix any errors.
+
+Code for app.py (Landing Page):
+pythonimport streamlit as st
+
+# Custom CSS for gaps, button, and alignment
+st.markdown("""
+    <style>
+        .stApp { margin-top: 0 !important; padding-top: 0 !important; }
+        .big-button { font-size: 24px !important; height: 60px !important; width: 100% !important; background-color: #FFD700 !important; color: #001F3F !important; }
+        .cookie-banner { text-align: center; padding: 10px; background-color: #001F3F; color: white; }
+    </style>
+""", unsafe_allow_html=True)
+
+st.set_page_config(page_title="Visit Dubai AI Agent", page_icon="🕌", layout="wide")
+st.markdown("""
+    <meta name="description" content="Your intelligent travel companion for exploring Dubai and the UAE">
+    <meta property="og:title" content="Visit Dubai AI Agent">
+    <meta property="og:description" content="Get personalized recommendations, plan your perfect trip, and discover hidden gems with AI-powered assistance">
+    <meta property="og:image" content="https://img.andrewprokos.com/DUBAI-CREEK-SUNSET-PANORAMA-6757-1200PX.jpg">
+""", unsafe_allow_html=True)
+
+# Hero Section
+st.image("https://img.andrewprokos.com/DUBAI-CREEK-SUNSET-PANORAMA-6757-1200PX.jpg", caption="Explore Dubai with AI", use_column_width=True)
+st.title("Visit Dubai AI Agent")
+st.subheader("Your Intelligent Travel Companion for Exploring Dubai and the UAE")
+st.markdown("Get personalized recommendations, plan your perfect trip, and discover hidden gems with AI-powered assistance.")
+st.video("https://www.youtube.com/watch?v=2bLBm2ieSbU")  # Valid Dubai promo video
+
+# Features Section
+st.header("Key Features")
+cols = st.columns(3)
+with cols[0]:
+    st.markdown("### 🤖 AI-Powered Chat")
+    st.write("Ask anything about Dubai - from dining recommendations to cultural insights. Get instant, personalized responses tailored to your location and interests.")
+with cols[1]:
+    st.markdown("### 🗺️ Trip Planning")
+    st.write("Create detailed itineraries with day-by-day schedules, budget optimization, and interactive customization for the perfect Dubai experience.")
+with cols[2]:
+    st.markdown("### 📍 Location-Aware")
+    st.write("Get suggestions based on your current location in Dubai. Discover nearby attractions, restaurants, and activities wherever you are.")
+
+# Why Choose Section
+st.header("Why Choose Our Dubai AI Agent?")
+st.write("Personalized AI insights, real-time updates, sustainable travel tips (e.g., eco-friendly transport options in Dubai), and seamless integration with Dubai's attractions.")
+
+# Pricing Section
+st.header("Pricing Plans")
+cols = st.columns([1,1])  # Equal width
+with cols[0]:
+    st.markdown("### Free Plan Includes:")
+    st.markdown("- Unlimited Dubai information queries\n- Location-based recommendations\n- Dining, shopping & attraction guidance\n- Cultural insights and tips")
+with cols[1]:
+    st.markdown("### Premium Trip Planning ($9.99 for 30 days - No Auto-Renewal, Pay as Needed After)")
+    st.markdown("- Personalized trip itineraries\n- Day-by-day planning\n- Budget optimization\n- Interactive customization\n- No auto-renewal")
+
+# CTA
+st.button("Start Exploring Dubai", type="primary", key="cta", help="Begin your Dubai adventure!", use_container_width=True)  # Larger via CSS class if needed, but button is full-width
+if st.session_state.get('cta_clicked', False):
+    st.switch_page("pages/app_page.py")
+
+# Fallback for no JS
+st.markdown("""
+    <div id="no-js" style="display:none;">
+        <h2>Please enable JavaScript</h2>
+        <p>Our AI-powered Dubai travel planner requires JavaScript. Enable it or contact support@dubaiaiagent.com.</p>
+    </div>
+    <script>document.getElementById("no-js").style.display = "block"; document.getElementById("no-js").style.display = "none";</script>
+""", unsafe_allow_html=True)
+
+# Cookie Consent
+if 'cookies_accepted' not in st.session_state:
+    st.session_state.cookies_accepted = False
+if not st.session_state.cookies_accepted:
+    st.markdown('<div class="cookie-banner">We use cookies for better experience. <button onclick="streamlit.session_state.cookies_accepted = true; streamlit.rerun();">Accept</button></div>', unsafe_allow_html=True)
+Code for pages/app_page.py (App Page):
+pythonimport streamlit as st
+
+# Custom CSS
+st.markdown("""
+    <style>
+        .stApp { margin-top: 0 !important; padding-top: 0 !important; }
+        .footer { font-size: 12px; text-align: center; color: gray; }
+    </style>
+""", unsafe_allow_html=True)
+
+st.set_page_config(page_title="Dubai AI Agent App", page_icon="🕌", layout="wide")
+st.markdown("""
+    <meta name="description" content="Interactive AI travel guide for Dubai">
+""", unsafe_allow_html=True)
+
+# Sidebar (no account/login)
+with st.sidebar:
+    st.button("🏠 Back to Home", on_click=lambda: st.switch_page("app.py"))
+
+# Main AI Agent (Chat above Map)
+st.title("Dubai Visitor AI Agent - Your Smart Travel Guide to Dubai")
+user_input = st.chat_input("Ask about Dubai (e.g., 'Plan a 3-day itinerary')", key="chat_input")  # Accessible label via key
+if user_input:
+    with st.spinner("Thinking..."):
+        # Placeholder AI logic
+        response = f"AI Response to '{user_input}': Here's a sample itinerary for Dubai..."
+        st.chat_message("assistant").write(response)  # ARIA labels implicit in Streamlit
+
+# Interactive Map (below chat)
+st.subheader("Dubai Map")
+st.markdown('<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d462560.6828077403!2d54.94755911345196!3d25.075759405639312!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43496ad9c645%3A0xbde66e502429251!2sDubai!5e0!3m2!1sen!2sae!4v1728050000000!5m2!1sen!2sae" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" title="Dubai Interactive Map"></iframe>', unsafe_allow_html=True)
+
+# Footer (compact)
+st.markdown("---")
+st.markdown('<div class="footer">Legal | Privacy | Your Data | Support: support@dubaiaiagent.com<br>© 2025 Dubai AI Agent. All rights reserved. Made with ❤️ for Dubai travelers.</div>', unsafe_allow_html=True)
+
+# AR Preview (commented)
+# st.subheader("AR Attraction Preview")
+# st.write("Scan QR for AR view of Burj Khalifa (future feature).")
+Theme File (.streamlit/config.toml):
+toml[theme]
+primaryColor="#FFD700"  # Gold
+backgroundColor="#001F3F"  # Navy
+secondaryBackgroundColor="#333333"
+textColor="#FFFFFF"
+font="sans serif"
+Execute these changes in the Replit project. After implementation, provide a summary of updates and any errors encountered. Test navigation, mobile view, cookie disappearance, gaps, and AI placeholder. If AI logic is provided separately, integrate it
