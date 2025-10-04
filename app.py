@@ -939,6 +939,28 @@ with tab1:
                 st.session_state.messages.append({"role": "assistant", "content": error_message})
                 st.rerun()
 
+    # Interactive Dubai Map
+    with st.expander("🗺️ Interactive Dubai Map", expanded=False):
+        st.markdown("""
+        <div style="border: 2px solid #D4AF37; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d462560.6828077403!2d54.94755911345196!3d25.075759405639312!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43496ad9c645%3A0xbde66e502429251!2sDubai!5e0!3m2!1sen!2sae!4v1728050000000!5m2!1sen!2sae" 
+                width="100%" 
+                height="450" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Interactive map of Dubai showing major attractions and areas">
+            </iframe>
+        </div>
+        <p style="text-align: center; color: rgba(255, 255, 255, 0.6); margin-top: 10px; font-size: 0.9em;">
+            Explore Dubai's locations - Click and drag to navigate, scroll to zoom
+        </p>
+        """, unsafe_allow_html=True)
+    
+    st.markdown("<br>", unsafe_allow_html=True)
+    
     # Display chat history
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
