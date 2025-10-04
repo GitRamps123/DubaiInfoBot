@@ -934,6 +934,29 @@ st.markdown("""
     button[data-testid="stBaseButton-secondary"]:hover p {
         color: #f4e5b2 !important;
     }
+    
+    /* Sticky chat input at bottom */
+    .stChatInput {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        background-color: #0a0a0a !important;
+        padding: 15px 20px !important;
+        border-top: 2px solid #D4AF37 !important;
+        z-index: 1000 !important;
+        margin: 0 !important;
+    }
+    
+    /* Add padding to bottom of chat messages to prevent overlap with sticky input */
+    .stChatMessage {
+        margin-bottom: 10px !important;
+    }
+    
+    /* Add bottom padding to main container to account for sticky input */
+    .main .block-container {
+        padding-bottom: 100px !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -958,19 +981,21 @@ if current_user:
     
     # Create tabs based on user status
     if is_user_premium(current_user['user_id']):
-        tab1, tab2, tab3 = st.tabs([
+        tab1, tab2, tab3, tab4 = st.tabs([
             "💬 Chat Assistant", 
             "🗓️ Trip Planning", 
+            "🗺️ Interactive Map",
             "⚙️ Account"
         ])
     else:
-        tab1, tab2, tab3 = st.tabs([
+        tab1, tab2, tab3, tab4 = st.tabs([
             "💬 Chat Assistant", 
-            "🌟 Get Premium", 
+            "🌟 Get Premium",
+            "🗺️ Interactive Map", 
             "⚙️ Account"
         ])
 else:
-    tab1, tab2 = st.tabs(["💬 Chat Assistant", "👤 Login"])
+    tab1, tab2, tab3, tab4 = st.tabs(["💬 Chat Assistant", "👤 Login", "📝 Create Account", "🗺️ Interactive Map"])
 
 # Chat Assistant Tab
 with tab1:
@@ -1281,18 +1306,51 @@ if current_user:
                 st.markdown(subscription_badge_html, unsafe_allow_html=True)
 
 else:
-    # Tab 2: Login/Register for non-authenticated users
+    # Tab 2: Login for non-authenticated users
     with tab2:
-        st.header("👤 Account Access")
+        st.header("👤 Login to Your Account")
         
         auth_ui = get_auth_ui()
         
-        # Show authentication form
+        # Show login form only
         if not auth_ui.check_authentication():
-            auth_ui.render_auth_section(context="main")
+            auth_ui.render_login_section(context="main")
         else:
             st.success("You are now logged in!")
             st.rerun()
+    
+    # Tab 3: Create Account for non-authenticated users
+    with tab3:
+        st.header("📝 Create Your Account")
+        
+        auth_ui = get_auth_ui()
+        
+        # Show registration form
+        if not auth_ui.check_authentication():
+            auth_ui.render_registration_section(context="main")
+        else:
+            st.success("Account created successfully!")
+            st.rerun()
+    
+    # Tab 4: Interactive Map for non-authenticated users
+    with tab4:
+        st.subheader("🗺️ Explore Dubai")
+        st.markdown("""
+        <div style="border: 2px solid #D4AF37; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d462560.6828077403!2d54.94755911345196!3d25.075759405639312!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43496ad9c645%3A0xbde66e502429251!2sDubai!5e0!3m2!1sen!2sae!4v1728050000000!5m2!1sen!2sae" 
+                width="100%" 
+                height="600" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Interactive Dubai Map">
+            </iframe>
+        </div>
+        """, unsafe_allow_html=True)
+        
+        st.info("💡 **Pro Tip:** Login or create an account to save your favorite locations and get personalized recommendations!")
 
 
 # Cookie consent banner and legal footer integration
