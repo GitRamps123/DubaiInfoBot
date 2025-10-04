@@ -319,6 +319,125 @@ def show_landing_page():
         </div>
         """, unsafe_allow_html=True)
     
+    # Blog Section
+    st.markdown("""
+    <h2 style="text-align: center; margin: 50px 0 30px 0;">
+        <span style="background: linear-gradient(135deg, #D4AF37, #f4e5b2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+            📝 Dubai Travel Blog
+        </span>
+    </h2>
+    """, unsafe_allow_html=True)
+    
+    with st.expander("📍 Top 10 Dubai Attractions You Can't Miss", expanded=False):
+        st.markdown("""
+        Discover the must-see spots in Dubai:
+        
+        1. **Burj Khalifa** - The world's tallest building with breathtaking observation decks
+        2. **Dubai Mall** - Shop till you drop at one of the world's largest shopping centers
+        3. **Palm Jumeirah** - Marvel at this man-made island shaped like a palm tree
+        4. **Dubai Marina** - Experience luxury waterfront living and dining
+        5. **Burj Al Arab** - Admire Dubai's iconic sail-shaped hotel
+        6. **Dubai Frame** - See old and new Dubai from this stunning golden frame
+        7. **Gold Souk** - Browse traditional markets filled with gold jewelry
+        8. **La Mer Beach** - Relax at Dubai's trendy beachfront destination
+        9. **Dubai Miracle Garden** - Wander through millions of blooming flowers
+        10. **Dubai Fountain** - Watch the world's largest choreographed fountain show
+        
+        💡 *Pro tip: Book tickets online for attractions to save time and money!*
+        """)
+    
+    with st.expander("🌱 Sustainable Travel Guide for UAE", expanded=False):
+        st.markdown("""
+        Make your Dubai trip eco-friendly:
+        
+        **Green Transportation:**
+        - Use the Dubai Metro - efficient, air-conditioned, and eco-friendly
+        - Rent electric scooters or bikes for short distances
+        - Choose ride-sharing apps for carpooling options
+        
+        **Eco-Friendly Accommodations:**
+        - Stay at LEED-certified green hotels like Jumeirah Emirates Towers
+        - Look for hotels with solar panels and water recycling systems
+        - Support accommodations that minimize single-use plastics
+        
+        **Responsible Tourism:**
+        - Respect local culture and dress modestly at religious sites
+        - Support local businesses and artisans at traditional souks
+        - Participate in beach clean-up activities organized by community groups
+        - Avoid wildlife tourism that exploits animals
+        
+        🌍 *Dubai aims to reduce carbon emissions by 30% by 2030. Be part of the solution!*
+        """)
+    
+    with st.expander("💰 Budget Travel Tips for Dubai", expanded=False):
+        st.markdown("""
+        Enjoy luxury on a budget:
+        
+        **Free Attractions:**
+        - Dubai Fountain shows (daily at Dubai Mall)
+        - Jumeirah Beach public access
+        - Dubai Creek waterfront walk
+        - Al Fahidi Historical District exploration
+        
+        **Money-Saving Hacks:**
+        - Visit during shoulder season (April-May, Sept-Oct) for cheaper hotels
+        - Use the Nol Card for discounted metro and bus fares
+        - Eat at local cafeterias instead of hotel restaurants
+        - Shop during Dubai Shopping Festival for massive discounts
+        - Book city tours through GetYourGuide for better deals
+        
+        **Budget Accommodation:**
+        - Stay in Deira or Bur Dubai for affordable hotels
+        - Book hostels with pools and social areas
+        - Consider Airbnb apartments for longer stays
+        
+        💸 *Average daily budget: $50-80 for budget travelers, $150-250 for mid-range*
+        """)
+    
+    # More blogs button
+    if 'show_more_blogs' not in st.session_state:
+        st.session_state.show_more_blogs = False
+    
+    col1, col2, col3 = st.columns([1,1,1])
+    with col2:
+        if st.button("📚 More Dubai Blogs", use_container_width=True):
+            st.session_state.show_more_blogs = not st.session_state.show_more_blogs
+    
+    if st.session_state.show_more_blogs:
+        col1, col2 = st.columns(2)
+        with col1:
+            st.markdown("""
+            <div style="background: rgba(26, 26, 46, 0.5); padding: 15px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.3); margin: 10px 0;">
+                <h4 style="color: #D4AF37;">👨‍👩‍👧‍👦 Family Trips in Dubai</h4>
+                <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9em;">Kid-friendly attractions, theme parks, and family dining options</p>
+            </div>
+            """, unsafe_allow_html=True)
+        
+        with col2:
+            st.markdown("""
+            <div style="background: rgba(26, 26, 46, 0.5); padding: 15px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.3); margin: 10px 0;">
+                <h4 style="color: #D4AF37;">🌃 Dubai Nightlife Guide</h4>
+                <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9em;">Best rooftop bars, clubs, and evening entertainment</p>
+            </div>
+            """, unsafe_allow_html=True)
+        
+        col1, col2 = st.columns(2)
+        with col1:
+            st.markdown("""
+            <div style="background: rgba(26, 26, 46, 0.5); padding: 15px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.3); margin: 10px 0;">
+                <h4 style="color: #D4AF37;">🕌 Cultural Etiquette in UAE</h4>
+                <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9em;">Essential cultural norms, dress codes, and local customs</p>
+            </div>
+            """, unsafe_allow_html=True)
+        
+        with col2:
+            st.markdown("""
+            <div style="background: rgba(26, 26, 46, 0.5); padding: 15px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.3); margin: 10px 0;">
+                <h4 style="color: #D4AF37;">🍽️ Foodie's Guide to Dubai</h4>
+                <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9em;">Best restaurants, street food, and local cuisine experiences</p>
+            </div>
+            """, unsafe_allow_html=True)
+    
     st.markdown("""
     <h2 style="text-align: center; margin: 50px 0 30px 0;">
         <span style="background: linear-gradient(135deg, #D4AF37, #f4e5b2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
@@ -331,9 +450,9 @@ def show_landing_page():
     
     with col1:
         st.markdown("""
-        <div style="background: rgba(26, 26, 46, 0.6); padding: 25px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.2);">
+        <div style="background: rgba(26, 26, 46, 0.6); padding: 25px; border-radius: 10px; border: 2px solid #D4AF37;">
             <h3 style="color: #D4AF37; margin-bottom: 15px;">Free Plan includes:</h3>
-            <ul style="color: rgba(255, 255, 255, 0.8); line-height: 1.8;">
+            <ul style="color: rgba(255, 255, 255, 0.8); line-height: 1.8; list-style-type: none; padding-left: 0;">
                 <li>✅ Unlimited Dubai information queries</li>
                 <li>✅ Location-based recommendations</li>
                 <li>✅ Dining, shopping & attraction guidance</li>
@@ -346,7 +465,7 @@ def show_landing_page():
         st.markdown("""
         <div style="background: rgba(26, 26, 46, 0.8); padding: 25px; border-radius: 10px; border: 2px solid #D4AF37; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);">
             <h3 style="background: linear-gradient(135deg, #D4AF37, #f4e5b2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 15px; font-size: 1.1em;">Premium Trip Planning ($9.99 for 30 days - No Auto-Renewal, Pay as Needed After):</h3>
-            <ul style="color: rgba(255, 255, 255, 0.9); line-height: 1.8;">
+            <ul style="color: rgba(255, 255, 255, 0.9); line-height: 1.8; list-style-type: none; padding-left: 0;">
                 <li>🌟 Personalized trip itineraries</li>
                 <li>📅 Day-by-day planning</li>
                 <li>💰 Budget optimization</li>
