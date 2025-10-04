@@ -795,6 +795,26 @@ st.markdown("""
         color: #f4e5b2 !important;
         text-decoration: underline !important;
     }
+    
+    /* Override Streamlit button colors in footer - ULTIMATE SPECIFICITY */
+    button[data-testid="stBaseButton-secondary"] {
+        color: #D4AF37 !important;
+        border-color: transparent !important;
+        background-color: transparent !important;
+    }
+    
+    button[data-testid="stBaseButton-secondary"]:hover {
+        color: #f4e5b2 !important;
+        background-color: rgba(212, 175, 55, 0.1) !important;
+    }
+    
+    button[data-testid="stBaseButton-secondary"] p {
+        color: #D4AF37 !important;
+    }
+    
+    button[data-testid="stBaseButton-secondary"]:hover p {
+        color: #f4e5b2 !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 

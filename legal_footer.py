@@ -10,25 +10,25 @@ from datetime import datetime
 def show_legal_footer():
     """Display comprehensive legal footer with links and compliance information."""
     
-    # Footer styling
+    # Footer styling - Compact gold & black theme
     footer_css = """
     <style>
     .legal-footer {
-        background-color: #f8f9fa;
-        padding: 30px 20px 20px 20px;
-        margin-top: 40px;
-        border-top: 2px solid #e9ecef;
-        color: #6c757d;
-        font-size: 0.9em;
+        background-color: rgba(26, 26, 46, 0.3);
+        padding: 15px 20px;
+        margin-top: 30px;
+        border-top: 1px solid rgba(212, 175, 55, 0.3);
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.85em;
     }
     .footer-section {
-        margin-bottom: 20px;
+        margin-bottom: 12px;
     }
     .footer-title {
         font-weight: bold;
-        color: #495057;
-        margin-bottom: 10px;
-        font-size: 1.1em;
+        color: #D4AF37;
+        margin-bottom: 8px;
+        font-size: 0.95em;
     }
     .footer-links {
         list-style: none;
@@ -36,40 +36,78 @@ def show_legal_footer():
         margin: 0;
     }
     .footer-links li {
-        margin-bottom: 5px;
+        margin-bottom: 3px;
     }
     .footer-links a {
-        color: #007bff;
+        color: #D4AF37;
         text-decoration: none;
+        font-size: 0.9em;
     }
     .footer-links a:hover {
+        color: #f4e5b2;
         text-decoration: underline;
     }
+    
+    /* Style Streamlit buttons in footer as gold links - high specificity */
+    div[data-testid="column"] .stButton > button[kind="secondary"],
+    div[data-testid="column"] button[kind="secondary"],
+    .footer-links-section .stButton > button,
+    .footer-links-section button {
+        color: #D4AF37 !important;
+        background-color: transparent !important;
+        border: 1px solid transparent !important;
+        padding: 4px 8px !important;
+        font-size: 0.9em !important;
+        text-align: left !important;
+        font-weight: normal !important;
+    }
+    
+    div[data-testid="column"] .stButton > button[kind="secondary"]:hover,
+    div[data-testid="column"] button[kind="secondary"]:hover,
+    .footer-links-section .stButton > button:hover,
+    .footer-links-section button:hover {
+        color: #f4e5b2 !important;
+        background-color: rgba(212, 175, 55, 0.1) !important;
+        border-color: rgba(212, 175, 55, 0.3) !important;
+    }
+    
+    /* Also style footer bottom link */
+    .footer-bottom a {
+        color: #D4AF37 !important;
+        text-decoration: none;
+    }
+    
+    .footer-bottom a:hover {
+        color: #f4e5b2 !important;
+        text-decoration: underline;
+    }
+    
     .footer-bottom {
-        border-top: 1px solid #dee2e6;
-        padding-top: 15px;
-        margin-top: 20px;
+        border-top: 1px solid rgba(212, 175, 55, 0.2);
+        padding-top: 10px;
+        margin-top: 15px;
         text-align: center;
-        font-size: 0.85em;
+        font-size: 0.8em;
     }
     .compliance-badges {
         display: flex;
         justify-content: center;
-        gap: 15px;
-        margin: 15px 0;
+        gap: 10px;
+        margin: 10px 0;
         flex-wrap: wrap;
     }
     .compliance-badge {
-        background-color: #e7f3ff;
-        color: #0066cc;
-        padding: 5px 10px;
-        border-radius: 12px;
-        font-size: 0.8em;
+        background-color: rgba(212, 175, 55, 0.15);
+        color: #D4AF37;
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-size: 0.75em;
         font-weight: 500;
+        border: 1px solid rgba(212, 175, 55, 0.3);
     }
     @media (max-width: 768px) {
         .legal-footer {
-            padding: 20px 15px;
+            padding: 12px 15px;
         }
         .compliance-badges {
             flex-direction: column;
@@ -90,6 +128,9 @@ def show_legal_footer():
         </div>
     </div>
     """, unsafe_allow_html=True)
+    
+    # Marker div to scope button styling
+    st.markdown('<div class="footer-links-section">', unsafe_allow_html=True)
     
     # Legal links section
     col1, col2, col3, col4 = st.columns(4)
@@ -128,6 +169,9 @@ def show_legal_footer():
         st.markdown("**📞 Support**")
         st.markdown("**Email:** support@dubaiaiagent.com")
         st.markdown("**Privacy:** privacy@dubaiaiagent.com")
+    
+    # Close footer-links-section div
+    st.markdown('</div>', unsafe_allow_html=True)
     
     # Compliance badges
     st.markdown("""
