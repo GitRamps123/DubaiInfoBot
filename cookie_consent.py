@@ -127,12 +127,22 @@ class CookieConsentManager:
             user_id: User ID for authenticated users
         """
         try:
+            # Get request context safely
+            try:
+                from streamlit.runtime.scriptrunner import get_script_run_ctx
+                ctx = get_script_run_ctx()
+                ip_hash = hash(getattr(ctx, 'remote_ip', 'unknown'))
+                ua_hash = hash(getattr(ctx, 'user_agent', 'unknown'))
+            except:
+                ip_hash = hash('unknown')
+                ua_hash = hash('unknown')
+            
             consent_data = {
                 'preferences': preferences,
                 'timestamp': datetime.now().isoformat(),
                 'version': st.session_state.consent_version,
-                'ip_hash': hash(st.context.get('remote_ip', 'unknown')),  # Privacy-compliant IP tracking
-                'user_agent_hash': hash(st.context.get('user_agent', 'unknown'))
+                'ip_hash': ip_hash,  # Privacy-compliant IP tracking
+                'user_agent_hash': ua_hash
             }
             
             # Update session state
@@ -207,7 +217,7 @@ class CookieConsentManager:
     
     def _render_consent_banner(self) -> bool:
         """Render the cookie consent banner UI."""
-        # Custom CSS for the banner
+        # Custom CSS for the banner - Gold & Black theme
         banner_css = """
         <style>
         .cookie-banner {
@@ -215,7 +225,8 @@ class CookieConsentManager:
             bottom: 0;
             left: 0;
             right: 0;
-            background: linear-gradient(135deg, #1f77b4 0%, #2e86ab 100%);
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-top: 2px solid #D4AF37;
             color: white;
             padding: 20px;
             box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
@@ -258,29 +269,35 @@ class CookieConsentManager:
             font-size: 0.9em;
         }
         .accept-all {
-            background: #4CAF50;
-            color: white;
+            background: linear-gradient(135deg, #D4AF37, #f4e5b2);
+            color: #1a1a2e;
+            font-weight: bold;
         }
         .accept-all:hover {
-            background: #45a049;
+            background: linear-gradient(135deg, #f4e5b2, #D4AF37);
             transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
         }
         .reject-all {
-            background: #f44336;
-            color: white;
+            background: rgba(26, 26, 46, 0.8);
+            color: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.3);
         }
         .reject-all:hover {
-            background: #da190b;
+            background: rgba(26, 26, 46, 1);
+            color: white;
+            border-color: #D4AF37;
             transform: translateY(-1px);
         }
         .customize {
             background: transparent;
-            color: white;
-            border: 2px solid white;
+            color: #D4AF37;
+            border: 2px solid #D4AF37;
         }
         .customize:hover {
-            background: white;
-            color: #1f77b4;
+            background: rgba(212, 175, 55, 0.1);
+            color: #f4e5b2;
+            border-color: #f4e5b2;
         }
         @media (max-width: 768px) {
             .cookie-content {
