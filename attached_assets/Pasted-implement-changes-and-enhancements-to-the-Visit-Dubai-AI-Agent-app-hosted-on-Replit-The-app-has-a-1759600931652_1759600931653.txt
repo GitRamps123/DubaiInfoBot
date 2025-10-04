@@ -1,0 +1,135 @@
+implement changes and enhancements to the "Visit Dubai AI Agent" app hosted on Replit. The app has a landing page (app.py) and an app page (pages/app_page.py), using a dark navy theme with gold accents.
+Current Issues:
+
+UI is basic and text-heavy; lacks visuals like images, videos, or icons for engagement.
+Browser back button doesn't work properly on the app page (Streamlit multipage issue).
+Landing page features and pricing sections are unbalanced.
+App page sidebar is cluttered; main area lacks visible AI interaction.
+Accessibility: Text contrast may fail standards; no alt text for icons.
+No hero image or immersive elements for a travel site.
+Add sustainable travel tips to align with 2025 trends.
+
+Requirements:
+
+Update to Streamlit 1.39.0 for better features.
+Fix browser back button using st.switch_page and query params.
+Enhance landing page: Add hero image (Dubai skyline from Unsplash), use columns for balanced layout, add emojis/icons, video teaser (YouTube Dubai promo), "Why Choose" with sustainability, and primary CTA button.
+Enhance app page: Add AI chat interface with st.chat_input and placeholders for responses, improve sidebar layout, add interactive map iframe for Dubai, AR preview suggestion (commented out if not implementable).
+Update theme in .streamlit/config.toml for better contrast.
+Add meta tags for SEO in both pages.
+Ensure mobile responsiveness and accessibility (alt text, semantic headers).
+Test navigation: Ensure back button works; add fallback for JavaScript disabled.
+Do not add new dependencies beyond basics; use existing environment.
+
+Implementation Steps:
+
+Update requirements.txt to include streamlit==1.39.0.
+Restructure as multipage if not already.
+Implement the provided code snippets exactly, replacing placeholders with real AI logic if available (use a simple echo placeholder otherwise).
+Add comments in code for clarity.
+Run and test in Replit preview; fix any errors.
+
+Code for app.py (Landing Page):
+pythonimport streamlit as st
+
+st.set_page_config(page_title="Visit Dubai AI Agent", page_icon="🕌", layout="wide")
+st.markdown("""
+    <meta name="description" content="Your intelligent travel companion for exploring Dubai and the UAE">
+    <meta property="og:title" content="Visit Dubai AI Agent">
+    <meta property="og:description" content="Get personalized recommendations, plan your perfect trip, and discover hidden gems with AI-powered assistance">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000">
+""", unsafe_allow_html=True)
+
+# Hero Section
+st.image("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000", caption="Explore Dubai with AI", use_column_width=True)
+st.title("Visit Dubai AI Agent")
+st.subheader("Your Intelligent Travel Companion for Exploring Dubai and the UAE")
+st.markdown("Get personalized recommendations, plan your perfect trip, and discover hidden gems with AI-powered assistance.")
+st.video("https://www.youtube.com/watch?v=9kUVCky5r1g")  # Dubai promo video
+
+# Features Section
+st.header("Key Features")
+cols = st.columns(3)
+with cols[0]:
+    st.markdown("### 🧠 AI-Powered Chat")
+    st.write("Ask anything about Dubai - from dining recommendations to cultural insights. Get instant, personalized responses tailored to your location and interests.")
+with cols[1]:
+    st.markdown("### 📅 Trip Planning")
+    st.write("Create detailed itineraries with day-by-day schedules, budget optimization, and interactive customization for the perfect Dubai experience.")
+with cols[2]:
+    st.markdown("### 📍 Location-Aware")
+    st.write("Get suggestions based on your current location in Dubai. Discover nearby attractions, restaurants, and activities wherever you are.")
+
+# Why Choose Section
+st.header("Why Choose Our Dubai AI Agent?")
+st.write("Personalized AI insights, real-time updates, sustainable travel tips (e.g., eco-friendly transport options), and seamless integration with Dubai's attractions.")
+
+# Pricing Section
+st.header("Pricing Plans")
+cols = st.columns(2)
+with cols[0]:
+    st.markdown("### Free Plan Includes:")
+    st.markdown("- Unlimited Dubai information queries\n- Location-based recommendations\n- Dining, shopping & attraction guidance\n- Cultural insights and tips")
+with cols[1]:
+    st.markdown("### Premium Trip Planning ($9.99 for 30 days):")
+    st.markdown("- Personalized trip itineraries\n- Day-by-day planning\n- Budget optimization\n- Interactive customization\n- No auto-renewal")
+
+# CTA
+if st.button("Start Exploring Dubai", type="primary"):
+    st.switch_page("pages/app_page.py")
+
+# Fallback for no JS
+st.markdown("""
+    <div id="no-js" style="display:none;">
+        <h2>Please enable JavaScript</h2>
+        <p>Our AI-powered Dubai travel planner requires JavaScript. Enable it or contact support@dubaiaiagent.com.</p>
+    </div>
+    <script>document.getElementById("no-js").style.display = "block"; document.getElementById("no-js").style.display = "none";</script>
+""", unsafe_allow_html=True)
+Code for pages/app_page.py (App Page):
+pythonimport streamlit as st
+
+st.set_page_config(page_title="Dubai AI Agent App", page_icon="🕌", layout="wide")
+st.markdown("""
+    <meta name="description" content="Interactive AI travel guide for Dubai">
+""", unsafe_allow_html=True)
+
+# Sidebar Navigation
+with st.sidebar:
+    st.button("🏠 Back to Home", on_click=lambda: st.switch_page("app.py"))
+    st.header("Account")
+    email = st.text_input("Email", placeholder="your.email@example.com")
+    password = st.text_input("Password", type="password")
+    col1, col2 = st.columns(2)
+    col1.button("Login", type="primary")
+    col2.button("Create Account")
+
+# Main AI Agent
+st.title("Dubai Visitor AI Agent - Your Smart Travel Guide to Dubai")
+user_input = st.chat_input("Ask about Dubai (e.g., 'Plan a 3-day itinerary')")
+if user_input:
+    with st.spinner("Thinking..."):
+        # Placeholder AI logic - replace with real implementation
+        response = f"AI Response to '{user_input}': Here's a sample itinerary for Dubai..."
+        st.chat_message("assistant").write(response)
+
+# Interactive Map
+st.subheader("Dubai Map")
+st.markdown('<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d462560.6828077403!2d54.94755911345196!3d25.075759405639312!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43496ad9c645%3A0xbde66e502429251!2sDubai!5e0!3m2!1sen!2sae!4v1728050000000!5m2!1sen!2sae" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>', unsafe_allow_html=True)
+
+# Footer
+st.markdown("---")
+st.markdown("Legal | Privacy | Your Data | Support: support@dubaiaiagent.com")
+st.markdown("© 2025 Dubai AI Agent. All rights reserved. | Made with ❤️ for Dubai travelers.")
+
+# AR Preview (commented - add if implementing)
+# st.subheader("AR Attraction Preview")
+# st.write("Scan QR for AR view of Burj Khalifa (future feature).")
+Theme File (.streamlit/config.toml):
+toml[theme]
+primaryColor="#FFD700"  # Gold
+backgroundColor="#001F3F"  # Navy
+secondaryBackgroundColor="#333333"
+textColor="#FFFFFF"
+font="sans serif"
+Execute these changes in the Replit project. After implementation, provide a summary of updates and any errors encountered. Test navigation, mobile view, and AI placeholder. If AI logic is provided separately, integrate it.

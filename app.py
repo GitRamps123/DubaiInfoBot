@@ -67,9 +67,44 @@ systems_initialized = initialize_systems()
 def show_landing_page():
     """Display the static landing page content within Streamlit"""
     
+    # SEO Meta Tags - Inject into head using JavaScript
+    components.html("""
+    <script>
+    (function() {
+        const metaTags = [
+            { name: 'description', content: 'Your intelligent travel companion for exploring Dubai and the UAE. Get personalized recommendations, plan your perfect trip, and discover hidden gems with AI-powered assistance.' },
+            { name: 'keywords', content: 'Dubai travel, Dubai AI assistant, Dubai trip planner, Dubai tourism, UAE travel guide, Dubai attractions, Dubai hotels, Dubai itinerary' },
+            { property: 'og:title', content: 'Visit Dubai AI Agent - Your Intelligent Travel Companion' },
+            { property: 'og:description', content: 'Get personalized recommendations, plan your perfect trip, and discover hidden gems with AI-powered assistance' },
+            { property: 'og:image', content: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200' },
+            { property: 'og:type', content: 'website' },
+            { name: 'twitter:card', content: 'summary_large_image' },
+            { name: 'twitter:title', content: 'Visit Dubai AI Agent' },
+            { name: 'twitter:description', content: 'Your intelligent travel companion for exploring Dubai and the UAE' },
+            { name: 'twitter:image', content: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200' }
+        ];
+        
+        metaTags.forEach(tag => {
+            const meta = document.createElement('meta');
+            if (tag.name) meta.setAttribute('name', tag.name);
+            if (tag.property) meta.setAttribute('property', tag.property);
+            meta.setAttribute('content', tag.content);
+            document.head.appendChild(meta);
+        });
+    })();
+    </script>
+    """, height=0)
+    
     # Custom CSS for landing page styling - Gold & Black theme
     st.markdown("""
     <style>
+    .hero-image-container {
+        margin-bottom: 30px;
+        border-radius: 15px;
+        overflow: hidden;
+        border: 3px solid #D4AF37;
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    }
     .landing-hero {
         text-align: center;
         padding: 60px 20px;
@@ -145,6 +180,15 @@ def show_landing_page():
     </style>
     """, unsafe_allow_html=True)
     
+    # Hero Image - Dubai Skyline with accessibility
+    st.markdown('<div class="hero-image-container" role="img" aria-label="Stunning Dubai skyline at sunset featuring Burj Khalifa and modern architecture">', unsafe_allow_html=True)
+    st.image(
+        "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=80",
+        caption="Explore Dubai with AI - Your Journey Begins Here",
+        use_container_width=True
+    )
+    st.markdown('</div>', unsafe_allow_html=True)
+    
     # Hero section
     st.markdown("""
     <div class="landing-hero">
@@ -153,6 +197,17 @@ def show_landing_page():
         <p style="font-size: 1em; opacity: 0.9;">Get personalized recommendations, plan your perfect trip, and discover hidden gems with AI-powered assistance</p>
     </div>
     """, unsafe_allow_html=True)
+    
+    # Video Section - Dubai Promo
+    st.markdown("""
+    <h3 style="text-align: center; margin: 30px 0 20px 0;">
+        <span style="background: linear-gradient(135deg, #D4AF37, #f4e5b2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+            🎥 Experience Dubai in Motion
+        </span>
+    </h3>
+    """, unsafe_allow_html=True)
+    st.video("https://www.youtube.com/watch?v=9kUVCky5r1g")
+    st.markdown("<br>", unsafe_allow_html=True)
     
     # Features section
     col1, col2, col3 = st.columns(3)
@@ -185,6 +240,74 @@ def show_landing_page():
     <h2 style="text-align: center; margin: 40px 0 30px 0;">
         <span style="background: linear-gradient(135deg, #D4AF37, #f4e5b2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
             💫 Why Choose Our Dubai AI Agent?
+        </span>
+    </h2>
+    """, unsafe_allow_html=True)
+    
+    # Why Choose section
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        st.markdown("""
+        <div style="text-align: center; padding: 20px; background: rgba(26, 26, 46, 0.4); border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.2); margin-bottom: 20px;">
+            <h4 style="color: #D4AF37;">🤖 Personalized AI Insights</h4>
+            <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9em;">Get recommendations tailored to your interests, budget, and travel style</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col2:
+        st.markdown("""
+        <div style="text-align: center; padding: 20px; background: rgba(26, 26, 46, 0.4); border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.2); margin-bottom: 20px;">
+            <h4 style="color: #D4AF37;">⚡ Real-Time Updates</h4>
+            <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9em;">Stay informed with current information about attractions, events, and services</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col3:
+        st.markdown("""
+        <div style="text-align: center; padding: 20px; background: rgba(26, 26, 46, 0.4); border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.2); margin-bottom: 20px;">
+            <h4 style="color: #D4AF37;">🔄 Seamless Integration</h4>
+            <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9em;">Easily access Dubai's attractions, restaurants, and transport options</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    # Sustainable Travel Tips Section
+    st.markdown("""
+    <h2 style="text-align: center; margin: 50px 0 30px 0;">
+        <span style="background: linear-gradient(135deg, #D4AF37, #f4e5b2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+            🌱 Travel Sustainably in Dubai
+        </span>
+    </h2>
+    """, unsafe_allow_html=True)
+    
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        st.markdown("""
+        <div style="padding: 25px; background: rgba(26, 46, 26, 0.7); border-radius: 10px; border: 2px solid rgba(144, 238, 144, 0.5); margin-bottom: 20px;">
+            <h4 style="color: #A8F5A8; font-weight: bold;">🚇 Eco-Friendly Transport</h4>
+            <p style="color: #FFFFFF;">Use Dubai Metro, trams, and electric buses to reduce your carbon footprint while exploring the city</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col2:
+        st.markdown("""
+        <div style="padding: 25px; background: rgba(26, 46, 26, 0.7); border-radius: 10px; border: 2px solid rgba(144, 238, 144, 0.5); margin-bottom: 20px;">
+            <h4 style="color: #A8F5A8; font-weight: bold;">♻️ Responsible Tourism</h4>
+            <p style="color: #FFFFFF;">Support local businesses, respect cultural sites, and follow Dubai's environmental initiatives</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col3:
+        st.markdown("""
+        <div style="padding: 25px; background: rgba(26, 46, 26, 0.7); border-radius: 10px; border: 2px solid rgba(144, 238, 144, 0.5); margin-bottom: 20px;">
+            <h4 style="color: #A8F5A8; font-weight: bold;">💧 Water Conservation</h4>
+            <p style="color: #FFFFFF;">Choose eco-certified hotels and attractions that prioritize water conservation and sustainability</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    st.markdown("""
+    <h2 style="text-align: center; margin: 50px 0 30px 0;">
+        <span style="background: linear-gradient(135deg, #D4AF37, #f4e5b2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+            💰 Pricing Plans
         </span>
     </h2>
     """, unsafe_allow_html=True)
