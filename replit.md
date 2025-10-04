@@ -65,6 +65,11 @@ A structured knowledge base covers key Dubai domains including dining, shopping,
 - **Interactive Map**: Google Maps iframe in expandable section on app page for location exploration
 - **Theme Optimization**: Updated config.toml with high-contrast gold (#D4AF37) and dark theme for accessibility
 - **Visual Consistency**: Gold and black luxury theme maintained across all new UI elements
+- **Compact Footer**: Reduced padding (15px vs 30px), gold-themed links and compliance badges for visual consistency
+- **Clean Sidebar**: Removed account/login panel from sidebar, keeping only helpful travel links for cleaner UX
+- **Prominent CTA**: Enlarged "Start Exploring Dubai" button (1.5em font, 70px height) with gradient background
+- **Minimal Top Padding**: Reduced gaps at top of both landing and app pages (1rem padding) for modern, spacious feel
+- **Footer Button Styling**: Custom CSS targeting Streamlit buttons (data-testid=stBaseButton-secondary) to display in gold theme colors
 
 ### Security & Compliance
 - **Authentication**: bcrypt password hashing, JWT session management, rate limiting (5 attempts/5min)
