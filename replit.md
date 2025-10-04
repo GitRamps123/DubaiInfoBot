@@ -52,10 +52,19 @@ A structured knowledge base covers key Dubai domains including dining, shopping,
 
 ### SEO & Marketing
 - **Static Landing Page**: Professional HTML/CSS landing page at root URL optimized for search engines
-- **Meta Tags**: Comprehensive SEO meta tags, Open Graph tags for social media, Twitter Cards
+- **Meta Tags**: JavaScript-injected SEO meta tags into document head (description, keywords, Open Graph, Twitter Cards)
 - **Structured Data**: JSON-LD schema markup for better search engine understanding
 - **Google Analytics Ready**: Placeholder for tracking code (user needs to add GA_MEASUREMENT_ID)
 - **Dubai Keywords**: Optimized for "Dubai travel", "Dubai AI assistant", "Dubai trip planner" searches
+
+### UI/UX Enhancements (October 2025)
+- **Hero Image**: Dubai skyline from Unsplash with accessibility attributes (aria-label)
+- **Video Integration**: YouTube promo video embed showcasing Dubai
+- **Sustainable Travel Section**: Three-column eco-friendly tips (transport, responsible tourism, water conservation)
+- **Enhanced Why Choose**: Three benefits highlighting AI insights, real-time updates, and seamless integration
+- **Interactive Map**: Google Maps iframe in expandable section on app page for location exploration
+- **Theme Optimization**: Updated config.toml with high-contrast gold (#D4AF37) and dark theme for accessibility
+- **Visual Consistency**: Gold and black luxury theme maintained across all new UI elements
 
 ### Security & Compliance
 - **Authentication**: bcrypt password hashing, JWT session management, rate limiting (5 attempts/5min)
