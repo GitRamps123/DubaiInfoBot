@@ -181,28 +181,42 @@ def show_landing_page():
         </div>
         """, unsafe_allow_html=True)
     
-    st.markdown("### 💫 Why Choose Our Dubai AI Agent?")
+    st.markdown("""
+    <h2 style="text-align: center; margin: 40px 0 30px 0;">
+        <span style="background: linear-gradient(135deg, #D4AF37, #f4e5b2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+            💫 Why Choose Our Dubai AI Agent?
+        </span>
+    </h2>
+    """, unsafe_allow_html=True)
     
     col1, col2 = st.columns(2)
     
     with col1:
         st.markdown("""
-        **Free Plan includes:**
-        - ✅ Unlimited Dubai information queries
-        - ✅ Location-based recommendations
-        - ✅ Dining, shopping & attraction guidance
-        - ✅ Cultural insights and tips
-        """)
+        <div style="background: rgba(26, 26, 46, 0.6); padding: 25px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.2);">
+            <h3 style="color: #D4AF37; margin-bottom: 15px;">Free Plan includes:</h3>
+            <ul style="color: rgba(255, 255, 255, 0.8); line-height: 1.8;">
+                <li>✅ Unlimited Dubai information queries</li>
+                <li>✅ Location-based recommendations</li>
+                <li>✅ Dining, shopping & attraction guidance</li>
+                <li>✅ Cultural insights and tips</li>
+            </ul>
+        </div>
+        """, unsafe_allow_html=True)
     
     with col2:
         st.markdown("""
-        **Premium Trip Planning ($9.99 for 30 days):**
-        - 🌟 Personalized trip itineraries
-        - 📅 Day-by-day planning
-        - 💰 Budget optimization
-        - 🎯 Interactive customization
-        - 🔄 No auto-renewal
-        """)
+        <div style="background: rgba(26, 26, 46, 0.8); padding: 25px; border-radius: 10px; border: 2px solid #D4AF37; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);">
+            <h3 style="background: linear-gradient(135deg, #D4AF37, #f4e5b2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 15px;">Premium Trip Planning ($9.99 for 30 days):</h3>
+            <ul style="color: rgba(255, 255, 255, 0.9); line-height: 1.8;">
+                <li>🌟 Personalized trip itineraries</li>
+                <li>📅 Day-by-day planning</li>
+                <li>💰 Budget optimization</li>
+                <li>🎯 Interactive customization</li>
+                <li>🔄 No auto-renewal</li>
+            </ul>
+        </div>
+        """, unsafe_allow_html=True)
     
     # CTA Button
     st.markdown("<br>", unsafe_allow_html=True)
@@ -527,13 +541,99 @@ if 'startup_logged' not in st.session_state:
     st.session_state.startup_logged = True
 
 
+# Apply gold & black theme to main app
+st.markdown("""
+<style>
+    /* Main app styling - Gold & Black theme */
+    .main {
+        background-color: #0a0a0a;
+    }
+    
+    /* Header styling */
+    .app-header h1 {
+        background: linear-gradient(135deg, #D4AF37, #f4e5b2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-size: 2.5em;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+    
+    .app-subtitle {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1.1em;
+        font-style: italic;
+    }
+    
+    /* Tab styling */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 8px;
+        background-color: rgba(26, 26, 46, 0.5);
+        padding: 10px;
+        border-radius: 10px;
+    }
+    
+    .stTabs [data-baseweb="tab"] {
+        background-color: rgba(26, 26, 46, 0.8);
+        color: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(212, 175, 55, 0.2);
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 500;
+    }
+    
+    .stTabs [aria-selected="true"] {
+        background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+        border-color: #D4AF37;
+        color: #D4AF37;
+    }
+    
+    /* Sidebar styling */
+    [data-testid="stSidebar"] {
+        background-color: #1a1a2e;
+    }
+    
+    /* Chat message styling */
+    .stChatMessage {
+        background-color: rgba(26, 26, 46, 0.6);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+        border-radius: 10px;
+    }
+    
+    /* Input styling */
+    .stTextInput > div > div > input {
+        background-color: rgba(26, 26, 46, 0.8);
+        color: white;
+        border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    
+    .stTextInput > div > div > input:focus {
+        border-color: #D4AF37;
+        box-shadow: 0 0 0 1px #D4AF37;
+    }
+    
+    /* Button styling in app */
+    .stButton > button:not([kind="primary"]) {
+        background-color: rgba(26, 26, 46, 0.8);
+        color: #D4AF37;
+        border: 1px solid #D4AF37;
+    }
+    
+    .stButton > button:not([kind="primary"]):hover {
+        background-color: rgba(212, 175, 55, 0.1);
+        border-color: #f4e5b2;
+    }
+</style>
+""", unsafe_allow_html=True)
+
 # Header
 st.markdown("""
-<h1 style='text-align: left; margin-bottom: 0;'>
-✨ Dubai Visitor AI Agent – Your Smart Travel Guide to Dubai
-</h1>
+<div class="app-header">
+    <h1>✨ Dubai Visitor AI Agent – Your Smart Travel Guide to Dubai</h1>
+    <p class="app-subtitle">Your AI-powered assistant for hotels, flights, attractions, and everything Dubai!</p>
+</div>
 """, unsafe_allow_html=True)
-st.markdown("*Your AI-powered assistant for hotels, flights, attractions, and everything Dubai!*")
 
 # Handle payment callbacks first
 if handle_payment_callbacks():
