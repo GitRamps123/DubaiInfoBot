@@ -142,8 +142,8 @@ class AuthUI:
                 return False, "Passwords do not match"
             
             # Clean up names (optional fields)
-            first_name = first_name.strip() if first_name else None
-            last_name = last_name.strip() if last_name else None
+            first_name = first_name.strip() if first_name else ""
+            last_name = last_name.strip() if last_name else ""
             
             success, message, user_id = self.auth_service.register_user(
                 email=email,

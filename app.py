@@ -203,7 +203,7 @@ def show_landing_page():
     st.image(
         "https://img.andrewprokos.com/DUBAI-CREEK-SUNSET-PANORAMA-6757-1200PX.jpg",
         caption="Explore Dubai with AI - Your Journey Begins Here",
-        use_container_width=True
+        width="stretch"
     )
     st.markdown('</div>', unsafe_allow_html=True)
     
@@ -403,7 +403,7 @@ def show_landing_page():
     
     col1, col2, col3 = st.columns([1,1,1])
     with col2:
-        if st.button("📚 More Dubai Blogs", use_container_width=True):
+        if st.button("📚 More Dubai Blogs", width="stretch"):
             st.session_state.show_more_blogs = not st.session_state.show_more_blogs
     
     if st.session_state.show_more_blogs:
@@ -482,7 +482,7 @@ def show_landing_page():
     st.markdown("<br>", unsafe_allow_html=True)
     col1, col2, col3 = st.columns([1,2,1])
     with col2:
-        if st.button("🚀 Start Exploring Dubai", type="primary", use_container_width=True):
+        if st.button("🚀 Start Exploring Dubai", type="primary", width="stretch"):
             st.query_params.update(page="app")
             st.rerun()
     
@@ -504,7 +504,7 @@ if page_param != "app":
 # Add "Home" button for returning to landing page (since browser back doesn't work reliably with Streamlit)
 with st.sidebar:
     st.markdown("---")
-    if st.button("🏠 Back to Home", use_container_width=True):
+    if st.button("🏠 Back to Home", width="stretch"):
         st.query_params.clear()
         st.rerun()
 
@@ -1093,7 +1093,7 @@ with tab1:
         
         # New chat button
         st.markdown("---")
-        if st.button("🆕 New Chat", type="secondary", use_container_width=True):
+        if st.button("🆕 New Chat", type="secondary", width="stretch"):
             st.session_state.messages = [st.session_state.messages[0]]  # Keep welcome message
             st.success("Started new chat! 💬")
             st.rerun()
@@ -1296,7 +1296,7 @@ if current_user:
             st.subheader("🚪 Account Actions")
             
             # Logout button
-            if st.button("🚪 Logout", type="secondary", use_container_width=True):
+            if st.button("🚪 Logout", type="secondary", width="stretch"):
                 auth_ui = get_auth_ui()
                 auth_ui.logout()
                 st.success("Logged out successfully!")
