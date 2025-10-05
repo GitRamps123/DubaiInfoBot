@@ -101,10 +101,19 @@ def show_landing_page():
     # Custom CSS for landing page styling - Gold & Black theme with gap fixes
     st.markdown("""
     <style>
-    /* Remove gaps at top */
+    /* Remove gaps at top - hide Streamlit header and reduce padding */
+    header[data-testid="stHeader"] {
+        display: none !important;
+    }
+    
     .main .block-container {
-        padding-top: 1rem !important;
+        padding-top: 0rem !important;
         padding-bottom: 1rem !important;
+        max-width: 100% !important;
+    }
+    
+    section[data-testid="stSidebar"] > div {
+        padding-top: 1rem !important;
     }
     
     .hero-image-container {
@@ -812,10 +821,19 @@ if 'startup_logged' not in st.session_state:
 # Apply gold & black theme to main app
 st.markdown("""
 <style>
-    /* Remove gaps at top of app page */
+    /* Remove gaps at top of app page - hide Streamlit header */
+    header[data-testid="stHeader"] {
+        display: none !important;
+    }
+    
     .main .block-container {
-        padding-top: 1rem !important;
+        padding-top: 0rem !important;
         padding-bottom: 1rem !important;
+        max-width: 100% !important;
+    }
+    
+    section[data-testid="stSidebar"] > div {
+        padding-top: 1rem !important;
     }
     
     /* Main app styling - Gold & Black theme */
