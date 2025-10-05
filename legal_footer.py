@@ -258,7 +258,8 @@ def show_cookie_preferences_modal():
         return
     
     try:
-        from cookie_consent import show_consent_management, get_current_user
+        from cookie_consent import show_consent_management
+        from auth_ui import get_current_user
         
         with st.container():
             st.markdown("---")

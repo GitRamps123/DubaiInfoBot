@@ -5,6 +5,9 @@ import streamlit.components.v1 as components
 import json
 import os
 import re
+import logging
+
+logger = logging.getLogger(__name__)
 
 # Import authentication components
 from auth_ui import get_auth_ui, get_current_user, is_user_authenticated
@@ -1314,7 +1317,7 @@ else:
         
         # Show login form only
         if not auth_ui.check_authentication():
-            auth_ui.render_login_section(context="main")
+            auth_ui.render_login_form(form_key_suffix="main")
         else:
             st.success("You are now logged in!")
             st.rerun()
@@ -1327,7 +1330,7 @@ else:
         
         # Show registration form
         if not auth_ui.check_authentication():
-            auth_ui.render_registration_section(context="main")
+            auth_ui.render_registration_form(form_key_suffix="main")
         else:
             st.success("Account created successfully!")
             st.rerun()
