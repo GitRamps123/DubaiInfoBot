@@ -1,0 +1,42 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.env
+.venv
+
+# Replit specific
+.replit
+.replit.*
+
+# Logs and temp files
+*.log
+tmp/
+temp/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Images (will be copied selectively)
+*.png
+*.jpg
+*.jpeg
+!attached_assets/
+!static/
+
+# Tests and docs
+tests/
+docs/
+README.md
